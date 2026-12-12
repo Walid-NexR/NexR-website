@@ -1,0 +1,12 @@
+/* Blok-editor: zelfde lettertype en leesbreedte als op de site, zodat blogs schrijven "wysiwyg" voelt. */
+@font-face {
+	font-family: "Plus Jakarta Sans";
+	src: url("../fonts/PlusJakartaSans-Variable.ttf") format("truetype");
+	font-weight: 200 800;
+	font-display: swap;
+}
+body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 1.125rem; line-height: 1.75; color: #111; }
+h1, h2, h3, h4 { font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+a { color: #B80A66; }
+blockquote { border-left: 5px solid #E00D7C; padding-left: 1.5em; font-weight: 600; }
+li::marker { color: #E00D7C; }

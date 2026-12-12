@@ -1,0 +1,46 @@
+# Integratiepunten NexR-website
+
+De site bevat **geen** ingebouwde koppelingen met externe API's en **geen** sleutels. Er zijn drie nette aansluitpunten. Sleutels, webadressen van koppelingen en wachtwoorden horen in `wp-config.php` op de server of in de instellingen van een officiële plugin, nooit in de code, de repository of een chat.
+
+## 1. Webhook (voor Power Automate, Zapier of Make)
+
+Zet in `wp-config.php` van de live-site:
+
+```php
+define( 'NEXR_WEBHOOK_URL', 'https://...' );   // alleen https wordt geaccepteerd
+define( 'NEXR_WEBHOOK_SECRET', '...' );        // optioneel, aanbevolen
+```
+
+Bij deze gebeurtenissen stuurt de site een JSON-bericht (POST):
+
+| Gebeurtenis | Wanneer | Inhoud |
+|---|---|---|
+| `submission_created` | Er komt een aanvraag binnen (contact, boekje, partner, PI-vragenlijst, nieuwsbrief) | type en ingevulde velden |
+| `newsletter_confirmed` | Iemand bevestigt de nieuwsbrief (dubbele opt-in) | e-mailadres en voornaam |
+| `newsletter_unsubscribed` | Iemand schrijft zich uit | e-mailadres |
+| `submission_status_changed` | Een beheerder wijzigt de status | type, oude en nieuwe status |
+
+Met `NEXR_WEBHOOK_SECRET` krijgt elk bericht de header `X-NexR-Signature: sha256=<HMAC van de body>`, zodat de ontvanger kan controleren dat het bericht echt van de site komt.
+
+Op een lokale omgeving (LocalWP) en in testmodus (Aanvragen › Instellingen › E-mail: alleen loggen) worden **geen** webhooks verstuurd. Alleen als je bewust `define( 'NEXR_WEBHOOK_ALLOW_LOCAL', true );` zet, gebeurt dat wel.
+
+## 2. Per systeem
+
+| Systeem | Aanbevolen route | Wat er nog nodig is |
+|---|---|---|
+| **Microsoft 365** (e-mail) | Een SMTP-plugin met Microsoft 365-koppeling (bijv. WP Mail SMTP of FluentSMTP). Zet daarna bij Aanvragen › Instellingen de e-mail op "versturen". | Een beheerder van de Microsoft 365-omgeving die de koppeling autoriseert. |
+| **Microsoft 365** (Teams, Lists, Outlook) | Webhook naar Power Automate. | Een flow die het JSON-bericht ontvangt. |
+| **Mailchimp** | De officiële plugin "Mailchimp for WordPress", of de webhook bij `newsletter_confirmed`. | Mailchimp-account en lijst; de API-sleutel gaat alleen in de plugin-instellingen. |
+| **Cirqll** (CRM) | Via de webhook en een automatisering. | Navragen bij Cirqll welke importroute of API zij officieel ondersteunen. Er is bewust niets verzonnen. |
+| **Leadinfo** | De officiële trackingcode via een cookie-/consenttool, pas laden na toestemming. | Leadinfo-account en een consenttool (bijv. Complianz of Cookiebot). Niet in de code opgenomen. |
+
+## 3. Voor ontwikkelaars: WordPress-actions
+
+```php
+do_action( 'nexr/submission_created', $id, $type, $fields );
+do_action( 'nexr/newsletter_confirmed', $id, $email, $first_name );
+do_action( 'nexr/newsletter_unsubscribed', $id, $email );
+do_action( 'nexr/submission_status_changed', $id, $old_status, $new_status );
+```
+
+Formulieren uitbreiden kan met het filter `nexr/form_definitions`.

@@ -1,0 +1,86 @@
+# NexR-website: alleen eigen thema, plugin, tools en documentatie horen in Git.
+
+# --- Persoonsgegevens, inhoud met namen, bronbestanden -----------------------
+seed-inhoud/
+/personen*.json
+*.pdf
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.csv
+*.pptx
+
+# --- Media en uploads (staan in WordPress, niet in Git) ----------------------
+wp-content/uploads/
+nexr-private/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.heic
+*.mp4
+*.mov
+# Uitzondering: kleine, eigen thema-afbeeldingen mogen wel mee
+!wp-content/themes/nexr/assets/img/**
+
+# --- Databases, dumps en LocalWP ---------------------------------------------
+*.sql
+*.sql.gz
+*.sqlite
+*.db
+*.zip
+*.tar
+*.tar.gz
+*.wpress
+local-site.json
+/app/
+/conf/
+/logs/
+LOKALE-BEHEERDER-LOGIN.txt
+
+# --- Geheimen en configuratie -------------------------------------------------
+.env
+.env.*
+wp-config.php
+wp-config-local.php
+*.key
+*.pem
+*.p12
+auth.json
+*.secret
+*credentials*
+*wachtwoord*
+*password*
+Domeinnamen*
+
+# --- Cache, logs en tijdelijke bestanden --------------------------------------
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.cache/
+cache/
+tmp/
+temp/
+node_modules/
+vendor/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# --- Overige WordPress-bestanden (core, plugins van derden) -------------------
+wp-admin/
+wp-includes/
+wp-content/plugins/*
+!wp-content/plugins/nexr-core/
+wp-content/themes/*
+!wp-content/themes/nexr/
+wp-content/languages/
+wp-content/upgrade/
+wp-content/elementor/

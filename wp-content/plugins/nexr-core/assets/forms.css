@@ -1,0 +1,86 @@
+/* NexR Core – formulieren. Kleuren via CSS-variabelen, zodat het thema ze kan overschrijven. */
+.nx-form {
+	--nxf-accent: var(--nx-pink, #E00D7C);
+	--nxf-accent-dark: var(--nx-pink-dark, #B80A66);
+	--nxf-text: var(--nx-black, #000);
+	--nxf-muted: var(--nx-grey-dark, #404040);
+	--nxf-border: #767676;
+	--nxf-bg: #fff;
+	--nxf-error: #B3261E;
+	--nxf-radius: 10px;
+	display: grid;
+	gap: 1.1rem;
+	max-width: 44rem;
+	color: var(--nxf-text);
+}
+.nx-form--compact { gap: .8rem; }
+.nx-form__required-note,
+.nx-form__privacy,
+.nx-field__help { font-size: .875rem; color: var(--nxf-muted); margin: 0; }
+.nx-form__privacy a { color: inherit; text-decoration: underline; }
+.nx-field { display: grid; gap: .35rem; margin: 0; border: 0; padding: 0; min-width: 0; }
+.nx-field__label { font-weight: 700; font-size: 1rem; padding: 0; }
+.nx-field__req { color: var(--nxf-accent-dark); }
+.nx-form input[type="text"],
+.nx-form input[type="email"],
+.nx-form input[type="tel"],
+.nx-form input[type="url"],
+.nx-form select,
+.nx-form textarea {
+	width: 100%;
+	box-sizing: border-box;
+	font: inherit;
+	font-size: 1rem;
+	line-height: 1.4;
+	color: var(--nxf-text);
+	background: var(--nxf-bg);
+	border: 1.5px solid var(--nxf-border);
+	border-radius: var(--nxf-radius);
+	padding: .75rem .9rem;
+	min-height: 48px;
+	transition: border-color .15s ease, box-shadow .15s ease;
+}
+.nx-form textarea { min-height: 8rem; resize: vertical; }
+.nx-form input:hover, .nx-form select:hover, .nx-form textarea:hover { border-color: var(--nxf-text); }
+.nx-form input:focus-visible,
+.nx-form select:focus-visible,
+.nx-form textarea:focus-visible,
+.nx-form button:focus-visible,
+.nx-form a:focus-visible,
+.nx-form__summary:focus-visible {
+	outline: 3px solid var(--nxf-text);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 6px rgba(224, 13, 124, .35);
+}
+.nx-choices { display: grid; gap: .4rem; }
+.nx-choice { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; line-height: 1.45; }
+.nx-choice input { width: 1.25rem; height: 1.25rem; margin: .1rem 0 0; flex: none; accent-color: var(--nxf-accent); }
+.nx-choice input:focus-visible { outline: 3px solid var(--nxf-text); outline-offset: 2px; }
+.nx-field.has-error input,
+.nx-field.has-error select,
+.nx-field.has-error textarea { border-color: var(--nxf-error); border-width: 2px; }
+.nx-field__error { color: var(--nxf-error); font-weight: 600; font-size: .9rem; margin: 0; }
+.nx-field__error::before { content: "⚠ "; }
+.nx-field__error[hidden] { display: none; }
+.nx-form__summary {
+	border: 2px solid var(--nxf-error);
+	border-left-width: 6px;
+	border-radius: var(--nxf-radius);
+	padding: 1rem 1.25rem;
+	background: #FDF2F1;
+}
+.nx-form__summary[hidden] { display: none; }
+.nx-form__summary-title { font-weight: 700; margin: 0 0 .4rem; }
+.nx-form__summary ul { margin: 0; padding-left: 1.2rem; }
+.nx-form__summary a { color: var(--nxf-error); font-weight: 600; }
+.nx-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.nx-form__actions { margin-top: .25rem; }
+.nx-form .nx-btn--primary[aria-busy="true"] { opacity: .7; cursor: progress; }
+.nx-form .screen-reader-text,
+.nx-thanks .screen-reader-text {
+	border: 0; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; width: 1px; word-wrap: normal !important;
+}
+.nx-field--booklet-fixed .nx-field__label { font-weight: 400; }
+@media (prefers-reduced-motion: reduce) {
+	.nx-form * { transition: none !important; }
+}
