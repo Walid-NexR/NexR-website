@@ -105,15 +105,29 @@ function nexr_url( string $slug ): string {
 
 /** CTA-blok onder blogberichten: boekje + gesprek. */
 function nexr_post_cta(): void {
+	// Verbeterronde dec. 2026: de vervolgstap sluit aan op het onderwerp van het artikel.
+	// Staat het artikel in de categorie The Predictive Index, dan is de vragenlijst de logische eerste stap.
+	// (De categorie kies je in de editor; een losse vermelding van PI in de tekst telt bewust niet.)
+	$pi = has_category( 'the-predictive-index', get_the_ID() );
 	?>
 	<aside class="nx-post-cta" aria-labelledby="nx-post-cta-title">
 		<p class="nx-eyebrow">Verder praten?</p>
-		<h2 id="nx-post-cta-title" class="nx-post-cta__title">Benieuwd wat dit voor jouw team of organisatie betekent?</h2>
-		<p>Vraag gratis het NexR-boekje aan, of plan een vrijblijvend kennismakingsgesprek.</p>
-		<p class="nx-btn-row">
-			<a class="nx-btn nx-btn--primary" href="<?php echo esc_url( nexr_url( 'downloads' ) ); ?>">Vraag het boekje aan</a>
-			<a class="nx-btn nx-btn--ghost" href="<?php echo esc_url( nexr_url( 'contact' ) ); ?>">Plan een kennismaking</a>
-		</p>
+		<?php if ( $pi ) : ?>
+			<h2 id="nx-post-cta-title" class="nx-post-cta__title">Ervaar zelf hoe The Predictive Index werkt</h2>
+			<p>Vul de PI-gedragsvragenlijst in. Daarna lichten we de uitkomst persoonlijk toe. Vrijblijvend: je zit nergens aan vast.</p>
+			<p class="nx-btn-row">
+				<a class="nx-btn nx-btn--primary" href="<?php echo esc_url( nexr_url( 'pi-vragenlijst' ) ); ?>">Probeer de PI-vragenlijst</a>
+				<a class="nx-btn nx-btn--ghost" href="<?php echo esc_url( nexr_url( 'the-predictive-index' ) ); ?>">Meer over The Predictive Index</a>
+			</p>
+		<?php else : ?>
+			<h2 id="nx-post-cta-title" class="nx-post-cta__title">Benieuwd wat dit voor jouw team of organisatie betekent?</h2>
+			<p>Vraag gratis het NexR-boekje aan, of plan een vrijblijvend kennismakingsgesprek.</p>
+			<p class="nx-btn-row">
+				<a class="nx-btn nx-btn--primary" href="<?php echo esc_url( nexr_url( 'downloads' ) ); ?>">Vraag het boekje aan</a>
+				<a class="nx-btn nx-btn--ghost" href="<?php echo esc_url( nexr_url( 'contact' ) ); ?>">Plan een kennismaking</a>
+			</p>
+		<?php endif; ?>
+		<p class="nx-post-cta__more">Liever nieuwe artikelen in je mailbox? <a href="#nexr-form-newsletter-footer">Schrijf je in voor de nieuwsbrief</a>.</p>
 	</aside>
 	<?php
 }

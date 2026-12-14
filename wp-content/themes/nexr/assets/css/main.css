@@ -604,3 +604,17 @@ a.page-numbers:hover { border-color: var(--nx-black); }
 .nx-booklet__cta { margin-top: auto !important; }
 .nx-video { max-width: 960px; }
 .nx-video video, .nx-video .elementor-wrapper { border-radius: var(--nx-radius); overflow: hidden; background: #000; }
+
+/* Verbeterronde dec. 2026: bewijsregel in de kop en aanbod direct eronder */
+.nx-hero-proof { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; font-size: .9rem; color: rgba(255,255,255,.85); }
+.nx-hero-proof img { width: 120px; height: auto; background: #fff; border-radius: 6px; padding: 6px 8px; }
+.nx-section--tight-top { padding-top: clamp(40px, 5vw, 64px); }
+.nx-section--tight-top .nx-grid-3 .elementor-widget-text-editor p { margin-bottom: .6em; }
+
+.nx-img-accent.nx-focus-top img { object-position: 50% 12%; }
+.nx-post-cta__more { margin: 16px 0 0; font-size: .9rem; }
+/* Homepagekop compacter op desktop, zodat het aanbod al aan de onderrand van het eerste scherm begint. */
+@media (min-width: 901px) {
+	.nx-hero .nx-img-tall img { aspect-ratio: 5 / 4; }
+	.elementor .e-con.nx-hero { --padding-top: clamp(2.5rem, 4vw, 4rem); --padding-bottom: clamp(2.5rem, 4vw, 4rem); }
+}

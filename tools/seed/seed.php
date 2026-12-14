@@ -561,22 +561,30 @@ nxs_elementor( $p['home'], [
 		nxs_con( [
 			nxs_eyebrow( 'Hi, wij zijn NexR®' ),
 			nxs_h( 'Durf te <em>connecten</em>', 'h1' ),
-			nxs_lead( 'Wij zijn er voor ambitieuze organisaties die om hulp durven vragen. Wij geloven dat de wereld een beetje mooier wordt door sterke connecties. Daarom ontwikkelen we connecties in teams en organisaties, voor impact op vandaag én morgen.' ),
+			nxs_lead( 'Wij zijn er voor ambitieuze organisaties die om hulp durven vragen. NexR helpt je met organisatieontwikkeling, team- en leiderschapsontwikkeling en The Predictive Index: samen, bedrijfskundig en vriendelijk rebels.' ),
 			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ), nxs_btn( 'Download het gratis boekje', $u['downloads'], 'light' ) ] ),
+			nxs_html( '<p class="nx-hero-proof"><img src="' . esc_url( (string) wp_get_attachment_image_url( $img['pi_elite'], 'medium' ) ) . '" alt="" width="120" loading="lazy"> Elite Associate partner van The Predictive Index</p>' ),
 			nxs_html( $icons_html ),
 		], 'nx-col' ),
-		nxs_con( [ nxs_img( $img['spreker'], 'nx-img-rounded nx-img-tall nx-img-accent', 'large' ) ], 'nx-col' ),
+		nxs_con( [ nxs_img( $img['spreker'], 'nx-img-rounded nx-img-tall nx-img-accent nx-focus-top', 'large' ) ], 'nx-col' ),
 	] ),
 
-	nxs_section( 'nx-split nx-split--reverse', [
-		nxs_con( [ nxs_img( $img['tafel'], 'nx-img-rounded nx-img-tall nx-reveal', 'large' ) ], 'nx-col' ),
+	// Aanbod direct onder de kop (verbeterronde dec. 2026): wat NexR biedt moet in scherm 1-2 staan, niet in scherm 4.
+	nxs_section( 'nx-section--tight-top', [
 		nxs_con( [
-			nxs_eyebrow( 'Waarom we bestaan' ),
-			nxs_h( 'Een mooiere wereld door <em>sterke connecties</em>' ),
-			nxs_text( '<p>Sterke connecties zorgen ervoor dat jouw team en organisatie in het optimum komt én blijft. Dat betekent dat je de dingen van vandaag goed doet en morgen de goede dingen doet. Zo blijf je als team en organisatie succesvol, vandaag én morgen.</p><p>We werken altijd vanuit “wat er is” naar het hoogst haalbare. Dat noemen wij het optimum.</p>' ),
-			nxs_text( '<p>“Mensen, teams en organisaties in staat stellen om continu te presteren en te groeien.”</p>', 'nx-quote-big' ),
-			nxs_textlink( 'Lees hoe we werken', $u['wat'] ),
-		], 'nx-col nx-reveal' ),
+			nxs_eyebrow( 'Wat we doen' ),
+			nxs_h( 'Waar we je mee helpen' ),
+		], 'nx-narrow' ),
+		nxs_con( [
+			nxs_card( [ nxs_icon_html( 'structuur' ), nxs_h( 'Organisatieontwikkeling', 'h3' ), nxs_text( '<p>Een optimale structuur, een kansrijke en gedragen strategie en een impactvolle bedoeling, in samenhang.</p>' ), nxs_textlink( 'Bekijk wat we doen', $u['wat'] ) ] ),
+			nxs_card( [ nxs_icon_html( 'mens' ), nxs_h( 'Team en leiderschap', 'h3' ), nxs_text( '<p>Teamcoaching, individuele coaching en trainingen in bewust leiderschap, samenwerken en besluiten nemen.</p>' ), nxs_textlink( 'Bekijk coaching en training', $u['wat'] . '#programmas' ) ] ),
+			nxs_card( [ nxs_icon_html( 'strategie' ), nxs_h( 'The Predictive Index', 'h3' ), nxs_text( '<p>Inzicht in gedrag, drijfveren en cognitief vermogen bij werving en selectie, talent- en teamontwikkeling.</p>' ), nxs_textlink( 'Ontdek The Predictive Index', $u['pi'] ) ] ),
+		], 'nx-grid-3' ),
+	] ),
+
+	nxs_section( 'nx-section--soft', [
+		nxs_con( [ nxs_eyebrow( 'Klantervaringen' ), nxs_h( 'Wat klanten over ons zeggen' ) ], 'nx-narrow' ),
+		nxs_sc( '[nexr_testimonials ids="' . $tq( [ 'bigworks', 'tol', 'intellect' ] ) . '"]' ),
 	] ),
 
 	nxs_section( 'nx-section--soft', [
@@ -602,42 +610,14 @@ nxs_elementor( $p['home'], [
 		], 'nx-grid-3 nx-steps' ),
 	] ),
 
-	nxs_section( 'nx-section--dark nx-split', [
-		nxs_con( [
-			nxs_eyebrow( 'Zo werken wij' ),
-			nxs_h( 'Samen, bedrijfskundig en <em>vriendelijk rebels</em>' ),
-			nxs_lead( 'Werken met NexR® doe je voor positieve impact op team- en organisatieontwikkeling.' ),
-		], 'nx-col' ),
-		nxs_con( [
-			nxs_text( nxs_ul( [
-				'We werken altijd vanuit “wat er al is” naar het hoogst haalbare: het optimum.',
-				'We geloven in connectie en blijven daarom aangehaakt bij jouw organisatie.',
-				'We zijn rebels en doen het vaak net even anders dan anders.',
-				'We geven veel om kwaliteit: wat we doen is doordacht en inhoudelijk onderbouwd.',
-				'We doen alleen maatwerk: iedere organisatie, elk team en iedere medewerker verdient een eigen aanpak.',
-			] ) ),
-		], 'nx-col nx-reveal' ),
-	] ),
-
 	nxs_section( 'nx-split', [
 		nxs_con( [
 			nxs_eyebrow( 'The Predictive Index®' ),
 			nxs_h( 'Betere beslissingen over mensen, op basis van data' ),
 			nxs_text( '<p>The Predictive Index (PI) geeft inzicht in gedrag, drijfveren en cognitief vermogen binnen je team. Dat helpt bij werving en selectie, talentontwikkeling en teamontwikkeling. NexR is Elite Associate partner van Humanostics en levert The Predictive Index aan haar klanten.</p>' ),
-			nxs_btns( [ nxs_btn( 'Ontdek The Predictive Index', $u['pi'] ), nxs_btn( 'Probeer de vragenlijst', $u['pivragen'], 'ghost' ) ] ),
+			nxs_btns( [ nxs_btn( 'Ontdek The Predictive Index', $u['pi'] ), nxs_btn( 'Probeer gratis de PI-vragenlijst', $u['pivragen'], 'ghost' ) ] ),
 		], 'nx-col nx-reveal' ),
 		nxs_con( [ nxs_img( $img['zaal'], 'nx-img-rounded nx-img-wide nx-reveal', 'large' ) ], 'nx-col' ),
-	] ),
-
-	nxs_section( 'nx-section--soft', [
-		nxs_con( [ nxs_eyebrow( 'Klantervaringen' ), nxs_h( 'Wat klanten over ons zeggen' ) ], 'nx-narrow' ),
-		nxs_sc( '[nexr_testimonials ids="' . $tq( [ 'bigworks', 'tol', 'intellect' ] ) . '"]' ),
-	] ),
-
-	nxs_section( '', [
-		nxs_con( [ nxs_eyebrow( 'Kennisbank' ), nxs_h( 'Lees verder over teams en organisaties' ) ], 'nx-narrow' ),
-		nxs_block( 'posts', [ 'count' => 3 ] ),
-		nxs_btns( [ nxs_btn( 'Naar de kennisbank', $u['blog'], 'ghost' ) ] ),
 	] ),
 
 	nxs_section( 'nx-section--pink nx-split', [
@@ -647,6 +627,12 @@ nxs_elementor( $p['home'], [
 			nxs_text( '<p>Lees in je eigen tempo over het NexR Optimum, onze aanpak en ervaringen van klanten. Laat je e-mailadres achter en je ontvangt direct een persoonlijke downloadlink.</p>' ),
 		], 'nx-col' ),
 		nxs_con( [ nxs_sc( '[nexr_form type="booklet" booklet="' . $b_nexr . '" compact="1" id="home"]' ) ], 'nx-form-panel' ),
+	] ),
+
+	nxs_section( 'nx-section--soft', [
+		nxs_con( [ nxs_eyebrow( 'Kennisbank' ), nxs_h( 'Lees verder over teams en organisaties' ) ], 'nx-narrow' ),
+		nxs_block( 'posts', [ 'count' => 3 ] ),
+		nxs_btns( [ nxs_btn( 'Naar de kennisbank', $u['blog'], 'ghost' ) ] ),
 	] ),
 
 	nxs_section( 'nx-section--dark nx-center', [
@@ -730,7 +716,7 @@ nxs_elementor( $p['wat'], [
 				nxs_text( nxs_ul( [ 'Individuele coaching, zoals leiderschapscoaching en systemische coaching', 'Teamcoaching en teamdagen die samenwerking versterken', 'Trainingen in bewust leiderschap, coachend leidinggeven en besluitvorming', 'Training en begeleiding in het gebruik van The Predictive Index' ] ) ),
 			] ),
 		], 'nx-col' ),
-	] ),
+		], [ '_element_id' => 'programmas' ] ),
 
 	nxs_section( 'nx-section--dark nx-split', [
 		nxs_con( [
@@ -896,6 +882,36 @@ nxs_elementor( $p['wie'], [
 			nxs_lead( 'Samen met onze partners vormen we de NexR-community: zelfstandige professionals die vanuit dezelfde bedoeling werken aan het optimum van teams en organisaties.' ),
 		], 'nx-narrow' ),
 		nxs_block( 'people', [ 'group' => 'partners' ] ),
+	] ),
+
+	// Verplaatst van de homepage (verbeterronde dec. 2026): missie en werkwijze horen bij 'Wie zijn we'.
+	nxs_section( 'nx-split nx-split--reverse', [
+		nxs_con( [ nxs_img( $img['tafel'], 'nx-img-rounded nx-img-tall nx-reveal', 'large' ) ], 'nx-col' ),
+		nxs_con( [
+			nxs_eyebrow( 'Waarom we bestaan' ),
+			nxs_h( 'Een mooiere wereld door <em>sterke connecties</em>' ),
+			nxs_text( '<p>Sterke connecties zorgen ervoor dat jouw team en organisatie in het optimum komt én blijft. Dat betekent dat je de dingen van vandaag goed doet en morgen de goede dingen doet. Zo blijf je als team en organisatie succesvol, vandaag én morgen.</p><p>We werken altijd vanuit “wat er is” naar het hoogst haalbare. Dat noemen wij het optimum.</p>' ),
+			nxs_text( '<p>“Mensen, teams en organisaties in staat stellen om continu te presteren en te groeien.”</p>', 'nx-quote-big' ),
+			nxs_textlink( 'Lees hoe we werken', $u['wat'] ),
+		], 'nx-col nx-reveal' ),
+	] ),
+
+	nxs_section( 'nx-section--pink nx-split', [
+		nxs_con( [
+			nxs_eyebrow( 'Zo werken wij' ),
+			nxs_h( 'Samen, bedrijfskundig en <em>vriendelijk rebels</em>' ),
+			nxs_lead( 'Werken met NexR® doe je voor positieve impact op team- en organisatieontwikkeling.' ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'], 'dark' ) ] ),
+		], 'nx-col' ),
+		nxs_con( [
+			nxs_text( nxs_ul( [
+				'We werken altijd vanuit “wat er al is” naar het hoogst haalbare: het optimum.',
+				'We geloven in connectie en blijven daarom aangehaakt bij jouw organisatie.',
+				'We zijn rebels en doen het vaak net even anders dan anders.',
+				'We geven veel om kwaliteit: wat we doen is doordacht en inhoudelijk onderbouwd.',
+				'We doen alleen maatwerk: iedere organisatie, elk team en iedere medewerker verdient een eigen aanpak.',
+			] ) ),
+		], 'nx-col nx-reveal' ),
 	] ),
 
 	nxs_section( 'nx-section--dark nx-split nx-anchor-offset', [

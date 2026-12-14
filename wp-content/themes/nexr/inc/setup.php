@@ -40,6 +40,24 @@ add_action( 'wp_enqueue_scripts', static function () {
 	$js  = NEXR_THEME_DIR . '/assets/js/main.js';
 	wp_enqueue_style( 'nexr-main', NEXR_THEME_URI . '/assets/css/main.css', [], NEXR_THEME_VERSION . '.' . ( file_exists( $css ) ? filemtime( $css ) : 0 ) );
 	wp_enqueue_script( 'nexr-main', NEXR_THEME_URI . '/assets/js/main.js', [], NEXR_THEME_VERSION . '.' . ( file_exists( $js ) ? filemtime( $js ) : 0 ), [ 'in_footer' => true, 'strategy' => 'defer' ] );
+	// Meetbare conversies (verbeterronde dec. 2026): op een bedankpagina geeft het thema het formuliertype door
+	// aan main.js, dat alleen een event in window.dataLayer zet. Er wordt hier niets verstuurd: pas een
+	// tagmanager met toestemmingsbeheer (zoals op nexr.nl) kan het event na opt-in doorsturen.
+	if ( is_page() && function_exists( 'nexr_setting' ) ) {
+		$thanks = [
+			'page_thanks_contact'    => 'contact',
+			'page_thanks_booklet'    => 'boekje',
+			'page_thanks_partner'    => 'partner',
+			'page_thanks_assessment' => 'pi_vragenlijst',
+			'page_thanks_newsletter' => 'nieuwsbrief',
+		];
+		foreach ( $thanks as $key => $type ) {
+			if ( (int) nexr_setting( $key, 0 ) === get_queried_object_id() ) {
+				wp_add_inline_script( 'nexr-main', 'window.nexrConversion = ' . wp_json_encode( $type ) . ';', 'before' );
+				break;
+			}
+		}
+	}
 	// Formulierstijlen altijd beschikbaar (footer bevat het nieuwsbriefformulier).
 	if ( wp_style_is( 'nexr-forms', 'registered' ) ) {
 		wp_enqueue_style( 'nexr-forms' );

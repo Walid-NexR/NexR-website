@@ -67,3 +67,32 @@
 		reveal.forEach(function (el) { el.classList.add('is-visible'); });
 	}
 })();
+
+/*
+ * Meetbare acties (verbeterronde dec. 2026).
+ * Zet alleen events in window.dataLayer; dit script verstuurt zelf niets en bevat geen persoonsgegevens.
+ * Een tagmanager met toestemmingsbeheer kan ze later na opt-in doorsturen (zie docs/meten-en-verbeteren).
+ *   nexr_cta_click  : klik op een knop of tekstlink in de pagina (tekst, doelpad, paginapad)
+ *   nexr_conversion : bedankpagina na een geslaagde, opgeslagen inzending (formuliertype)
+ */
+(function () {
+	'use strict';
+	var dl = window.dataLayer = window.dataLayer || [];
+	var path = function (href) {
+		try { var u = new URL(href, location.href); return u.origin === location.origin ? u.pathname + u.hash : u.hostname; } catch (e) { return ''; }
+	};
+	// Alleen na een echte, opgeslagen inzending (de formulierafhandeling zet dan nx_r in de URL), niet bij een los bezoek of spam.
+	if (window.nexrConversion && /[?&]nx_r=/.test(location.search)) {
+		dl.push({ event: 'nexr_conversion', form_type: window.nexrConversion, page_path: location.pathname });
+	}
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest && e.target.closest('main a.elementor-button, main .nx-textlink-w a, main a.nx-btn, main .nx-booklet a, main .nx-post-cta a');
+		if (!a) { return; }
+		dl.push({
+			event: 'nexr_cta_click',
+			cta_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+			cta_target: path(a.getAttribute('href') || ''),
+			page_path: location.pathname
+		});
+	});
+})();
