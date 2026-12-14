@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideale indeling homepage (wireframe, onderzoeksgebaseerd)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, "Segoe UI", Arial, sans-serif; color: #111; background: #fff; }
+  header { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 64px; border-bottom: 1px solid #eee; }
+  header .logo { font-weight: 800; font-size: 26px; }
+  header nav a { margin-left: 28px; color: #111; text-decoration: none; font-size: 15px; }
+  header nav a.cta { background: #E2137D; color: #fff; padding: 10px 18px; border-radius: 99px; }
+  .nx-wf-section { padding: 72px 64px; }
+  .soft { background: #f2f2f2; }
+  .dark { background: #111; color: #fff; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 28px; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 14px; padding: 24px; color: #111; }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 10px; }
+  h1 { font-size: 64px; line-height: 1.02; margin: 0 0 16px; }
+  h2 { font-size: 38px; line-height: 1.1; margin: 0 0 12px; }
+  h3 { font-size: 21px; margin: 0 0 8px; }
+  p { margin: 0 0 12px; max-width: 60ch; }
+  .nx-btn { display: inline-block; padding: 13px 22px; border-radius: 99px; font-weight: 700; text-decoration: none; margin: 8px 10px 0 0; background: #E2137D; color: #fff; }
+  .nx-btn.ghost { background: transparent; color: inherit; border: 2px solid currentColor; }
+  .ph { width: 100%; border-radius: 14px; background: #cfcfcf; display: block; }
+  .proof { display: flex; gap: 18px; align-items: center; margin-top: 26px; flex-wrap: wrap; }
+  .proof span { font-size: 13px; color: #888; }
+  .proof .logo { width: 110px; height: 38px; border-radius: 6px; background: #444; display: inline-block; }
+  .dark .proof .logo { background: #555; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; background: #fff7ed; color: #b45309; border: 1px solid #b45309; padding: 2px 8px; border-radius: 4px; margin-bottom: 10px; }
+  .quote { font-size: 24px; line-height: 1.35; font-weight: 600; }
+  @media (max-width: 760px) {
+    header { padding: 0 18px; height: 64px; } header nav a:not(.cta) { display: none; }
+    .nx-wf-section { padding: 44px 18px; }
+    .split, .grid3 { grid-template-columns: 1fr; gap: 22px; }
+    h1 { font-size: 40px; } h2 { font-size: 28px; }
+    .hero-img { max-height: 220px; object-fit: cover; }
+  }
+</style>
+</head>
+<body>
+<header><span class="logo">nexr</span><nav><a href="#">Wat we doen</a><a href="#">The Predictive Index</a><a href="#">Wie zijn we</a><a href="#">Kennisbank</a><a href="#">Downloads</a><a class="cta" href="#">Neem contact op</a></nav></header>
+
+<section class="nx-wf-section dark" data-nx-section>
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Hi, wij zijn NexR®</p>
+      <h1>Durf te connecten</h1>
+      <p>Organisatieontwikkeling, teamontwikkeling en leiderschap, en The Predictive Index. Eén zin die zegt wat NexR doet en voor wie.</p>
+      <a class="nx-btn" href="#">Plan een kennismaking</a><a class="nx-btn ghost" href="#">Download het gratis boekje</a>
+      <div class="proof"><span>Elite Associate partner The Predictive Index</span><i class="logo"></i><i class="logo"></i><i class="logo"></i></div>
+    </div>
+    <img class="ph hero-img" alt="Foto met gezichten in beeld" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='420'/%3E" width="600" height="420">
+  </div>
+</section>
+
+<section class="nx-wf-section" data-nx-section>
+  <div class="wrap">
+    <p class="eyebrow">Wat we doen</p>
+    <h2>Waar we je mee helpen</h2>
+    <div class="grid3">
+      <div class="card"><h3>Organisatieontwikkeling</h3><p>Bedoeling, strategie, structuur en mens in balans.</p><a href="#">Lees meer →</a></div>
+      <div class="card"><h3>Team en leiderschap</h3><p>Coaching en training voor teams en leidinggevenden.</p><a href="#">Lees meer →</a></div>
+      <div class="card"><h3>The Predictive Index</h3><p>Inzicht in gedrag en drijfveren bij werving en ontwikkeling.</p><a href="#">Lees meer →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="nx-wf-section soft" data-nx-section>
+  <div class="wrap split">
+    <div><p class="eyebrow">Klantervaring</p><h2>Wat klanten zeggen</h2><p class="quote">"Eén bestaande, goedgekeurde klantervaring."</p><p>Naam, functie, organisatie</p><a class="nx-btn ghost" href="#">Meer klantervaringen</a></div>
+    <div class="proof"><i class="logo"></i><i class="logo"></i><i class="logo"></i><i class="logo"></i></div>
+  </div>
+</section>
+
+<section class="nx-wf-section" data-nx-section>
+  <div class="wrap split">
+    <div><p class="eyebrow">Hoe we werken</p><h2>Het NexR Optimum</h2><p>Kort: vier elementen in samenhang, met een link naar Wat we doen.</p><a class="nx-btn ghost" href="#">Zo werken we</a></div>
+    <img class="ph" alt="Schema NexR Optimum" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='340'/%3E" width="600" height="340">
+  </div>
+</section>
+
+<section class="nx-wf-section soft" data-nx-section>
+  <div class="wrap split">
+    <img class="ph" alt="Voorkant boekje" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'/%3E" width="600" height="300">
+    <div><p class="eyebrow">Gratis boekje</p><h2>Eerst rustig lezen?</h2><p>Voor wie het boekje is en wat erin staat.</p><a class="nx-btn" href="#">Stuur mij het boekje</a></div>
+  </div>
+</section>
+
+<section class="nx-wf-section" data-nx-section>
+  <div class="wrap"><p class="eyebrow">Kennisbank</p><h2>Verder lezen</h2>
+    <div class="grid3"><div class="card"><h3>Artikel</h3><p>Korte samenvatting.</p></div><div class="card"><h3>Artikel</h3><p>Korte samenvatting.</p></div><div class="card"><h3>Artikel</h3><p>Korte samenvatting.</p></div></div>
+  </div>
+</section>
+
+<section class="nx-wf-section dark" data-nx-section>
+  <div class="wrap"><h2>Zullen we kennismaken?</h2><p>Vrijblijvend gesprek.</p><a class="nx-btn" href="#">Neem contact op</a></div>
+</section>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Voorspelde aandacht homepage: nu en ideale indeling</title>
+<style>
+  body { margin: 0; font: 15px/1.5 system-ui, "Segoe UI", Arial, sans-serif; color: #111; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px; }
+  .label { display: inline-block; border: 2px solid #b45309; color: #b45309; background: #fff7ed; font-weight: 800; font-size: 13px; padding: 6px 10px; border-radius: 6px; letter-spacing: .03em; }
+  h1 { font-size: 28px; margin: 12px 0 4px; } h2 { font-size: 19px; margin: 0 0 8px; }
+  .sub { color: #555; margin: 0 0 18px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr 300px; gap: 20px; align-items: start; }
+  .shot { border: 1px solid #ccc; border-radius: 8px; height: 1680px; overflow: hidden; position: relative; }
+  .shot img { width: 100%; display: block; }
+  .shot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(transparent, #fff); }
+  .mob { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mob .shot { height: 1180px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #ddd; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #f3f3f3; } td.n { text-align: right; white-space: nowrap; }
+  .box { border: 1px solid #ddd; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+  .scale { height: 14px; border-radius: 7px; background: linear-gradient(90deg, rgba(0,80,255,.35), #00be8c, #96e100, #ffc800, #ff5a00, #d70000); margin: 6px 0 2px; }
+  .muted { color: #666; font-size: 12px; }
+  ul { margin: 4px 0 0; padding-left: 18px; } li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="label">VOORSPELDE AANDACHT · HYPOTHESE OP BASIS VAN EYE-TRACKINGONDERZOEK · GEEN GEMETEN BEZOEKERSDATA</span>
+  <h1>Homepage: waar valt de aandacht, nu en in de ideale indeling?</h1>
+  <p class="sub">Desktop 1440 × 900. De kleur is een modelvoorspelling op basis van gepubliceerd onderzoek, toegepast op de echte opbouw van de pagina. Stippellijnen = einde van elk scherm.</p>
+  <div class="cols">
+    <div><h2>Nu (nexr.local)</h2><div class="shot"><img src="img/heatmap-home-nu-desktop.png" alt="Voorspelde aandacht op de huidige homepage"></div></div>
+    <div><h2>Ideale indeling (wireframe)</h2><div class="shot"><img src="img/heatmap-ideaal-desktop.png" alt="Voorspelde aandacht op de voorgestelde indeling"></div></div>
+    <div>
+      <div class="box"><strong>Legenda</strong><div class="scale"></div><div class="muted">weinig → veel voorspelde aandacht</div></div>
+      <div class="box">
+        <strong>Voorspeld aandeel per blok (model)</strong>
+        <table>
+          <tr><th>Nu</th><th>%</th></tr>
+          <tr><td>Kop "Durf te connecten"</td><td class="n">66</td></tr>
+          <tr><td>Missie "Een mooiere wereld"</td><td class="n">12</td></tr>
+          <tr><td>NexR Optimum</td><td class="n">8</td></tr>
+          <tr><td><strong>Aanbod (3 routes)</strong></td><td class="n"><strong>2</strong></td></tr>
+          <tr><td>Bedrijfskundig en rebels</td><td class="n">1</td></tr>
+          <tr><td>The Predictive Index</td><td class="n">3</td></tr>
+          <tr><td><strong>Klantervaringen</strong></td><td class="n"><strong>0,6</strong></td></tr>
+          <tr><td>Kennisbank</td><td class="n">2</td></tr>
+          <tr><td><strong>Boekje</strong></td><td class="n"><strong>0,6</strong></td></tr>
+          <tr><td>Slot-CTA</td><td class="n">0,4</td></tr>
+        </table>
+        <table style="margin-top:8px">
+          <tr><th>Ideaal</th><th>%</th></tr>
+          <tr><td>Kop + bewijsregel</td><td class="n">50</td></tr>
+          <tr><td><strong>Aanbod (3 routes)</strong></td><td class="n"><strong>24</strong></td></tr>
+          <tr><td><strong>Klantervaring</strong></td><td class="n"><strong>6</strong></td></tr>
+          <tr><td>NexR Optimum</td><td class="n">8</td></tr>
+          <tr><td><strong>Boekje</strong></td><td class="n"><strong>4</strong></td></tr>
+          <tr><td>Kennisbank</td><td class="n">4</td></tr>
+          <tr><td>Slot-CTA</td><td class="n">1</td></tr>
+        </table>
+        <p class="muted" style="margin-top:6px">Modeluitkomst, geen meting. Afgerond.</p>
+      </div>
+      <div class="box">
+        <strong>Wat het model gebruikt</strong>
+        <ul class="muted">
+          <li>57 % van de kijktijd in het eerste scherm, 74 % in de eerste twee (NN/g, 2018).</li>
+          <li>Boven de vouw ruim 65 % in de bovenste helft (NN/g, 2018).</li>
+          <li>Linkerhelft krijgt ongeveer 69 % van de kijktijd (NN/g, 2010; bevestigd 2024).</li>
+          <li>Koppen en begin van regels worden het eerst gescand: F- en layer-cake-patroon (NN/g, 2006/2017).</li>
+          <li>Knoppen en beeld krijgen extra gewicht.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <strong>Ideale indeling</strong>
+        <ol class="muted" style="padding-left:18px;margin:4px 0 0">
+          <li>Kop met één zin wat NexR doet + 2 knoppen + bewijsregel (PI-partner, klantlogo's)</li>
+          <li>Aanbod in 3 kaarten, in scherm 1–2</li>
+          <li>Eén klantervaring</li>
+          <li>NexR Optimum, kort</li>
+          <li>Boekje</li>
+          <li>Kennisbank</li>
+          <li>Kennismaken</li>
+        </ol>
+        <p class="muted" style="margin-top:6px">Missie en "bedrijfskundig en rebels" naar Wie zijn we.</p>
+      </div>
+    </div>
+  </div>
+  <h2 style="margin-top:26px">Mobiel 390 × 844</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr">
+    <div class="mob"><div><p class="muted">Nu</p><div class="shot"><img src="img/heatmap-home-nu-mobiel.png" alt="Mobiel nu"></div></div><div><p class="muted">Ideaal</p><div class="shot"><img src="img/heatmap-ideaal-mobiel.png" alt="Mobiel ideaal"></div></div></div>
+    <div class="box">
+      <strong>Mobiel: wat opvalt</strong>
+      <ul class="muted">
+        <li>Nu: het aanbod begint pas rond scherm 5, klantervaringen rond scherm 9 en het boekje rond scherm 13.</li>
+        <li>Ideaal: aanbod in scherm 2, klantervaring in scherm 2–3, boekje in scherm 4.</li>
+        <li>Knoppen in het eerste scherm houden; de foto onder de knoppen en minder hoog.</li>
+      </ul>
+      <p class="muted" style="margin-top:10px">Bronnen: nngroup.com/articles/scrolling-and-attention, /horizontal-attention-leans-left, /f-shaped-pattern-reading-web-content, /text-scanning-patterns-eyetracking.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -32,6 +32,26 @@ of verzonnen.
 nog niets. Daarom staat er in dit rapport bewust geen heatmap: een gesimuleerde heatmap zou de indruk wekken dat er
 gedrag is gemeten. Hoe je dat wél kunt meten, staat in hoofdstuk 6.
 
+### 2b. Voorspelde aandacht (onderzoeksgebaseerd, géén meting)
+
+Op verzoek is daarnaast een **voorspellingsheatmap** gemaakt: een model dat gepubliceerd eye-trackingonderzoek toepast
+op de echte opbouw van de pagina (posities van koppen, tekst, knoppen en beeld). Zie
+[`heatmap-vergelijking.html`](heatmap-vergelijking.html) en de wireframe [`ideale-indeling.html`](ideale-indeling.html).
+
+Modelregels en bronnen (Nielsen Norman Group):
+- 57 % van de kijktijd in het eerste scherm, 74 % in de eerste twee; boven de vouw ruim 65 % in de bovenste helft
+  ([Scrolling and attention](https://www.nngroup.com/articles/scrolling-and-attention/)).
+- Linkerhelft ca. 69 % van de kijktijd ([Horizontal attention leans left](https://www.nngroup.com/articles/horizontal-attention-leans-left/)).
+- Koppen en begin van regels worden eerst gescand ([F-pattern](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/),
+  [text scanning patterns](https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/)).
+- Knoppen en beeld krijgen extra gewicht (aanname van het model).
+
+Uitkomst (model, desktop): op de huidige homepage valt het aanbod (3 routes) in scherm 4 met ca. 2 % van de
+voorspelde aandacht, klantervaringen en het boekje elk onder 1 %. In de ideale indeling (aanbod direct na de kop,
+dan één klantervaring, Optimum, boekje, kennisbank, kennismaken) stijgt het aanbod naar ca. 24 %, de klantervaring
+naar ca. 6 % en het boekje naar ca. 4 %. Dit zijn modeluitkomsten om keuzes te onderbouwen; pas meting na livegang
+(hoofdstuk 6) laat zien of het klopt.
+
 ## 3. Beredenering (bevinding → bewijs → betekenis → voorstel → hoe meten)
 
 Feiten zijn vastgesteld in code, pdf of op de live site. "Betekenis" is interpretatie, "Voorstel" is aanbeveling.
