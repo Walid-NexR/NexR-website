@@ -578,7 +578,7 @@ nxs_elementor( $p['home'], [
 		nxs_con( [
 			nxs_card( [ nxs_h( 'Optimum Perspectief', 'h3' ), nxs_text( '<p>Onderzoek en advies. We brengen je organisatie scherp in kaart, zeggen eerlijk wat we zien en geven je een route naar je optimum.</p>' ), nxs_textlink( 'Lees meer over het Perspectief', $u['wat'] . '#aanbod' ) ] ),
 			nxs_card( [ nxs_h( 'Optimum Partnership', 'h3' ), nxs_text( '<p>Je benut ons als kritische en kundige partner. We blijven je op de voet volgen en geven gevraagd én ongevraagd feedback.</p>' ), nxs_textlink( 'Lees meer over het Partnership', $u['wat'] . '#aanbod' ) ] ),
-			nxs_card( [ nxs_h( 'PI-trainingen', 'h3' ), nxs_text( '<p>We trainen jouw mensen in The Predictive Index, zodat je zelf betere keuzes maakt over werving, teams en leiderschap.</p>' ), nxs_textlink( 'Ontdek The Predictive Index', $u['pi'] ) ] ),
+			nxs_card( [ nxs_h( 'The Predictive Index®', 'h3' ), nxs_text( '<p>Inzicht &amp; training van gedrag. Niet gokken, maar echt weten wat jouw mensen drijft, zodat je de hele HR-cyclus data-gedreven inricht.</p>' ), nxs_textlink( 'Ontdek The Predictive Index', $u['pi'] ) ] ),
 		], 'nx-grid-3' ),
 	] ),
 
@@ -679,8 +679,8 @@ nxs_elementor( $p['wat'], [
 				nxs_textlink( 'Vraag naar de mogelijkheden', $u['contact'] ),
 			] ),
 			nxs_card( [
-				nxs_h( 'PI-trainingen', 'h3' ),
-				nxs_text( '<p><strong>Zelf leren werken met data over mensen.</strong> Als Elite Associate partner van Humanostics leveren we The Predictive Index én trainen we jouw mensen erin. Zo vertaal je de inzichten zelf naar betere gesprekken, sterkere teams en scherpere keuzes.</p>' . nxs_ul( [ 'Training in het gebruik van The Predictive Index', 'Hulp bij werving en selectie, talent- en teamontwikkeling', 'Begeleiding tot je er zelfstandig mee werkt' ] ) ),
+				nxs_h( 'The Predictive Index®', 'h3' ),
+				nxs_text( '<p><strong>Inzicht &amp; training van gedrag.</strong> Niet gokken, maar echt weten. The Predictive Index is een wetenschappelijk onderbouwde, betrouwbare én gebruikersvriendelijke methode voor assessments van drijfveren en cognitief vermogen. Als Elite Associate partner van Humanostics leveren we PI én trainen we jouw mensen erin, zodat je de hele HR-cyclus data-gedreven inricht.</p>' . nxs_ul( [ 'Training in het gebruik van The Predictive Index', 'Hulp bij werving en selectie, talent- en teamontwikkeling', 'Begeleiding tot je er zelfstandig mee werkt' ] ) ),
 				nxs_textlink( 'Meer over The Predictive Index', $u['pi'] ),
 			] ),
 		], 'nx-grid-3' ),
