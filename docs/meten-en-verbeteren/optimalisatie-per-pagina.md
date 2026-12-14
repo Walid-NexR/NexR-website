@@ -40,9 +40,9 @@ De enige heatmap-achtige visual is de **voorspelde aandacht** voor de homepage
 - **Besluit en implementatie:**
   - Kop: de introductietekst noemt nu concreet de drie diensten. Er staat een bewijsregel bij: logo plus
     "Elite Associate partner van The Predictive Index", een bestaand feit.
-  - Direct onder de kop staat nu **"Waar we je mee helpen"**: drie kaarten (Organisatieontwikkeling, Team en
-    leiderschap, The Predictive Index), elk met één tekstlink naar de juiste pagina of het juiste anker.
-  - Daarna komen klantervaringen, het NexR Optimum, de werkroutes, The Predictive Index, het boekje (met
+  - Direct onder de kop staat nu **"Waar we je mee helpen"**: drie kaarten voor de drie diensten
+    (Consultancy, Echt meelopen, PI-trainingen), elk met één tekstlink, zonder iconen.
+  - Daarna komen klantervaringen, het NexR Optimum, The Predictive Index, het boekje (met
     formulier), de kennisbank en tot slot "Zullen we kennismaken?".
   - "Een mooiere wereld door sterke connecties" en "Samen, bedrijfskundig en vriendelijk rebels" zijn verplaatst
     naar Wie zijn we. Er is geen tekst verwijderd.
@@ -65,6 +65,12 @@ De enige heatmap-achtige visual is de **voorspelde aandacht** voor de homepage
   - [Feit] Er is één primaire knop per sectie ("Plan een kennismaking"), met het boekje als tweede keus.
   - [Feit] De kopfoto is een andere foto dan op de homepage, met de focus op de gezichten (vorige ronde).
 - **Implementatie in deze ronde:**
+  - "Ons aanbod" beschrijft nu drie duidelijk verschillende diensten: Consultancy, Echt meelopen en
+    PI-trainingen (anker `#aanbod`). Dit vervangt Optimum Perspectief, Programma en Partnership, die te veel
+    op elkaar leken. Het dubbele blok "Van inzicht naar blijvende beweging" op de homepage is daarom vervallen.
+  - Merkiconen worden alleen nog per betekenis gebruikt: vierkant = structuur, pijl = strategie, hart = mens &
+    leiderschap, cirkel = bedoeling. Kopjesbolletjes, de roze ring bij foto's, pijltjes achter tekstlinks en ronde
+    opsommingstekens zijn vervangen door neutrale vormen.
   - Het blok "Programma's / Waar we je mee helpen" heeft het anker `#programmas` gekregen. De homepagekaart
     "Team en leiderschap" linkt daar rechtstreeks naartoe.
 - **Meten:** klikken op "Plan een kennismaking", en contactformulieren met de verwijzer Wat we doen.
