@@ -41,7 +41,7 @@ De enige heatmap-achtige visual is de **voorspelde aandacht** voor de homepage
   - Kop: de introductietekst noemt nu concreet de drie diensten. Er staat een bewijsregel bij: logo plus
     "Elite Associate partner van The Predictive Index", een bestaand feit.
   - Direct onder de kop staat nu **"Waar we je mee helpen"**: drie kaarten voor de drie diensten
-    (Consultancy, Echt meelopen, PI-trainingen), elk met één tekstlink, zonder iconen.
+    (Optimum Perspectief, Optimum Partnership, PI-trainingen), elk met één tekstlink, zonder iconen.
   - Daarna komen klantervaringen, het NexR Optimum, The Predictive Index, het boekje (met
     formulier), de kennisbank en tot slot "Zullen we kennismaken?".
   - "Een mooiere wereld door sterke connecties" en "Samen, bedrijfskundig en vriendelijk rebels" zijn verplaatst
@@ -65,9 +65,9 @@ De enige heatmap-achtige visual is de **voorspelde aandacht** voor de homepage
   - [Feit] Er is één primaire knop per sectie ("Plan een kennismaking"), met het boekje als tweede keus.
   - [Feit] De kopfoto is een andere foto dan op de homepage, met de focus op de gezichten (vorige ronde).
 - **Implementatie in deze ronde:**
-  - "Ons aanbod" beschrijft nu drie duidelijk verschillende diensten: Consultancy, Echt meelopen en
-    PI-trainingen (anker `#aanbod`). Dit vervangt Optimum Perspectief, Programma en Partnership, die te veel
-    op elkaar leken. Het dubbele blok "Van inzicht naar blijvende beweging" op de homepage is daarom vervallen.
+  - "Ons aanbod" beschrijft nu drie duidelijk verschillende diensten: Optimum Perspectief (onderzoek en advies),
+    Optimum Partnership (echt meelopen) en PI-trainingen (anker `#aanbod`). De namen komen uit NexR's eigen
+    merkmateriaal (map Naamsbekendheid); Optimum Programma is opgegaan in deze drie. Het dubbele blok "Van inzicht naar blijvende beweging" op de homepage is daarom vervallen.
   - Merkiconen worden alleen nog per betekenis gebruikt: vierkant = structuur, pijl = strategie, hart = mens &
     leiderschap, cirkel = bedoeling. Kopjesbolletjes, de roze ring bij foto's, pijltjes achter tekstlinks en ronde
     opsommingstekens zijn vervangen door neutrale vormen.
