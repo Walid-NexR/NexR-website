@@ -594,3 +594,13 @@ a.page-numbers:hover { border-color: var(--nx-black); }
 .nx-card-icon .nx-oicon--bedoeling { color: var(--nx-pink); }
 .nx-section--dark .nx-card-icon .nx-oicon { color: #fff; }
 .elementor .nx-logo-img { text-align: left; } .elementor .nx-logo-img img { max-width: 240px; height: auto; }
+
+/* Verbeterronde december 2026 */
+.nx-focus-top img { object-position: 50% 30%; }
+.nx-booklet__label { font-size: .78rem !important; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--nx-black) !important; margin: .9rem 0 .35rem; }
+.nx-booklet__content ul { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .4rem; }
+.nx-booklet__content li { position: relative; padding-left: 1.4rem; font-size: .96rem; color: var(--nx-grey-dark); }
+.nx-booklet__content li::before { content: ""; position: absolute; left: 0; top: .5em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--nx-pink); }
+.nx-booklet__cta { margin-top: auto !important; }
+.nx-video { max-width: 960px; }
+.nx-video video, .nx-video .elementor-wrapper { border-radius: var(--nx-radius); overflow: hidden; background: #000; }

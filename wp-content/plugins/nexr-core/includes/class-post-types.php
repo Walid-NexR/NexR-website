@@ -72,7 +72,7 @@ class Nexr_Post_Types {
 			'public'        => false,
 			'show_ui'       => true,
 			'show_in_menu'  => 'edit.php?post_type=nexr_submission',
-			'supports'      => [ 'title', 'excerpt', 'thumbnail', 'page-attributes' ],
+			'supports'      => [ 'title', 'excerpt', 'editor', 'thumbnail', 'page-attributes' ],
 			'capability_type' => 'page',
 			'show_in_rest'  => false,
 			'rewrite'       => false,

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexR – UX-expertbeoordeling (hypothese, geen bezoekersdata)</title>
+<style>
+  :root { --pink:#E2137D; --ink:#111; --soft:#f3f3f3; --line:#ddd; --warn:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui, "Segoe UI", Arial, sans-serif; color:var(--ink); background:#fff; }
+  .wrap { max-width:1280px; margin:0 auto; padding:32px 28px 60px; }
+  h1 { font-size:30px; margin:0 0 4px; }
+  h2 { font-size:21px; margin:0 0 10px; }
+  h3 { font-size:16px; margin:0 0 6px; }
+  .sub { color:#555; margin:0 0 20px; }
+  .label { display:inline-block; border:2px solid var(--warn); color:var(--warn); background:#fff7ed; font-weight:700; letter-spacing:.04em; font-size:13px; padding:6px 10px; border-radius:6px; text-transform:uppercase; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:18px 0 28px; }
+  .box { border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:#fff; }
+  .box.soft { background:var(--soft); }
+  .box.dark { background:#111; color:#fff; border-color:#111; }
+  .box.dark .muted { color:#bbb; }
+  .muted { color:#666; font-size:13px; }
+  .panel { display:grid; grid-template-columns: 1.25fr 1fr; gap:22px; border:1px solid var(--line); border-radius:12px; padding:18px; margin:0 0 22px; }
+  .panel.single { grid-template-columns: 1fr; }
+  .shot { position:relative; border:1px solid #ccc; border-radius:6px; overflow:hidden; align-self:start; }
+  .shot img { display:block; width:100%; height:auto; }
+  .shot .tag { position:absolute; left:8px; top:8px; background:rgba(0,0,0,.78); color:#fff; font-size:11px; padding:3px 7px; border-radius:4px; letter-spacing:.03em; }
+  .pin { position:absolute; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%; background:var(--pink); color:#fff; font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center; border:3px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.4); }
+  .pin.scan { background:#111; }
+  .ring { position:absolute; border:3px dashed var(--pink); border-radius:8px; }
+  ol.f { margin:0; padding-left:0; list-style:none; counter-reset:f; }
+  ol.f li { margin:0 0 12px; padding-left:40px; position:relative; }
+  ol.f li::before { counter-increment:f; content:counter(f); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:50%; background:var(--pink); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px; }
+  .k { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#777; margin-right:4px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  ul { margin:6px 0 0; padding-left:18px; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; margin-right:18px; font-size:13px; }
+  .dot { width:18px; height:18px; border-radius:50%; display:inline-block; border:2px solid #fff; box-shadow:0 0 0 1px #999; }
+  @media (max-width:900px) { .grid, .panel, .two { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="label">UX-expertbeoordeling / hypothese — geen gemeten bezoekersdata</span>
+  <h1 style="margin-top:12px">NexR-website: bevindingen vóór de verbeterronde</h1>
+  <p class="sub">Lokale WordPress-site (nexr.local), vastgelegd op 14 december 2026 op 1440 px (desktop) en 390 px (mobiel). Alle nummers hieronder zijn beoordelingen van een expert op basis van schermafbeeldingen en de inhoud, géén klik-, scroll- of heatmapgegevens.</p>
+
+  <div class="grid">
+    <div class="box dark">
+      <h3>Echte heatmapdata</h3>
+      <p style="margin:0"><strong>Geen echte heatmapdata beschikbaar.</strong> Op nexr.nl draait geen heatmap- of sessie-opnametool (geen Hotjar, Clarity of vergelijkbaar gevonden in de broncode en de GTM-container). De nieuwe site meet nog niets.</p>
+      <p class="muted" style="margin:8px 0 0">Daarom staat hier ook geen heatmap: een gesimuleerde zou suggereren dat er gedrag is gemeten.</p>
+    </div>
+    <div class="box soft">
+      <h3>Wat er wél bestaat</h3>
+      <ul>
+        <li>nexr.nl: Google Analytics 4 en Google Tag Manager, met Leadinfo en LinkedIn Insight in de container.</li>
+        <li>Toestemming via Complianz (opt-in banner).</li>
+        <li>Geen toegang tot GA4 of Search Console vanuit deze werkplek: cijfers zijn dus niet bekeken.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Hoe te lezen</h3>
+      <div class="legend">
+        <span><i class="dot" style="background:#E2137D"></i>Bevinding (expert)</span><br>
+        <span><i class="dot" style="background:#111"></i>Verwachte leesvolgorde (hypothese)</span>
+      </div>
+      <p class="muted" style="margin:8px 0 0">De verwachte leesvolgorde volgt algemene ontwerpprincipes (grote kop eerst, dan beeld en knoppen). Het is een aanname die je pas na meting kunt bevestigen of verwerpen.</p>
+    </div>
+  </div>
+
+  <!-- Paneel 1: Wie zijn we hero -->
+  <div class="panel">
+    <div>
+      <div class="shot">
+        <img src="img/voor-wie-zijn-we-hero.jpg" alt="Huidige kop van de pagina Wie zijn we, desktop">
+        <span class="tag">VANDAAG · Wie zijn we · desktop</span>
+        <div class="ring" style="left:55%;top:27%;width:37%;height:47%"></div>
+        <div class="pin" style="left:73%;top:27%">1</div>
+        <div class="pin scan" style="left:6%;top:38%">a</div>
+        <div class="pin scan" style="left:6%;top:56%">b</div>
+        <div class="pin scan" style="left:6%;top:69%">c</div>
+        <div class="pin scan" style="left:92%;top:50%">d</div>
+      </div>
+      <div class="shot" style="margin-top:12px;max-width:260px">
+        <img src="img/voor-wie-zijn-we-mobiel.jpg" alt="Huidige kop van Wie zijn we op mobiel">
+        <span class="tag">VANDAAG · mobiel 390 px</span>
+        <div class="pin" style="left:50%;top:84%">1</div>
+      </div>
+    </div>
+    <div>
+      <h2>Wie zijn we: kopfoto snijdt het gezicht weg</h2>
+      <ol class="f">
+        <li><span class="k">Bevinding</span>De foto toont een romp zonder hoofd, op desktop én mobiel.<br>
+          <span class="k">Bewijs</span>Schermafbeelding hiernaast; de bronfoto is staand, het kader liggend.<br>
+          <span class="k">Betekenis</span>Op een pagina over mensen werkt een anoniem lichaam afstandelijk.<br>
+          <span class="k">Voorstel</span>Liggende groepsfoto van het PI-event (oktober 2024) uit de eigen fotoshoot, met beeldfocus op de gezichten.<br>
+          <span class="k">Meten</span>Visuele controle op 1440, 1024, 768 en 390 px.</li>
+      </ol>
+      <p class="muted">Verwachte leesvolgorde (hypothese): a kop → b intro → c knoppen → d foto.</p>
+    </div>
+  </div>
+
+  <!-- Paneel 2: Wat we doen diagnose -->
+  <div class="panel">
+    <div>
+      <div class="shot">
+        <img src="img/voor-wat-we-doen-diagnose.jpg" alt="Huidig blok Diagnose en intake op Wat we doen">
+        <span class="tag">VANDAAG · Wat we doen · Diagnose en intake</span>
+        <div class="ring" style="left:55%;top:9%;width:37%;height:64%"></div>
+        <div class="pin" style="left:73%;top:12%">2</div>
+        <div class="pin" style="left:92%;top:40%">3</div>
+      </div>
+    </div>
+    <div>
+      <h2>Wat we doen: hergebruikte foto, hoofd eraf</h2>
+      <ol class="f" start="2" style="counter-reset:f 1">
+        <li><span class="k">Bevinding</span>Dezelfde sprekerfoto als op de homepage, en het hoofd valt buiten beeld.<br>
+          <span class="k">Bewijs</span>Seed-script: beide blokken gebruiken <code>nexr-presentatie.jpg</code>.<br>
+          <span class="k">Betekenis</span>Herhaling oogt als een gat in het beeldmateriaal; een afgesneden hoofd leidt af van de oproep "Begin met een goed gesprek".<br>
+          <span class="k">Voorstel</span>Andere foto uit de eigen shoot: een gesprek aan tafel (past bij "kennismaking").</li>
+        <li><span class="k">Bevinding</span>Het kader is liggend (16:10) terwijl veel foto's staand zijn.<br>
+          <span class="k">Voorstel</span>Foto's per blok kiezen op oriëntatie en een vaste beeldfocus instellen, zodat het bijsnijden voorspelbaar blijft.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Paneel 3: Team -->
+  <div class="panel">
+    <div>
+      <div class="shot">
+        <img src="img/voor-wie-zijn-we-team.jpg" alt="Huidige team- en partnerkaarten met monogrammen">
+        <span class="tag">VANDAAG · team en partners</span>
+        <div class="pin" style="left:50%;top:19%">4</div>
+        <div class="pin" style="left:79%;top:19%">4</div>
+        <div class="pin" style="left:21%;top:92%">5</div>
+      </div>
+    </div>
+    <div>
+      <h2>Team en partners: zes partners zonder gezicht</h2>
+      <ol class="f" start="4" style="counter-reset:f 3">
+        <li><span class="k">Bevinding</span>Linda en Walid hebben (nog) geen foto.<br>
+          <span class="k">Voorstel</span>Geen gegenereerde portretten. Een nette, neutrale plaatshouder die je in WordPress vervangt door een foto toe te voegen.</li>
+        <li><span class="k">Bevinding</span>Alle zes partners staan als letter, terwijl nexr.nl/nexr-team/ wél foto's van hen toont.<br>
+          <span class="k">Bewijs</span>Live teampagina: foto's van Kathy, Jorian, Liz, Roos, Suzanne en Oreona, elk direct boven de eigen naam.<br>
+          <span class="k">Betekenis</span>Een partnernetwerk zonder gezichten is moeilijk te vertrouwen.<br>
+          <span class="k">Voorstel</span>De bestaande foto's van nexr.nl overnemen (zelfde koppeling naam ↔ foto als live), voornamen behouden zoals op de live site.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Paneel 4: Downloads en PI -->
+  <div class="panel">
+    <div>
+      <div class="shot">
+        <img src="img/voor-downloads.jpg" alt="Huidige pagina Downloads">
+        <span class="tag">VANDAAG · Downloads</span>
+        <div class="pin" style="left:30%;top:90%">6</div>
+        <div class="pin" style="left:73%;top:90%">6</div>
+      </div>
+      <div class="shot" style="margin-top:12px">
+        <img src="img/voor-pi.jpg" alt="Huidige pagina The Predictive Index">
+        <span class="tag">VANDAAG · The Predictive Index</span>
+        <div class="ring" style="left:55%;top:33%;width:37%;height:35%"></div><div class="pin" style="left:73%;top:33%">7</div>
+      </div>
+    </div>
+    <div>
+      <h2>Boekjes en PI: de reden ontbreekt</h2>
+      <ol class="f" start="6" style="counter-reset:f 5">
+        <li><span class="k">Bevinding</span>De boekjekaarten zeggen wát erin staat, niet waarom je het zou lezen.<br>
+          <span class="k">Bewijs</span>Beide pdf's gelezen. "Durf te connecten" (16 pagina's): het NexR Optimum, individuele coaching, teamcoaching, organisatieadvies, PI en twee klantverhalen (CODE14, Toelevering Online). "PI in het kort" (12 pagina's): de drie assessments, waarvoor je PI gebruikt, ervaringen van Leger des Heils, AMI Kappers en NLC.<br>
+          <span class="k">Voorstel</span>Per boekje: voor wie het is, wat je eruit haalt, wat je daarna kunt doen. Eén duidelijke knop per kaart naar het formulier met het boekje alvast gekozen.</li>
+        <li><span class="k">Bevinding</span>De nieuwe PI-pagina mist de uitlegvideo die op nexr.nl staat.<br>
+          <span class="k">Bewijs</span>nexr.nl/nexr-the-predictive-index/ heeft een eigen mp4 ("Wil je meer weten over The Predictive Index", ca. 55 MB), zonder ondertiteling of transcript.<br>
+          <span class="k">Voorstel</span>Video responsief insluiten met titel en de bestaande introzin. Geen eigen samenvatting van de inhoud, en geen ondertiteling verzinnen; ontbreken ervan staat als open punt in het rapport.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="box">
+      <h2>Vergelijking: vandaag → voorstel</h2>
+      <table>
+        <tr><th>Onderdeel</th><th>Vandaag</th><th>Voorstel</th></tr>
+        <tr><td>Wie zijn we, kop</td><td>Romp zonder hoofd</td><td>Groepsfoto PI-event, focus op gezichten</td></tr>
+        <tr><td>Wat we doen, intake</td><td>Kopie homepagefoto</td><td>Eigen foto van een tafelgesprek</td></tr>
+        <tr><td>Partners</td><td>Monogrammen</td><td>Bestaande foto's van nexr.nl</td></tr>
+        <tr><td>Linda, Walid</td><td>Monogram</td><td>Neutrale plaatshouder, vervangbaar in WP</td></tr>
+        <tr><td>Boekjes</td><td>Inhoud in één zin</td><td>Voor wie, wat je eruit haalt, één knop</td></tr>
+        <tr><td>PI-pagina</td><td>Geen video</td><td>Bestaande video, responsief</td></tr>
+        <tr><td>Kennisbank</td><td>2 artikelen + 1 concept</td><td>4 nieuwe concepten met bronnen, ter goedkeuring</td></tr>
+        <tr><td>Meting</td><td>Geen</td><td>Plan met toestemming, nog niet aangezet</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h2>Weghalen / vermijden</h2>
+      <div class="two" style="gap:12px">
+        <div>
+          <h3>Weghalen</h3>
+          <ul>
+            <li>Dubbel gebruikte foto's</li>
+            <li>Foto's waarop het hoofd wegvalt</li>
+            <li>Lege monogrammen waar een echte foto bestaat</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Vermijden</h3>
+          <ul>
+            <li>Gegenereerde portretten</li>
+            <li>Verzonnen cijfers, zoekvolumes of heatmaps</li>
+            <li>Ongeteste claims in artikelen (daarom concept)</li>
+            <li>Trackers zonder toestemming</li>
+            <li>De nieuwsbrief koppelen aan een download</li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:12px">Feit = vastgesteld in code, pdf of live site. Interpretatie = "Betekenis". Aanbeveling = "Voorstel". Alles op deze pagina is expertbeoordeling.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

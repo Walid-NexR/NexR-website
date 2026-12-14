@@ -183,8 +183,13 @@ class Nexr_Shortcodes {
 			if ( $excerpt ) {
 				$out .= '<p>' . esc_html( $excerpt ) . '</p>';
 			}
+			// Inhoud van het boekje (bewerkbaar via Aanvragen › Boekjes): wat je erin vindt.
+			$content = trim( (string) get_post_field( 'post_content', $id ) );
+			if ( '' !== $content ) {
+				$out .= '<p class="nx-booklet__label">Wat je erin vindt</p><div class="nx-booklet__content">' . wp_kses_post( $content ) . '</div>';
+			}
 			$out .= sprintf(
-				'<p><a class="nx-btn nx-btn--secondary" href="%s">Vraag dit boekje aan<span class="screen-reader-text">: %s</span></a></p>',
+				'<p class="nx-booklet__cta"><a class="nx-btn nx-btn--primary" href="%s">Stuur mij dit boekje<span class="screen-reader-text">: %s</span></a></p>',
 				esc_url( add_query_arg( 'boekje', $id, get_permalink() ) . '#nexr-form-booklet' ),
 				esc_html( $title )
 			);

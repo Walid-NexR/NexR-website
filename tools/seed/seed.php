@@ -176,6 +176,34 @@ function nxs_image( string $file, string $alt ): int {
 	return (int) $id;
 }
 
+/**
+ * Video importeren in de mediabibliotheek (eenmalig, op bestandsnaam).
+ * Bron: seed-inhoud/video/ (buiten Git). Geeft [ id, url ] terug, of [ 0, '' ] als het bestand ontbreekt.
+ */
+function nxs_video( string $file, string $title ): array {
+	$dir = NXS_CONTENT_DIR ? NXS_CONTENT_DIR . '/video' : '';
+	$existing = get_posts( [ 'post_type' => 'attachment', 'post_status' => 'inherit', 'meta_key' => '_nexr_seed_file', 'meta_value' => $file, 'posts_per_page' => 1, 'fields' => 'ids' ] ); // phpcs:ignore
+	if ( $existing ) {
+		return [ (int) $existing[0], (string) wp_get_attachment_url( $existing[0] ) ];
+	}
+	if ( ! $dir || ! is_readable( $dir . '/' . $file ) ) {
+		WP_CLI::warning( 'Video niet gevonden: ' . $dir . '/' . $file );
+		return [ 0, '' ];
+	}
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$tmp = wp_tempnam( $file );
+	copy( $dir . '/' . $file, $tmp );
+	$id = media_handle_sideload( [ 'name' => $file, 'tmp_name' => $tmp ], 0, $title );
+	if ( is_wp_error( $id ) ) {
+		WP_CLI::warning( 'Video ' . $file . ': ' . $id->get_error_message() );
+		return [ 0, '' ];
+	}
+	update_post_meta( $id, '_nexr_seed_file', $file );
+	return [ (int) $id, (string) wp_get_attachment_url( $id ) ];
+}
+
 /** Platte tekst (uit Word) naar nette HTML: korte regels zonder leesteken worden tussenkoppen. */
 function nxs_txt_to_html( string $path ): array {
 	$raw   = preg_replace( '/^\xEF\xBB\xBF/', '', (string) file_get_contents( $path ) );
@@ -261,6 +289,11 @@ $img         = [
 	'portret'  => nxs_image( 'team-portret-1.jpg', $alt_private['team-portret-1.jpg'] ?? 'Portret' ),
 	'pi_elite' => nxs_image( 'pi-elite-associate-partner.png', 'Elite Associate Partner van The Predictive Index' ),
 	'pi_used'  => nxs_image( 'pi-used-here.png', 'PI Used Here: logo van The Predictive Index' ),
+	// Verbeterronde december 2026: eigen foto's in plaats van hergebruik en afgesneden hoofden.
+	'gesprek'  => nxs_image( 'nexr-pi-event-gesprek.jpg', 'Twee deelnemers lachen samen aan tafel tijdens een NexR-bijeenkomst' ),
+	'kennis'   => nxs_image( 'nexr-kennismaking-gesprek.jpg', 'Twee mensen in gesprek aan tafel, met een laptop en aantekeningen' ),
+	'cover_nexr' => nxs_image( 'boekje-durf-te-connecten-cover.png', 'Voorkant van het boekje Durf te connecten' ),
+	'cover_pi'   => nxs_image( 'boekje-pi-in-het-kort-cover.png', 'Voorkant van het boekje The Predictive Index in het kort' ),
 ];
 update_option( 'nexr_seed_images', $img );
 
@@ -313,9 +346,9 @@ Nexr_Settings::update( [
  * 4. Boekjes (pdf's naar de privémap)
  * ---------------------------------------------------------------------- */
 
-function nxs_booklet( string $slug, string $title, string $excerpt, string $pdf, int $cover, int $order ): int {
+function nxs_booklet( string $slug, string $title, string $excerpt, string $pdf, int $cover, int $order, string $content = '' ): int {
 	$existing = get_page_by_path( $slug, OBJECT, 'nexr_booklet' );
-	$data     = [ 'post_type' => 'nexr_booklet', 'post_name' => $slug, 'post_title' => $title, 'post_excerpt' => $excerpt, 'post_status' => 'publish', 'menu_order' => $order ];
+	$data     = [ 'post_type' => 'nexr_booklet', 'post_name' => $slug, 'post_title' => $title, 'post_excerpt' => $excerpt, 'post_content' => $content, 'post_status' => 'publish', 'menu_order' => $order ];
 	if ( $existing ) {
 		$data['ID'] = $existing->ID;
 	}
@@ -332,8 +365,25 @@ function nxs_booklet( string $slug, string $title, string $excerpt, string $pdf,
 	}
 	return $id;
 }
-$b_nexr = nxs_booklet( 'durf-te-connecten', 'Durf te connecten: het NexR-boekje', 'Maak kennis met NexR, het NexR Optimum en onze manier van werken, met praktijkverhalen van klanten.', $src_dir . '/2. Content/Boekje NexR def.pdf', $img['tafel'], 1 );
-$b_pi   = nxs_booklet( 'the-predictive-index-in-het-kort', 'The Predictive Index in het kort', 'Wat is The Predictive Index, welke assessments zijn er en waarvoor zet je ze in? Met ervaringen van gebruikers.', $src_dir . '/2. Content/Short info PI.pdf', $img['zaal'], 2 );
+// Teksten gebaseerd op de inhoud van de pdf's zelf (gelezen december 2026), zonder beloftes die er niet in staan.
+$b_nexr = nxs_booklet(
+	'durf-te-connecten',
+	'Durf te connecten: het NexR-boekje',
+	'Voor wie wil weten hoe NexR werkt voordat je een gesprek plant. In 16 korte pagina\'s: het NexR Optimum, wat we doen en hoe dat er bij klanten uitzag.',
+	$src_dir . '/2. Content/Boekje NexR def.pdf',
+	$img['cover_nexr'] ?: $img['tafel'],
+	1,
+	'<ul><li>Het NexR Optimum: bedoeling, strategie, structuur en mens &amp; leiderschap, en hoe ze samenhangen</li><li>Individuele coaching, teamcoaching en organisatieadvies op een rij</li><li>Twee praktijkverhalen en een korte introductie van The Predictive Index</li></ul>'
+);
+$b_pi   = nxs_booklet(
+	'the-predictive-index-in-het-kort',
+	'The Predictive Index in het kort',
+	'Voor wie PI overweegt bij werving en selectie of ontwikkeling. Een kort overzicht van 12 pagina\'s om intern mee te delen.',
+	$src_dir . '/2. Content/Short info PI.pdf',
+	$img['cover_pi'] ?: $img['zaal'],
+	2,
+	'<ul><li>Wat het Gedrags-, Cognitief en Job Assessment elk meten</li><li>Waarvoor organisaties PI inzetten: werven, ontwikkelen, teams samenstellen</li><li>Ervaringen van drie organisaties die PI gebruiken</li></ul>'
+);
 
 /* -------------------------------------------------------------------------
  * 5. Team, partners en klantervaringen (uit het privébestand)
@@ -355,8 +405,13 @@ foreach ( [ 'team', 'partners' ] as $group ) {
 		wp_set_object_terms( $id, $group, 'nexr_group' );
 		update_post_meta( $id, 'nexr_role', $person['role'] );
 		update_post_meta( $id, 'nexr_tagline', $person['tagline'] );
-		if ( ! empty( $person['photo'] ) && $img['portret'] && 'team-portret-1.jpg' === $person['photo'] ) {
-			set_post_thumbnail( $id, $img['portret'] );
+		// Foto alleen zetten als er een echte, aangeleverde foto is. Geen foto = nette plaatshouder (monogram),
+		// die je in WordPress vervangt door een uitgelichte afbeelding toe te voegen.
+		if ( ! empty( $person['photo'] ) ) {
+			$photo_id = 'team-portret-1.jpg' === $person['photo'] ? $img['portret'] : nxs_image( $person['photo'], 'Portret van ' . $person['name'] );
+			if ( $photo_id ) {
+				set_post_thumbnail( $id, $photo_id );
+			}
 		}
 	}
 }
@@ -432,6 +487,67 @@ nxs_post( 'waarom-connecties-de-sleutel-zijn-tot-succesvolle-organisaties', 'con
 nxs_post( 'organisatiecultuur-vier-typen', 'cultuur.txt', [ $cat['org'] ], $img['tafel'], 'De vier cultuurtypen van Cameron & Quinn, hoe je bepaalt welke cultuur bij jouw organisatie past en hoe je naar de gewenste cultuur toewerkt.', 'publish', '2025-06-02 09:00:00' );
 // Inhoudelijk sterk, maar bevat claims zonder bronvermelding: eerst laten controleren.
 nxs_post( 'van-competentiemanagement-naar-talentmanagement', 'talentmanagement.txt', [ $cat['pi'], $cat['team'] ], $img['event'], 'Wat is het verschil tussen competentie- en talentmanagement, en hoe zet je de stap? Met zes stappen en de rol van The Predictive Index.', 'draft', '2026-01-10 09:00:00' );
+
+/*
+ * Kennisbank-uitbreiding (december 2026): vier artikelen op basis van zoekintentie rond
+ * werving en selectie, HR-assessment, The Predictive Index, teamontwikkeling en talentontwikkeling.
+ * Bewust als CONCEPT: externe feiten staan met bron in het artikel, maar NexR keurt de tekst eerst goed.
+ * Bron: seed-inhoud/artikelen/*.html (eerste regel = titel). Plaatshouders: {{pi}}, {{contact}}, {{post:slug}} enz.
+ */
+$nxs_html_posts = [
+	[ 'assessment-werving-en-selectie', 'assessment-werving-en-selectie.html', [ $cat['pi'] ], $img['kennis'] ?: $img['sessie'], 'Wanneer zet je een assessment in bij werving en selectie, en waar let je op? Over functieprofielen, het juiste moment en zorgvuldig gebruik van de uitkomsten.' ],
+	[ 'wat-is-the-predictive-index', 'wat-is-the-predictive-index.html', [ $cat['pi'] ], $img['zaal'], 'Wat meet The Predictive Index? Uitleg over het Gedrags-, Cognitief en Job Assessment en waarvoor organisaties PI inzetten.' ],
+	[ 'teamontwikkeling-fasen', 'teamontwikkeling-fasen.html', [ $cat['team'] ], $img['gesprek'] ?: $img['sessie'], 'De fasen van Tuckman helpen je zien waar je team staat en wat het nu nodig heeft. Met per fase concrete aandachtspunten.' ],
+	[ 'talentontwikkeling-drijfveren', 'talentontwikkeling-drijfveren.html', [ $cat['team'], $cat['lead'] ], $img['event'], 'Talentontwikkeling begint bij wat iemand drijft. Vier vragen voor een ontwikkelgesprek en hoe inzicht in gedrag het gesprek concreet maakt.' ],
+];
+$nxs_html_ids = [];
+foreach ( $nxs_html_posts as $hp ) {
+	$path = NXS_CONTENT_DIR . '/artikelen/' . $hp[1];
+	if ( ! is_readable( $path ) ) {
+		WP_CLI::warning( 'Artikel niet gevonden: ' . $path );
+		continue;
+	}
+	$raw      = preg_replace( '/^\xEF\xBB\xBF/', '', (string) file_get_contents( $path ) );
+	[ $title, $body ] = array_map( 'trim', explode( "\n", $raw, 2 ) );
+	$existing = get_page_by_path( $hp[0], OBJECT, 'post' );
+	// Bestaat het artikel al en is het niet meer in concept, dan niet overschrijven (redactie gaat voor).
+	if ( $existing && 'draft' !== $existing->post_status ) {
+		$nxs_html_ids[ $hp[0] ] = [ $existing->ID, null ];
+		continue;
+	}
+	$data = [ 'post_type' => 'post', 'post_name' => $hp[0], 'post_title' => $title, 'post_excerpt' => $hp[4], 'post_status' => 'draft', 'post_author' => get_current_user_id(), 'post_content' => '' ];
+	if ( $existing ) {
+		$data['ID'] = $existing->ID;
+	}
+	$id = (int) wp_insert_post( $data );
+	wp_set_post_categories( $id, $hp[2] );
+	if ( $hp[3] ) {
+		set_post_thumbnail( $id, $hp[3] );
+	}
+	$nxs_html_ids[ $hp[0] ] = [ $id, $body ];
+}
+// Mooie links, ook naar concepten (die krijgen hun definitieve adres zodra ze gepubliceerd worden).
+$nxs_pretty = static function ( int $id ): string {
+	$post = get_post( $id );
+	$post->post_status = 'publish';
+	return get_permalink( $post );
+};
+foreach ( $nxs_html_ids as $slug => [ $id, $body ] ) {
+	if ( null === $body ) {
+		continue;
+	}
+	$body = preg_replace_callback(
+		'/\{\{(post:)?([a-z0-9_-]+)\}\}/',
+		static function ( $m ) use ( $u, $nxs_html_ids, $nxs_pretty ) {
+			if ( $m[1] ) {
+				return isset( $nxs_html_ids[ $m[2] ] ) ? esc_url( $nxs_pretty( $nxs_html_ids[ $m[2] ][0] ) ) : esc_url( $u['blog'] );
+			}
+			return esc_url( $u[ $m[2] ] ?? $u['home'] );
+		},
+		$body
+	);
+	wp_update_post( [ 'ID' => $id, 'post_content' => $body ] );
+}
 
 /* -------------------------------------------------------------------------
  * 7. Pagina-inhoud in Elementor
@@ -623,7 +739,7 @@ nxs_elementor( $p['wat'], [
 			nxs_lead( 'Weet je nog niet precies waar je moet beginnen? In een vrijblijvend kennismakingsgesprek verkennen we samen waar je organisatie staat en of een Optimum Perspectief de logische eerste stap is.' ),
 			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ), nxs_btn( 'Lees eerst het boekje', $u['downloads'], 'light' ) ] ),
 		], 'nx-col' ),
-		nxs_con( [ nxs_img( $img['spreker'], 'nx-img-rounded nx-img-wide nx-reveal', 'large' ) ], 'nx-col' ),
+		nxs_con( [ nxs_img( $img['kennis'] ?: $img['spreker'], 'nx-img-rounded nx-img-wide nx-focus-top nx-reveal', 'large' ) ], 'nx-col' ),
 	] ),
 
 	nxs_section( 'nx-section--soft', [
@@ -646,6 +762,7 @@ nxs_elementor( $p['wat'], [
 ] );
 
 // THE PREDICTIVE INDEX -------------------------------------------------------
+$pi_video = nxs_video( 'wil-je-meer-weten-over-the-predictive-index.mp4', 'Wil je meer weten over The Predictive Index?' );
 $faq = '[nexr_faq_item vraag="Wat is The Predictive Index?"]The Predictive Index (PI) is een managementtool voor werving en selectie, individuele ontwikkeling en teamontwikkeling. PI geeft inzicht in gedrag, drijfveren en cognitief vermogen en werkt online, in een eigen SaaS-omgeving.[/nexr_faq_item]'
 	. '[nexr_faq_item vraag="Welke assessments zijn er?"]Er zijn drie assessments: het PI Gedragsassessment (eigenschappen, kwaliteiten en valkuilen), het PI Cognitief Assessment (hoe snel en juist iemand informatie verwerkt) en het PI Job Assessment (welk gedrag en vermogen een functie vraagt).[/nexr_faq_item]'
 	. '[nexr_faq_item vraag="Waarvoor kan ik The Predictive Index gebruiken?"]Organisaties zetten PI in bij werving en selectie, coaching en talentontwikkeling, het samenstellen en ontwikkelen van teams en het afstemmen van teams op de strategie.[/nexr_faq_item]'
@@ -677,6 +794,28 @@ nxs_elementor( $p['pi'], [
 			] ),
 		], 'nx-col' ),
 	] ),
+
+	// Uitlegvideo, overgenomen van de PI-pagina op nexr.nl (zelfde bestand, zelfde introzin).
+	// Er bestaat geen ondertiteling of transcript van deze video; daarom wordt er hier ook geen getoond.
+	...( $pi_video[0] ? [ nxs_section( 'nx-section--dark', [
+		nxs_con( [
+			nxs_eyebrow( 'Video' ),
+			nxs_h( 'Wil je meer weten over The Predictive Index?' ),
+			nxs_lead( 'Bekijk de video en ontdek in een paar minuten wat The Predictive Index® inhoudt en hoe het werkt.' ),
+		], 'nx-narrow' ),
+		nxs_con( [
+			nxs_w( 'video', [
+				'video_type'      => 'hosted',
+				'hosted_url'      => [ 'url' => $pi_video[1], 'id' => $pi_video[0] ],
+				'controls'        => 'yes',
+				'download_button' => '',
+				'preload'         => 'metadata',
+				'start'           => 1, // toont een eerste beeld in plaats van zwart, zoals op nexr.nl (#t=1)
+				'aspect_ratio'    => '169',
+				'_css_classes'    => 'nx-video',
+			] ),
+		], 'nx-video' ),
+	] ) ] : [] ),
 
 	nxs_section( 'nx-section--soft', [
 		nxs_con( [
@@ -742,7 +881,7 @@ nxs_elementor( $p['wie'], [
 			nxs_lead( 'Wij geloven dat de wereld een beetje mooier wordt door sterke connecties. Onderzoeken, adviseren, coachen en trainen doen we samen, bedrijfskundig en vriendelijk rebels.' ),
 			nxs_btns( [ nxs_btn( 'Maak kennis', $u['contact'] ), nxs_btn( 'Partner worden', '#partner-worden', 'ghost' ) ] ),
 		], 'nx-col' ),
-		nxs_con( [ nxs_img( $img['event'], 'nx-img-rounded nx-img-wide', 'large' ) ], 'nx-col' ),
+		nxs_con( [ nxs_img( $img['gesprek'] ?: $img['event'], 'nx-img-rounded nx-img-wide nx-focus-top', 'large' ) ], 'nx-col' ),
 	] ),
 
 	nxs_section( '', [
