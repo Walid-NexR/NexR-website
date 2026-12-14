@@ -66,7 +66,7 @@ De enige heatmap-achtige visual is de **voorspelde aandacht** voor de homepage
   - [Feit] De kopfoto is een andere foto dan op de homepage, met de focus op de gezichten (vorige ronde).
 - **Implementatie in deze ronde:**
   - "Ons aanbod" beschrijft nu drie duidelijk verschillende diensten: Optimum Perspectief (onderzoek en advies),
-    Optimum Partnership (echt meelopen) en PI-trainingen (anker `#aanbod`). De namen komen uit NexR's eigen
+    Optimum Partnership (kritische en kundige partner) en PI-trainingen (anker `#aanbod`). De namen komen uit NexR's eigen
     merkmateriaal (map Naamsbekendheid); Optimum Programma is opgegaan in deze drie. Het dubbele blok "Van inzicht naar blijvende beweging" op de homepage is daarom vervallen.
   - Merkiconen worden alleen nog per betekenis gebruikt: vierkant = structuur, pijl = strategie, hart = mens &
     leiderschap, cirkel = bedoeling. Kopjesbolletjes, de roze ring bij foto's, pijltjes achter tekstlinks en ronde
