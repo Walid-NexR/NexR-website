@@ -23,6 +23,8 @@ class Nexr_Shortcodes {
 		add_shortcode( 'nexr_posts', [ __CLASS__, 'posts' ] );
 		add_shortcode( 'nexr_optimum', [ __CLASS__, 'optimum' ] );
 		add_shortcode( 'nexr_pi_link', [ __CLASS__, 'pi_link' ] );
+		add_shortcode( 'nexr_pi_sim', [ __CLASS__, 'pi_sim' ] );
+		add_shortcode( 'nexr_stats', [ __CLASS__, 'stats' ] );
 	}
 
 	public static function form( $atts ): string {
@@ -137,7 +139,7 @@ class Nexr_Shortcodes {
 	}
 
 	public static function testimonials( $atts ): string {
-		$a    = shortcode_atts( [ 'limit' => 3, 'ids' => '' ], $atts, 'nexr_testimonials' );
+		$a    = shortcode_atts( [ 'limit' => 3, 'ids' => '', 'merknaam' => '' ], $atts, 'nexr_testimonials' );
 		$args = [
 			'post_type'      => 'nexr_testimonial',
 			'post_status'    => 'publish',
@@ -160,7 +162,13 @@ class Nexr_Shortcodes {
 			$org  = (string) get_post_meta( $p->ID, 'nexr_organisation', true ) ?: get_the_title( $p );
 			$cite = implode( ', ', array_filter( [ $role, $org ] ) );
 			$out .= '<figure class="nx-quote">';
-			$out .= '<blockquote class="nx-quote__text">' . wp_kses_post( wpautop( $p->post_content ) ) . '</blockquote>';
+			$quote = $p->post_content;
+			if ( $a['merknaam'] ) {
+				// Op de pagina over The Predictive Index schrijven we de merknaam voluit. In citaten staat de
+				// aanvulling tussen blokhaken, zodat zichtbaar blijft dat het een redactionele wijziging is.
+				$quote = (string) preg_replace( '/\bPI\b/', '[The Predictive Index]', $quote );
+			}
+			$out .= '<blockquote class="nx-quote__text">' . wp_kses_post( wpautop( $quote ) ) . '</blockquote>';
 			$out .= '<figcaption class="nx-quote__cite">' . ( $name ? '<strong>' . esc_html( $name ) . '</strong>' : '' ) . ( $cite ? '<span>' . esc_html( $cite ) . '</span>' : '' ) . '</figcaption>';
 			$out .= '</figure>';
 		}
@@ -239,7 +247,7 @@ class Nexr_Shortcodes {
 
 	/** Het NexR Optimum: vier elementen en hun verbindingen (uit het NexR-boekje). */
 	public static function optimum( $atts ): string {
-		$a  = shortcode_atts( [ 'heading' => 'h3' ], $atts, 'nexr_optimum' );
+		$a  = shortcode_atts( [ 'heading' => 'h3', 'links' => '1' ], $atts, 'nexr_optimum' );
 		$h  = in_array( $a['heading'], [ 'h2', 'h3', 'h4' ], true ) ? $a['heading'] : 'h3';
 		$el = [
 			'bedoeling' => [ 'Bedoeling', 'Het ideaal dat de organisatie nastreeft. Waarom wil je er zijn, en wat maakt dat medewerkers er elke dag voor gaan?' ],
@@ -264,11 +272,16 @@ class Nexr_Shortcodes {
 				esc_html( $text )
 			);
 		}
-		$out .= '</ul><ul class="nx-optimum__links" role="list" aria-label="Verbindingen tussen de elementen">';
-		foreach ( $links as [ $word, $pair ] ) {
-			$out .= sprintf( '<li><strong>%s</strong> <span>%s</span></li>', esc_html( $word ), esc_html( $pair ) );
+		$out .= '</ul>';
+		// links="0" laat de verbindingen (Contingent, Logisch, Consistent, Betrokken) weg, zoals op de homepage.
+		if ( '0' !== (string) $a['links'] ) {
+			$out .= '<ul class="nx-optimum__links" role="list" aria-label="Verbindingen tussen de elementen">';
+			foreach ( $links as [ $word, $pair ] ) {
+				$out .= sprintf( '<li><strong>%s</strong> <span>%s</span></li>', esc_html( $word ), esc_html( $pair ) );
+			}
+			$out .= '</ul>';
 		}
-		return $out . '</ul></div>';
+		return $out . '</div>';
 	}
 
 	public static function pi_link( $atts ): string {
@@ -279,5 +292,101 @@ class Nexr_Shortcodes {
 			esc_url( nexr_setting( 'pi_assessment_url' ) ),
 			esc_html( $a['label'] )
 		);
+	}
+
+	/**
+	 * Grote cijfers met een rustige telleranimatie (alleen als beweging is toegestaan).
+	 * Gebruik: [nexr_stats items="10000|+|klanten;2500000|+|assessments"]
+	 * De eindwaarde staat altijd in de HTML; zonder JavaScript of bij beperkte beweging is er geen animatie.
+	 */
+	public static function stats( $atts ): string {
+		$a   = shortcode_atts( [ 'items' => '', 'label' => '' ], $atts, 'nexr_stats' );
+		$out = '<dl class="nx-stats"' . ( $a['label'] ? ' aria-label="' . esc_attr( $a['label'] ) . '"' : '' ) . '>';
+		foreach ( array_filter( explode( ';', (string) $a['items'] ) ) as $item ) {
+			[ $num, $suffix, $label ] = array_pad( explode( '|', $item ), 3, '' );
+			$num   = (int) $num;
+			$shown = number_format( $num, 0, ',', '.' ) . $suffix;
+			$out  .= '<div class="nx-stat"><dt class="nx-stat__label">' . esc_html( $label ) . '</dt>'
+				. '<dd class="nx-stat__num"><span class="nx-stat__value" data-count="' . $num . '" data-suffix="' . esc_attr( $suffix ) . '" aria-hidden="true">' . esc_html( $shown ) . '</span>'
+				. '<span class="screen-reader-text">' . esc_html( $shown ) . '</span></dd></div>';
+		}
+		return $out . '</dl>';
+	}
+
+	/**
+	 * Klikbare simulatie van een resultaatpagina van The Predictive Index, met fictieve gegevens.
+	 * Drie onderdelen zijn open; de overige tabs tonen een overlay met een uitnodiging voor een kennismaking.
+	 * Werkt met toetsenbord (pijltjestoetsen, Home/End, Escape) en schermlezer; logica in het thema (main.js).
+	 */
+	public static function pi_sim( $atts ): string {
+		$a   = shortcode_atts( [ 'cta' => '' ], $atts, 'nexr_pi_sim' );
+		$cta = $a['cta'] ? $a['cta'] : home_url( '/contact/' );
+		$uid = 'nx-sim-' . wp_unique_id();
+
+		// Fictieve gegevens. Posities op een schaal van 0 tot 100; zone = wat de (fictieve) functie vraagt.
+		$factors = [
+			[ 'Samenwerkend', 'Zelfstandig', 72, 55, 85, 'Neemt graag zelf het initiatief en durft knopen door te hakken.' ],
+			[ 'Terughoudend', 'Sociaal', 60, 45, 75, 'Legt makkelijk contact en houdt van overleg.' ],
+			[ 'Snel schakelen', 'Rustig en stabiel', 34, 20, 50, 'Werkt graag in een hoog tempo en houdt van afwisseling.' ],
+			[ 'Flexibel', 'Precies', 78, 60, 90, 'Werkt nauwkeurig en houdt van duidelijke afspraken.' ],
+		];
+
+		$rows = static function ( bool $zones ) use ( $factors ): string {
+			$h = '<ul class="nx-sim__scales">';
+			foreach ( $factors as [ $left, $right, $pos, $zmin, $zmax, $desc ] ) {
+				$sr = sprintf( 'Lotte staat op %d van 100, tussen %s en %s.', $pos, strtolower( $left ), strtolower( $right ) );
+				if ( $zones ) {
+					$sr .= sprintf( ' De functie vraagt %d tot %d.', $zmin, $zmax );
+				}
+				$h .= '<li class="nx-sim__scale"><div class="nx-sim__poles" aria-hidden="true"><span>' . esc_html( $left ) . '</span><span>' . esc_html( $right ) . '</span></div>'
+					. '<div class="nx-sim__track" aria-hidden="true">'
+					. ( $zones ? '<span class="nx-sim__zone" style="left:' . $zmin . '%;width:' . ( $zmax - $zmin ) . '%"></span>' : '' )
+					. '<span class="nx-sim__dot" style="left:' . $pos . '%"></span></div>'
+					. '<span class="screen-reader-text">' . esc_html( $sr ) . '</span>'
+					. ( $zones ? '' : '<p class="nx-sim__desc">' . esc_html( $desc ) . '</p>' )
+					. '</li>';
+			}
+			return $h . '</ul>';
+		};
+
+		$open = [
+			'geschiktheid' => [ 'Geschiktheid', '<div class="nx-sim__head"><h4>Past Lotte bij de functie?</h4><p>We leggen het gedrag van Lotte naast wat de functie vraagt.</p></div>'
+				. '<div class="nx-sim__kpis"><div class="nx-sim__kpi"><span class="nx-sim__kpi-label">Gedrag</span><span class="nx-sim__kpi-value">Past goed</span><span class="nx-sim__meter" aria-hidden="true"><span style="width:85%"></span></span></div>'
+				. '<div class="nx-sim__kpi"><span class="nx-sim__kpi-label">Cognitief vermogen</span><span class="nx-sim__kpi-value">Past</span><span class="nx-sim__meter" aria-hidden="true"><span style="width:70%"></span></span></div></div>'
+				. '<p class="nx-sim__legend" aria-hidden="true"><span class="nx-sim__key nx-sim__key--zone"></span> Wat de functie vraagt <span class="nx-sim__key nx-sim__key--dot"></span> Lotte</p>'
+				. $rows( true ) ],
+			'gedrag'       => [ 'Gedrag', '<div class="nx-sim__head"><h4>Hoe werkt Lotte het liefst?</h4><p>Vier drijfveren bepalen hoe iemand zich op het werk gedraagt.</p></div>' . $rows( false )
+				. '<div class="nx-sim__note"><strong>Sterke punten</strong><ul><li>Pakt zaken zelf op</li><li>Brengt mensen bij elkaar</li><li>Levert zorgvuldig werk</li></ul></div>' ],
+			'cognitief'    => [ 'Cognitief vermogen', '<div class="nx-sim__head"><h4>Hoe snel leert Lotte iets nieuws?</h4><p>Dit laat zien hoe snel en juist iemand nieuwe informatie verwerkt.</p></div>'
+				. '<div class="nx-sim__gauge"><div class="nx-sim__gauge-track" aria-hidden="true"><span class="nx-sim__zone" style="left:45%;width:30%"></span><span class="nx-sim__dot nx-sim__dot--big" style="left:62%"></span></div>'
+				. '<div class="nx-sim__poles" aria-hidden="true"><span>Lager</span><span>Hoger</span></div>'
+				. '<p class="screen-reader-text">Lotte scoort 62 van 100. De functie vraagt 45 tot 75.</p></div>'
+				. '<p class="nx-sim__verdict">Lotte valt binnen wat de functie vraagt. Ze kan zich nieuwe taken goed eigen maken.</p>' ],
+		];
+		$locked = [ 'interview' => 'Interviewvragen', 'samenwerking' => 'Samenwerking', 'rapport' => 'Volledig rapport' ];
+
+		$tabs   = '';
+		$panels = '';
+		$first  = true;
+		foreach ( $open as $key => [ $label, $html ] ) {
+			$tabs   .= sprintf( '<button type="button" role="tab" class="nx-sim__tab" id="%1$s-tab-%2$s" aria-controls="%1$s-panel-%2$s" aria-selected="%3$s" tabindex="%4$s" data-tab="%2$s">%5$s</button>', $uid, $key, $first ? 'true' : 'false', $first ? '0' : '-1', esc_html( $label ) );
+			$panels .= sprintf( '<div role="tabpanel" class="nx-sim__panel" id="%1$s-panel-%2$s" aria-labelledby="%1$s-tab-%2$s" tabindex="0"%3$s>%4$s</div>', $uid, $key, $first ? '' : ' hidden', $html );
+			$first   = false;
+		}
+		foreach ( $locked as $key => $label ) {
+			$tabs .= sprintf( '<button type="button" role="tab" class="nx-sim__tab nx-sim__tab--locked" id="%1$s-tab-%2$s" aria-selected="false" tabindex="-1" aria-haspopup="dialog" aria-controls="%1$s-lock" data-locked="1"><svg class="nx-sim__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/></svg>%3$s<span class="screen-reader-text"> (na een kennismaking)</span></button>', $uid, $key, esc_html( $label ) );
+		}
+
+		return '<div class="nx-sim" id="' . esc_attr( $uid ) . '" data-nx-sim>'
+			. '<div class="nx-sim__bar"><span class="nx-sim__avatar" aria-hidden="true">LJ</span><div class="nx-sim__who"><strong>Lotte Jansen</strong><span>Functie: projectcoördinator</span></div>'
+			. '<span class="nx-sim__badge">Dit is een fictief voorbeeld.</span></div>'
+			. '<div class="nx-sim__body"><div class="nx-sim__tabs"><div class="nx-sim__tablist" role="tablist" aria-label="Onderdelen van het resultaat">' . $tabs . '</div>'
+			. '<p class="nx-sim__hint"><svg class="nx-sim__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/></svg> Te zien na een kennismaking</p></div>'
+			. '<div class="nx-sim__content">' . $panels
+			. '<div class="nx-sim__lock-layer" id="' . esc_attr( $uid ) . '-lock" role="dialog" aria-modal="false" aria-labelledby="' . esc_attr( $uid ) . '-lock-title" hidden>'
+			. '<div class="nx-sim__lock-box"><button type="button" class="nx-sim__close" data-close>Sluiten<span aria-hidden="true"> ×</span></button>'
+			. '<p class="nx-sim__lock-title" id="' . esc_attr( $uid ) . '-lock-title" tabindex="-1">Wil je ook deze resultaten bekijken? Plan een kennismaking met NexR.</p>'
+			. '<a class="nx-btn nx-btn--primary" href="' . esc_url( $cta ) . '">Plan een kennismaking</a></div></div>'
+			. '</div></div></div>';
 	}
 }

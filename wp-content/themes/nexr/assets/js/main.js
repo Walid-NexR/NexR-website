@@ -96,3 +96,100 @@
 		});
 	});
 })();
+
+/* Productsimulatie The Predictive Index: tabs, vergrendelde tabs met overlay, toetsenbordbediening. */
+(function () {
+	'use strict';
+	document.querySelectorAll('[data-nx-sim]').forEach(function (sim) {
+		var tabs = Array.prototype.slice.call(sim.querySelectorAll('[role="tab"]'));
+		var panels = Array.prototype.slice.call(sim.querySelectorAll('[role="tabpanel"]'));
+		var layer = sim.querySelector('.nx-sim__lock-layer');
+		var content = sim.querySelector('.nx-sim__content');
+		var lastLocked = null;
+
+		function closeLock(returnFocus) {
+			if (!layer || layer.hidden) return;
+			layer.hidden = true;
+			sim.classList.remove('is-locked');
+			panels.forEach(function (p) { p.removeAttribute('inert'); });
+			tabs.forEach(function (t) { if (t.dataset.locked) t.setAttribute('aria-selected', 'false'); });
+			if (returnFocus && lastLocked) lastLocked.focus();
+		}
+		function openLock(tab) {
+			lastLocked = tab;
+			tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); t.tabIndex = t === tab ? 0 : -1; });
+			sim.classList.add('is-locked');
+			panels.forEach(function (p) { p.setAttribute('inert', ''); });
+			layer.hidden = false;
+			var title = layer.querySelector('.nx-sim__lock-title');
+			if (title) title.focus();
+		}
+		function select(tab) {
+			if (tab.dataset.locked) { openLock(tab); return; }
+			closeLock(false);
+			tabs.forEach(function (t) {
+				var on = t === tab;
+				t.setAttribute('aria-selected', on ? 'true' : 'false');
+				t.tabIndex = on ? 0 : -1;
+			});
+			panels.forEach(function (p) { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+		}
+
+		tabs.forEach(function (tab, i) {
+			tab.addEventListener('click', function () { select(tab); });
+			tab.addEventListener('keydown', function (e) {
+				var n = null;
+				if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+				else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+				else if (e.key === 'Home') n = tabs[0];
+				else if (e.key === 'End') n = tabs[tabs.length - 1];
+				if (!n) return;
+				e.preventDefault();
+				tabs.forEach(function (t) { t.tabIndex = t === n ? 0 : -1; });
+				n.focus();
+				if (!n.dataset.locked) select(n);
+			});
+		});
+		if (layer) {
+			layer.querySelector('[data-close]').addEventListener('click', function () { closeLock(true); restore(); });
+			sim.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !layer.hidden) { closeLock(true); restore(); } });
+			content.addEventListener('click', function (e) { if (e.target === layer) { closeLock(true); restore(); } });
+		}
+		// Na sluiten: het laatst gekozen open onderdeel blijft actief.
+		function restore() {
+			var visible = panels.filter(function (p) { return !p.hidden; })[0];
+			tabs.forEach(function (t) {
+				var on = visible && t.getAttribute('aria-controls') === visible.id;
+				t.setAttribute('aria-selected', on ? 'true' : 'false');
+				if (on) t.tabIndex = 0; else if (t !== lastLocked) t.tabIndex = -1;
+			});
+			if (lastLocked) lastLocked.tabIndex = -1;
+			if (visible) { var vt = tabs.filter(function (t) { return t.getAttribute('aria-controls') === visible.id; })[0]; if (vt) { vt.tabIndex = 0; vt.focus(); } }
+		}
+	});
+})();
+
+/* Cijfers: rustige telleranimatie wanneer ze in beeld komen (niet bij beperkte beweging). */
+(function () {
+	'use strict';
+	var els = document.querySelectorAll('.nx-stat__value[data-count]');
+	if (!els.length || !('IntersectionObserver' in window)) return;
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	var fmt = function (n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+	var io = new IntersectionObserver(function (entries) {
+		entries.forEach(function (en) {
+			if (!en.isIntersecting) return;
+			io.unobserve(en.target);
+			var el = en.target, end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = null, dur = 1600;
+			function step(ts) {
+				if (!t0) t0 = ts;
+				var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+				el.textContent = fmt(end * e) + suf;
+				if (p < 1) requestAnimationFrame(step);
+			}
+			el.textContent = '0' + suf;
+			requestAnimationFrame(step);
+		});
+	}, { threshold: 0.4 });
+	els.forEach(function (el) { io.observe(el); });
+})();

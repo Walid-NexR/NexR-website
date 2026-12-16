@@ -288,7 +288,7 @@ $img         = [
 	'tas'      => nxs_image( 'nexr-detail-tas.jpg', 'Zwarte tas met het roze NexR-logo' ),
 	'portret'  => nxs_image( 'team-portret-1.jpg', $alt_private['team-portret-1.jpg'] ?? 'Portret' ),
 	'pi_elite' => nxs_image( 'pi-elite-associate-partner.png', 'Elite Associate Partner van The Predictive Index' ),
-	'pi_used'  => nxs_image( 'pi-used-here.png', 'PI Used Here: logo van The Predictive Index' ),
+	'pi_used'  => nxs_image( 'pi-used-here.png', 'Logo: The Predictive Index used here' ),
 	// Verbeterronde december 2026: eigen foto's in plaats van hergebruik en afgesneden hoofden.
 	'gesprek'  => nxs_image( 'nexr-pi-event-gesprek.jpg', 'Twee deelnemers lachen samen aan tafel tijdens een NexR-bijeenkomst' ),
 	'kennis'   => nxs_image( 'nexr-kennismaking-gesprek.jpg', 'Twee mensen in gesprek aan tafel, met een laptop en aantekeningen' ),
@@ -304,7 +304,7 @@ update_option( 'nexr_seed_images', $img );
 $p = [];
 $p['home']       = nxs_page( 'home', 'Home', [ 'seo_title' => 'NexR | Sterke connecties in teams en organisaties', 'seo_desc' => 'NexR helpt ambitieuze organisaties met organisatieontwikkeling, teamontwikkeling, leiderschap en The Predictive Index. Durf te connecten.' ] );
 $p['wat']        = nxs_page( 'wat-we-doen', 'Wat we doen', [ 'order' => 1, 'seo_title' => 'Wat we doen: organisatie- en teamontwikkeling | NexR', 'seo_desc' => 'Onderzoeken, adviseren, coachen en trainen: NexR brengt bedoeling, strategie, structuur en mens & leiderschap met elkaar in balans.' ] );
-$p['pi']         = nxs_page( 'the-predictive-index', 'The Predictive Index', [ 'order' => 2, 'seo_title' => 'The Predictive Index: HR assessment voor werving en selectie | NexR', 'seo_desc' => 'Wat is The Predictive Index? Uitleg over de PI-assessments voor werving en selectie, talentontwikkeling en teamontwikkeling. Probeer de vragenlijst.' ] );
+$p['pi']         = nxs_page( 'the-predictive-index', 'The Predictive Index', [ 'order' => 2, 'seo_title' => 'The Predictive Index: HR assessment voor werving en selectie | NexR', 'seo_desc' => 'Wat is The Predictive Index? Uitleg over de assessments voor werving en selectie, talentontwikkeling en teamontwikkeling. Klik door een voorbeeld of probeer de vragenlijst.' ] );
 $p['wie']        = nxs_page( 'wie-zijn-we', 'Wie zijn we', [ 'order' => 3, 'seo_title' => 'Wie zijn we: team en partners | NexR', 'seo_desc' => 'Maak kennis met het team en de partners van NexR. Word je zelf partner? Lees hoe dat werkt.' ] );
 $p['blog']       = nxs_page( 'kennisbank', 'Kennisbank', [ 'order' => 4, 'excerpt' => 'Artikelen over leiderschap, teams, organisatieontwikkeling en The Predictive Index.', 'seo_desc' => 'Artikelen van NexR over leiderschap, samenwerking, organisatiecultuur en The Predictive Index.' ] );
 $p['downloads']  = nxs_page( 'downloads', 'Downloads', [ 'order' => 5, 'seo_title' => 'Gratis downloads: boekjes van NexR', 'seo_desc' => 'Vraag gratis het NexR-boekje of de korte uitleg over The Predictive Index aan. Je ontvangt een persoonlijke downloadlink per e-mail.' ] );
@@ -556,14 +556,96 @@ foreach ( $nxs_html_ids as $slug => [ $id, $body ] ) {
 $icons_html = '<div class="nx-hero-icons" aria-hidden="true">' . nexr_optimum_icon( 'structuur' ) . nexr_optimum_icon( 'strategie' ) . nexr_optimum_icon( 'mens' ) . nexr_optimum_icon( 'bedoeling' ) . '</div>';
 
 // HOME ----------------------------------------------------------------------
+// Logo-carrousel in de kop met klantlogo's (dec. 2026). Alleen de officiële logobestanden uit de NexR-map
+// "Klantenlogo's" / "7.logo klanten" (één per klant), via seed-inhoud/afbeeldingen/klant-*.
+// Aanvullen of weghalen: pas deze lijst aan en draai de seed opnieuw (of bewerk de HTML-widget in Elementor).
+$client_logos = [
+	[ 'klant-installect.png', 'Installect' ],
+	[ 'klant-hubs.png', 'Hubs' ],
+	[ 'klant-acer.png', 'Acer' ],
+	[ 'klant-carthago-ict.png', 'Carthago ICT' ],
+	[ 'klant-alpina.png', 'Alpina Group' ],
+	[ 'klant-ambiq.png', 'Ambiq' ],
+	[ 'klant-ami-kappers.png', 'Ami Kappers' ],
+	[ 'klant-beweging-3-0.png', 'Beweging 3.0' ],
+	[ 'klant-big-bazar.jpg', 'Big Bazar' ],
+	[ 'klant-blokker.png', 'Blokker' ],
+	[ 'klant-bravo-beveiliging.png', 'Bravo Beveiliging' ],
+	[ 'klant-bryder.png', 'Bryder' ],
+	[ 'klant-cirqll.png', 'Cirqll' ],
+	[ 'klant-diezit.png', 'Diezit' ],
+	[ 'klant-differit.png', 'Differit' ],
+	[ 'klant-dole.png', 'Dole' ],
+	[ 'klant-drukwerkdeal.png', 'Drukwerkdeal.nl' ],
+	[ 'klant-dumocom.png', 'Dumocom' ],
+	[ 'klant-engie.png', 'ENGIE' ],
+	[ 'klant-ggd-noord-en-oost-gelderland.png', 'GGD Noord- en Oost-Gelderland' ],
+	[ 'klant-heerze-nieland.jpg', 'Heerze + Nieland' ],
+	[ 'klant-hendriksen.png', 'Hendriksen Accountants en Adviseurs' ],
+	[ 'klant-ikt.png', 'IKT' ],
+	[ 'klant-ignite-group.png', 'Ignite Group' ],
+	[ 'klant-infotopics.png', 'Infotopics' ],
+	[ 'klant-lanserstrio.png', 'Lansers Trio' ],
+	[ 'klant-quadrum.png', 'Quadrum' ],
+	[ 'klant-mad.png', 'MAD Media Art Design' ],
+	[ 'klant-mlys.png', 'MLYS' ],
+	[ 'klant-mirage-retail-group.png', 'Mirage Retail Group' ],
+	[ 'klant-nx-filtration.png', 'NX Filtration' ],
+	[ 'klant-nijhuis-bouw.png', 'Nijhuis Bouw' ],
+	[ 'klant-organon.png', 'Organon' ],
+	[ 'klant-roc-nijmegen.png', 'ROC Nijmegen' ],
+	[ 'klant-soweco.png', 'SOWECO' ],
+	[ 'klant-stichting-carmelcollege.png', 'Stichting Carmelcollege' ],
+	[ 'klant-swung.png', 'Swung' ],
+	[ 'klant-trimm.png', 'TRIMM' ],
+	[ 'klant-toelevering-online.png', 'Toelevering Online' ],
+	[ 'klant-veolia.jpg', 'Veolia' ],
+	[ 'klant-addcomm-group.png', 'AddComm Group' ],
+	[ 'klant-nlc.png', 'NLC' ],
+	[ 'klant-djopzz.png', 'Djopzz' ],
+	[ 'klant-engineero.png', 'Engineero' ],
+	[ 'klant-ds-it.png', 'DS-IT' ],
+	[ 'klant-felloo.png', 'Felloo' ],
+	[ 'klant-forque.png', 'Forque' ],
+	[ 'klant-geurtsen.png', 'Geurtsen' ],
+	[ 'klant-leger-des-heils.png', 'Leger des Heils' ],
+	[ 'klant-gemeente-staphorst.png', 'Gemeente Staphorst' ],
+	[ 'klant-saxion.png', 'Saxion' ],
+	[ 'klant-tmz.png', 'TMZ' ],
+	[ 'klant-van-der-valk-international.png', 'Van der Valk International' ],
+	[ 'klant-viacomcbs.png', 'ViacomCBS' ],
+	[ 'klant-welstee.png', 'Welstee' ],
+	[ 'klant-eijsink.png', 'Eijsink' ],
+	[ 'klant-elektramat.png', 'Elektramat' ],
+	[ 'klant-synsel-techniek.jpg', 'Synsel Techniek' ],
+];
+$logo_items = '';
+$logo_count = 0;
+foreach ( $client_logos as [ $lfile, $lname ] ) {
+	$lid = nxs_image( $lfile, 'Logo van ' . $lname );
+	if ( ! $lid ) {
+		continue;
+	}
+	$src = wp_get_attachment_image_src( $lid, 'medium' );
+	if ( ! $src ) {
+		continue;
+	}
+	$logo_count++;
+	// Vaste breedte/hoogte voorkomt dat de band verspringt terwijl logo's laden; niet lazy, omdat logo's
+	// buiten beeld (rechts in de band) anders pas laden als ze al zichtbaar zijn en dan leeg binnenschuiven.
+	$logo_items .= sprintf( '<li class="nx-logos__item"><img src="%s" width="%d" height="%d" alt="%s" decoding="async" fetchpriority="low"></li>', esc_url( $src[0] ), (int) $src[1], (int) $src[2], esc_attr( 'Logo van ' . $lname ) );
+}
+// De lijst staat er twee keer in voor een naadloze lus; de tweede kopie is voor schermlezers verborgen.
+$logos_html = $logo_count ? '<div class="nx-logos-wrap"><p class="nx-logos__label" id="nx-logos-label">Deze organisaties gingen je voor</p><div class="nx-logos" role="region" aria-labelledby="nx-logos-label" tabindex="0" style="--nx-logos-duration:' . max( 30, $logo_count * 3 ) . 's"><div class="nx-logos__track"><ul class="nx-logos__list" role="list">' . $logo_items . '</ul><ul class="nx-logos__list" aria-hidden="true">' . str_replace( 'alt="', 'alt="" data-alt="', $logo_items ) . '</ul></div></div></div>' : '';
+
 nxs_elementor( $p['home'], [
 	nxs_section( 'nx-section--dark nx-hero nx-split', [
 		nxs_con( [
-			nxs_eyebrow( 'Hi, wij zijn NexR®' ),
-			nxs_h( 'Durf te <em>connecten</em>', 'h1' ),
-			nxs_lead( 'Wij zijn er voor ambitieuze organisaties die om hulp durven vragen. We onderzoeken, adviseren, blijven als kritische partner aangehaakt en trainen je in The Predictive Index: samen, bedrijfskundig en vriendelijk rebels.' ),
-			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ), nxs_btn( 'Download het gratis boekje', $u['downloads'], 'light' ) ] ),
-			nxs_html( '<p class="nx-hero-proof"><img src="' . esc_url( (string) wp_get_attachment_image_url( $img['pi_elite'], 'medium' ) ) . '" alt="" width="120" loading="lazy"> Elite Associate partner van The Predictive Index</p>' ),
+			nxs_h( 'Vandaag goed, <em>morgen relevant</em>', 'h1' ),
+			nxs_text( '<p class="nx-hero-sub">Wij zijn de ontwikkelpartner voor ambitieuze organisaties.</p>' ),
+			nxs_lead( '“Waar je het voor doet, waar je naartoe wilt, hoe je het organiseert en hoe je richting geeft: bij NexR kijken we naar de samenhang. Samen ontdekken we wat jouw organisatie verder helpt en maken we ontwikkeling concreet.”' ),
+			nxs_btns( [ nxs_btn( 'Ontdek de NexR aanpak', $u['wat'] ), nxs_btn( 'Download het gratis boekje', $u['downloads'], 'dark' ) ] ),
+			nxs_html( $logos_html ),
 			nxs_html( $icons_html ),
 		], 'nx-col' ),
 		nxs_con( [ nxs_img( $img['spreker'], 'nx-img-rounded nx-img-tall nx-img-accent nx-focus-top', 'large' ) ], 'nx-col' ),
@@ -593,7 +675,7 @@ nxs_elementor( $p['home'], [
 			nxs_h( 'Het NexR Optimum: vier elementen in samenhang' ),
 			nxs_lead( 'We gaan samen op zoek naar de juiste combinatie van vier cruciale elementen voor een duurzaam succesvolle organisatie: bedoeling, strategie, structuur en de mens. Het gaat altijd om het geheel.' ),
 		], 'nx-narrow' ),
-		nxs_block( 'optimum' ),
+		nxs_sc( '[nexr_optimum links="0"]' ),
 		nxs_btns( [ nxs_btn( 'Bekijk wat we doen', $u['wat'], 'dark' ) ] ),
 	] ),
 	// 'Van inzicht naar blijvende beweging' (Optimum Perspectief/Programma/Partnership) is vervangen door de drie diensten hierboven.
@@ -735,100 +817,122 @@ nxs_elementor( $p['wat'], [
 ] );
 
 // THE PREDICTIVE INDEX -------------------------------------------------------
-$pi_video = nxs_video( 'wil-je-meer-weten-over-the-predictive-index.mp4', 'Wil je meer weten over The Predictive Index?' );
-$faq = '[nexr_faq_item vraag="Wat is The Predictive Index?"]The Predictive Index (PI) is een managementtool voor werving en selectie, individuele ontwikkeling en teamontwikkeling. PI geeft inzicht in gedrag, drijfveren en cognitief vermogen en werkt online, in een eigen SaaS-omgeving.[/nexr_faq_item]'
-	. '[nexr_faq_item vraag="Welke assessments zijn er?"]Er zijn drie assessments: het PI Gedragsassessment (eigenschappen, kwaliteiten en valkuilen), het PI Cognitief Assessment (hoe snel en juist iemand informatie verwerkt) en het PI Job Assessment (welk gedrag en vermogen een functie vraagt).[/nexr_faq_item]'
-	. '[nexr_faq_item vraag="Waarvoor kan ik The Predictive Index gebruiken?"]Organisaties zetten PI in bij werving en selectie, coaching en talentontwikkeling, het samenstellen en ontwikkelen van teams en het afstemmen van teams op de strategie.[/nexr_faq_item]'
-	. '[nexr_faq_item vraag="Wat is de rol van NexR?"]NexR is Elite Associate partner van Humanostics en levert The Predictive Index. We trainen je mensen in het gebruik en helpen je de inzichten te vertalen naar gesprekken, teams en keuzes, in samenhang met het NexR Optimum.[/nexr_faq_item]'
-	. '[nexr_faq_item vraag="Hoe probeer ik de vragenlijst?"]Vul je gegevens in op de pagina "Probeer de PI-vragenlijst". Daarna ga je direct door naar de vragenlijst. NexR neemt na afloop contact met je op om de uitkomst toe te lichten.[/nexr_faq_item]'
+// Vernieuwd dec. 2026: volledige merknaam (nooit de afkorting), cijfers, resultaten en een klikbare simulatie
+// met fictieve gegevens in plaats van de uitlegvideo.
+$pi_logo = nxs_image( 'the-predictive-index-logo.png', 'Logo van The Predictive Index' );
+$tpi     = 'The Predictive Index®';
+$feature = static function ( string $num, string $title, string $text ): string {
+	return '<li class="nx-feature">' . ( $num ? '<span class="nx-feature__num" aria-hidden="true">' . esc_html( $num ) . '</span>' : '' ) . '<h3>' . esc_html( $title ) . '</h3><p>' . esc_html( $text ) . '</p></li>';
+};
+$faq = '[nexr_faq_item vraag="Wat is The Predictive Index?"]The Predictive Index® is een tool voor talentmanagement. De assessments geven inzicht in gedrag, drijfveren en cognitief vermogen. Je werkt online, in je eigen omgeving.[/nexr_faq_item]'
+	. '[nexr_faq_item vraag="Welke assessments zijn er?"]Er zijn drie assessments: het Gedragsassessment (eigenschappen, kwaliteiten en valkuilen), het Cognitief Assessment (hoe snel en juist iemand informatie verwerkt) en het Job Assessment (welk gedrag en vermogen een functie vraagt).[/nexr_faq_item]'
+	. '[nexr_faq_item vraag="Waarvoor kan ik The Predictive Index gebruiken?"]Organisaties gebruiken The Predictive Index® bij werving en selectie, coaching en talentontwikkeling, het samenstellen en ontwikkelen van teams en het afstemmen van teams op de strategie.[/nexr_faq_item]'
+	. '[nexr_faq_item vraag="Wat is de rol van NexR?"]NexR is Elite Associate partner van Humanostics en levert The Predictive Index®. We trainen je mensen in het gebruik en helpen je de inzichten te vertalen naar gesprekken, teams en keuzes, in samenhang met het NexR Optimum.[/nexr_faq_item]'
+	. '[nexr_faq_item vraag="Hoe probeer ik de vragenlijst?"]Vul je gegevens in op de pagina met de vragenlijst. Daarna ga je direct door naar de vragenlijst. NexR neemt na afloop contact met je op om de uitkomst toe te lichten.[/nexr_faq_item]'
 	. '[nexr_faq_item vraag="Wat gebeurt er met mijn gegevens?"]De gegevens die je bij NexR invult, gebruiken we alleen om de uitkomst met je te bespreken. De vragenlijst zelf vul je in op de website van The Predictive Index. Meer lees je in onze privacyverklaring.[/nexr_faq_item]';
 
 nxs_elementor( $p['pi'], [
-	nxs_section( 'nx-section--dark nx-page-head nx-split', [
+	// 1. Kop
+	nxs_section( 'nx-section--dark nx-page-head nx-split nx-pi-hero', [
 		nxs_con( [
-			nxs_eyebrow( 'The Predictive Index®' ),
-			nxs_h( 'Data-gedreven beslissingen over mensen en teams', 'h1' ),
-			nxs_lead( 'Hoe word je als organisatie succesvoller? The Predictive Index geeft inzicht in gedrag, drijfveren en cognitief vermogen binnen je team. Zo neem je betere beslissingen bij werving en selectie, talentontwikkeling en teamontwikkeling.' ),
-			nxs_btns( [ nxs_btn( 'Probeer de vragenlijst', $u['pivragen'] ), nxs_btn( 'Vraag een demo aan', $u['contact'], 'light' ) ] ),
+			nxs_eyebrow( $tpi ),
+			nxs_h( 'Wat als jouw inzicht in talent en vermogen <em>tot 8 keer beter</em> is?', 'h1' ),
+			nxs_text( '<p class="nx-pi-q">Hoe wordt jouw organisatie succesvoller? En hoe voorkom je verzuim en verloop?</p>' ),
+			nxs_lead( 'The Predictive Index® helpt je mensen en teams beter te begrijpen. Zo onderbouw je beslissingen over talent met data: bij werving, ontwikkeling en samenwerking.' ),
+			nxs_btns( [ nxs_btn( 'Probeer de vragenlijst', $u['pivragen'] ), nxs_btn( 'Bekijk een voorbeeld', '#voorbeeld', 'light' ) ] ),
 		], 'nx-col' ),
-		nxs_con( [ nxs_img( $img['zaal'], 'nx-img-rounded nx-img-wide', 'large' ) ], 'nx-col' ),
+		nxs_con( [
+			nxs_html( $pi_logo ? '<div class="nx-pi-logo"><img src="' . esc_url( (string) wp_get_attachment_image_url( $pi_logo, 'medium' ) ) . '" width="300" height="127" alt="Logo van The Predictive Index"></div>' : '' ),
+			nxs_img( $img['zaal'], 'nx-img-rounded nx-img-wide', 'large' ),
+		], 'nx-col' ),
 	] ),
 
-	nxs_section( 'nx-split', [
+	// 2. Wat is The Predictive Index?
+	nxs_section( '', [
 		nxs_con( [
-			nxs_eyebrow( 'Voor wie nieuw is met PI' ),
+			nxs_eyebrow( 'Voor wie nieuw is' ),
 			nxs_h( 'Wat is The Predictive Index?' ),
-			nxs_text( '<p>The Predictive Index is een managementtool voor people performance. Het is sinds 1955 actief en wordt wereldwijd gebruikt. Met PI genereer je psychometrische data die van waarde zijn voor recruitment, leiderschap, persoonlijke groei en teamontwikkeling.</p><p>De kern: door te begrijpen hoe mensen zich gedragen en wat hen drijft, kun je beter met elkaar samenwerken, gerichter ontwikkelen en teams samenstellen die bij je strategie passen. Je werkt online, in je eigen SaaS-omgeving, en kunt de inzichten zelf blijven gebruiken.</p>' ),
-		], 'nx-col nx-reveal' ),
-		nxs_con( [
-			nxs_card( [
-				nxs_h( 'Waar je PI voor gebruikt', 'h3' ),
-				nxs_text( nxs_ul( [ '<strong>Werving en selectie</strong>: inzicht in het gedrag van kandidaten en welke vragen je daarover stelt', '<strong>Talentontwikkeling</strong>: coachen en ontwikkelen van medewerkers', '<strong>Teamontwikkeling</strong>: teamsamenstelling en samenwerking', '<strong>Organisatieontwikkeling</strong>: afstemming tussen team en strategie' ] ) ),
-			] ),
-		], 'nx-col' ),
+			nxs_lead( 'The Predictive Index® is een tool voor talentmanagement.' ),
+			nxs_text( '<p>Met de assessments van The Predictive Index® krijg je data. Die data helpt je bij beslissingen over werving en selectie, talentontwikkeling, leiderschap en teams.</p>' ),
+		], 'nx-narrow' ),
+		nxs_html( '<div class="nx-research"><p>The Predictive Index® is internationaal wetenschappelijk onderzocht op:</p><ul class="nx-features nx-features--compact">'
+			. $feature( '', 'Betrouwbaarheid', 'Geeft de meting steeds een consistente uitkomst?' )
+			. $feature( '', 'Validiteit', 'Meet het assessment wat het moet meten?' )
+			. $feature( '', 'Toegankelijkheid', 'Kan iedereen het assessment goed invullen?' )
+			. $feature( '', 'Eerlijkheid', 'Krijgt iedereen een gelijke kans, ongeacht achtergrond?' )
+			. '</ul></div>' ),
 	] ),
 
-	// Uitlegvideo, overgenomen van de PI-pagina op nexr.nl (zelfde bestand, zelfde introzin).
-	// Er bestaat geen ondertiteling of transcript van deze video; daarom wordt er hier ook geen getoond.
-	...( $pi_video[0] ? [ nxs_section( 'nx-section--dark', [
-		nxs_con( [
-			nxs_eyebrow( 'Video' ),
-			nxs_h( 'Wil je meer weten over The Predictive Index?' ),
-			nxs_lead( 'Bekijk de video en ontdek in een paar minuten wat The Predictive Index® inhoudt en hoe het werkt.' ),
-		], 'nx-narrow' ),
-		nxs_con( [
-			nxs_w( 'video', [
-				'video_type'      => 'hosted',
-				'hosted_url'      => [ 'url' => $pi_video[1], 'id' => $pi_video[0] ],
-				'controls'        => 'yes',
-				'download_button' => '',
-				'preload'         => 'metadata',
-				'start'           => 1, // toont een eerste beeld in plaats van zwart, zoals op nexr.nl (#t=1)
-				'aspect_ratio'    => '169',
-				'_css_classes'    => 'nx-video',
-			] ),
-		], 'nx-video' ),
-	] ) ] : [] ),
+	// 3. Cijfers
+	nxs_section( 'nx-section--dark', [
+		nxs_con( [ nxs_eyebrow( 'In cijfers' ), nxs_h( 'The Predictive Index® wordt veel gebruikt' ) ], 'nx-narrow' ),
+		nxs_sc( '[nexr_stats label="The Predictive Index in cijfers" items="10000|+|klanten;2500000|+|assessments"]' ),
+	] ),
 
+	// 4. Resultaten en toepassingen
+	nxs_section( 'nx-section--soft', [
+		nxs_con( [
+			nxs_eyebrow( 'Resultaten en toepassingen' ),
+			nxs_h( 'Wat The Predictive Index® je oplevert' ),
+		], 'nx-narrow' ),
+		nxs_html( '<ul class="nx-features">'
+			. $feature( '01', 'Minder verzuim en verloop', 'Krijg eerder zicht op wat mensen nodig hebben om goed te werken en zich te ontwikkelen.' )
+			. $feature( '02', 'Werving en selectie', 'Vergelijk wat een functie vraagt met wat een kandidaat meebrengt.' )
+			. $feature( '03', 'Talentontwikkeling', 'Begrijp talenten en maak gerichte ontwikkeling makkelijker.' )
+			. $feature( '04', 'Teamontwikkeling', 'Zie hoe mensen samenwerken en waar een team elkaar kan versterken.' )
+			. '</ul>' ),
+	] ),
+
+	// 5. Klikbare simulatie (fictief)
+	nxs_section( '', [
+		nxs_con( [
+			nxs_eyebrow( 'Zo ziet een resultaat eruit' ),
+			nxs_h( 'Klik zelf door een voorbeeld' ),
+			nxs_text( '<p>Zo ziet een resultaat van The Predictive Index® eruit. Kies een onderdeel. Drie onderdelen zijn open. De andere laten we je graag zien in een kennismaking.</p>' ),
+		], 'nx-narrow' ),
+		nxs_sc( '[nexr_pi_sim cta="' . esc_url( $u['contact'] ) . '"]' ),
+	], [ '_element_id' => 'voorbeeld' ] ),
+
+	// Drie assessments
 	nxs_section( 'nx-section--soft', [
 		nxs_con( [
 			nxs_eyebrow( 'HR assessment' ),
 			nxs_h( 'Drie assessments, elk met een eigen doel' ),
 		], 'nx-narrow' ),
 		nxs_con( [
-			nxs_card( [ nxs_h( 'PI Gedragsassessment', 'h3' ), nxs_text( '<p>Meet de eigenschappen van een medewerker. Dit geeft inzicht in kwaliteiten en valkuilen, en dat inzicht bevordert zelfbewustzijn, effectieve communicatie en weerbaarheid.</p>' ) ] ),
-			nxs_card( [ nxs_h( 'PI Cognitief Assessment', 'h3' ), nxs_text( '<p>Meet de snelheid en juistheid waarmee iemand informatie verwerkt. Deze capaciteit is van belang voor het oplossen van problemen en het nemen van doordachte beslissingen.</p>' ) ] ),
-			nxs_card( [ nxs_h( 'PI Job Assessment', 'h3' ), nxs_text( '<p>Brengt in kaart welk specifiek gedrag en vermogen voorwaardelijk is voor succes in een bepaalde functie. Zo leg je kandidaat en functie naast elkaar.</p>' ) ] ),
+			nxs_card( [ nxs_h( 'Gedragsassessment', 'h3' ), nxs_text( '<p>Meet de eigenschappen van een medewerker. Dit geeft inzicht in kwaliteiten en valkuilen. Dat helpt bij zelfbewustzijn, goede communicatie en weerbaarheid.</p>' ) ] ),
+			nxs_card( [ nxs_h( 'Cognitief Assessment', 'h3' ), nxs_text( '<p>Meet hoe snel en juist iemand informatie verwerkt. Dat is belangrijk bij het oplossen van problemen en het nemen van doordachte beslissingen.</p>' ) ] ),
+			nxs_card( [ nxs_h( 'Job Assessment', 'h3' ), nxs_text( '<p>Laat zien welk gedrag en vermogen nodig zijn voor succes in een functie. Zo leg je kandidaat en functie naast elkaar.</p>' ) ] ),
 		], 'nx-grid-3' ),
 	] ),
 
 	nxs_section( 'nx-split', [
 		nxs_con( [
-			nxs_eyebrow( 'NexR en PI' ),
+			nxs_eyebrow( 'NexR en The Predictive Index®' ),
 			nxs_h( 'Meer dan een licentie' ),
-			nxs_text( '<p>The Predictive Index is één van de bewezen methoden die wij voor onze klanten inzetten. NexR is Elite Associate partner van Humanostics en levert The Predictive Index. We trainen jouw mensen in het gebruik en helpen je de inzichten te vertalen naar betere gesprekken, sterkere teams en scherpere keuzes.</p><p>Omdat we PI combineren met het NexR Optimum, kijken we niet alleen naar individuen, maar ook naar hoe mensen, structuur, strategie en bedoeling met elkaar samenhangen.</p>' ),
+			nxs_text( '<p>The Predictive Index® is één van de bewezen methoden die wij voor onze klanten inzetten. NexR is Elite Associate partner van Humanostics en levert The Predictive Index®. We trainen jouw mensen in het gebruik en helpen je de inzichten te vertalen naar betere gesprekken, sterkere teams en scherpere keuzes.</p><p>We combineren The Predictive Index® met het NexR Optimum. Zo kijken we niet alleen naar individuen, maar ook naar hoe mensen, structuur, strategie en bedoeling met elkaar samenhangen.</p>' ),
 			nxs_img( $img['pi_elite'], 'nx-logo-img', 'medium' ),
 		], 'nx-col nx-reveal' ),
 		nxs_con( [
 			nxs_h( 'Zo begin je', 'h3' ),
 			nxs_con( [
-				nxs_card( [ nxs_h( 'Vul de vragenlijst in', 'h3' ), nxs_text( '<p>Laat je gegevens achter en ga direct door naar de gedragsvragenlijst van The Predictive Index.</p>' ) ] ),
+				nxs_card( [ nxs_h( 'Vul de vragenlijst in', 'h3' ), nxs_text( '<p>Laat je gegevens achter en ga direct door naar de gedragsvragenlijst van The Predictive Index®.</p>' ) ] ),
 				nxs_card( [ nxs_h( 'Bespreek de uitkomst', 'h3' ), nxs_text( '<p>We nemen contact met je op en lichten je profiel toe.</p>' ) ] ),
-				nxs_card( [ nxs_h( 'Ontdek de mogelijkheden', 'h3' ), nxs_text( '<p>Samen kijken we wat PI voor jouw team of organisatie kan betekenen.</p>' ) ] ),
+				nxs_card( [ nxs_h( 'Ontdek de mogelijkheden', 'h3' ), nxs_text( '<p>Samen kijken we wat The Predictive Index® voor jouw team of organisatie kan betekenen.</p>' ) ] ),
 			], 'nx-steps nx-col' ),
 			nxs_btns( [ nxs_btn( 'Probeer de vragenlijst', $u['pivragen'] ) ] ),
 		], 'nx-col' ),
 	] ),
 
 	nxs_section( 'nx-section--soft', [
-		nxs_con( [ nxs_eyebrow( 'Ervaringen' ), nxs_h( 'Zo gebruiken organisaties The Predictive Index' ) ], 'nx-narrow' ),
-		nxs_sc( '[nexr_testimonials ids="' . $tq( [ 'pi-ldh', 'pi-ami', 'pi-nlc' ] ) . '"]' ),
+		nxs_con( [ nxs_eyebrow( 'Ervaringen' ), nxs_h( 'Zo gebruiken organisaties The Predictive Index®' ) ], 'nx-narrow' ),
+		nxs_sc( '[nexr_testimonials merknaam="1" ids="' . $tq( [ 'pi-ldh', 'pi-ami', 'pi-nlc' ] ) . '"]' ),
 	] ),
 
 	nxs_section( '', [
 		nxs_con( [
 			nxs_eyebrow( 'Veelgestelde vragen' ),
-			nxs_h( 'Vragen over The Predictive Index' ),
+			nxs_h( 'Vragen over The Predictive Index®' ),
 			nxs_sc( $faq ),
 			nxs_img( $img['pi_used'], 'nx-logo-img', 'medium' ),
 			nxs_text( '<p>The Predictive Index® is a registered trademark of Predictive Index, LLC and is used here with permission.</p>', 'nx-tm-w' ),
@@ -838,10 +942,18 @@ nxs_elementor( $p['pi'], [
 	nxs_section( 'nx-section--pink nx-split', [
 		nxs_con( [
 			nxs_eyebrow( 'Gratis download' ),
-			nxs_h( 'The Predictive Index in het kort' ),
+			nxs_h( 'The Predictive Index® in het kort' ),
 			nxs_text( '<p>Alles over de assessments en de toepassingen op een rij, met ervaringen van gebruikers. Je ontvangt een persoonlijke downloadlink per e-mail.</p>' ),
 		], 'nx-col' ),
 		nxs_con( [ nxs_sc( '[nexr_form type="booklet" booklet="' . $b_pi . '" compact="1" id="pi"]' ) ], 'nx-form-panel' ),
+	] ),
+
+	nxs_section( 'nx-section--dark nx-center', [
+		nxs_con( [
+			nxs_h( 'Benieuwd wat The Predictive Index® voor jou kan doen?' ),
+			nxs_lead( 'Plan een kennismaking. We laten je het volledige resultaat zien en denken vrijblijvend met je mee.' ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ) ] ),
+		], 'nx-narrow nx-center' ),
 	] ),
 ] );
 
@@ -1066,7 +1178,7 @@ function nxs_menu( string $name, string $location, array $items ): void {
 	set_theme_mod( 'nav_menu_locations', $locations );
 }
 nxs_menu( 'Hoofdmenu', 'primary', [ [ 'Wat we doen', $p['wat'] ], [ 'The Predictive Index', $p['pi'] ], [ 'Wie zijn we', $p['wie'] ], [ 'Kennisbank', $p['blog'] ], [ 'Downloads', $p['downloads'] ] ] );
-nxs_menu( 'Footermenu', 'footer', [ [ 'Home', $p['home'] ], [ 'Wat we doen', $p['wat'] ], [ 'The Predictive Index', $p['pi'] ], [ 'PI-vragenlijst', $p['pivragen'] ], [ 'Wie zijn we', $p['wie'] ], [ 'Partner worden', $u['wie'] . '#partner-worden' ], [ 'Kennisbank', $p['blog'] ], [ 'Downloads', $p['downloads'] ], [ 'Contact', $p['contact'] ] ] );
+nxs_menu( 'Footermenu', 'footer', [ [ 'Home', $p['home'] ], [ 'Wat we doen', $p['wat'] ], [ 'The Predictive Index', $p['pi'] ], [ 'Probeer de vragenlijst', $p['pivragen'] ], [ 'Wie zijn we', $p['wie'] ], [ 'Partner worden', $u['wie'] . '#partner-worden' ], [ 'Kennisbank', $p['blog'] ], [ 'Downloads', $p['downloads'] ], [ 'Contact', $p['contact'] ] ] );
 nxs_menu( 'Juridisch', 'legal', [ [ 'Privacyverklaring', $p['privacy'] ] ] );
 
 /* -------------------------------------------------------------------------
