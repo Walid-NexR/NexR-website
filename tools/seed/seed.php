@@ -641,14 +641,32 @@ $logos_html = $logo_count ? '<div class="nx-logos-wrap"><p class="nx-logos__labe
 nxs_elementor( $p['home'], [
 	nxs_section( 'nx-section--dark nx-hero nx-split', [
 		nxs_con( [
-			nxs_h( 'Vandaag goed, <em>morgen relevant</em>', 'h1' ),
+			nxs_h( 'Van inzicht, <em>naar impact</em>', 'h1' ),
 			nxs_text( '<p class="nx-hero-sub">Wij zijn de ontwikkelpartner voor ambitieuze organisaties.</p>' ),
-			nxs_lead( '“Waar je het voor doet, waar je naartoe wilt, hoe je het organiseert en hoe je richting geeft: bij NexR kijken we naar de samenhang. Samen ontdekken we wat jouw organisatie verder helpt en maken we ontwikkeling concreet.”' ),
-			nxs_btns( [ nxs_btn( 'Ontdek de NexR aanpak', $u['wat'] ), nxs_btn( 'Download het gratis boekje', $u['downloads'], 'dark' ) ] ),
 			nxs_html( $logos_html ),
+			nxs_btns( [ nxs_btn( 'Ontdek de NexR aanpak', $u['wat'] ), nxs_btn( 'Download het gratis boekje', $u['downloads'], 'dark' ) ] ),
 			nxs_html( $icons_html ),
 		], 'nx-col' ),
 		nxs_con( [ nxs_img( $img['spreker'], 'nx-img-rounded nx-img-tall nx-img-accent nx-focus-top', 'large' ) ], 'nx-col' ),
+	] ),
+
+	// Waarom NexR: de hulpvragen van nexr.nl, iets zakelijker verwoord.
+	nxs_section( 'nx-section--soft nx-split nx-why', [
+		nxs_con( [
+			nxs_eyebrow( 'Herken je dit?' ),
+			nxs_h( 'Waarom zou je met NexR werken?' ),
+			nxs_text( '<p>Wij zijn er voor ambitieuze organisaties die om hulp durven vragen. Herken je een van deze vragen? Dan helpen we je verder.</p>' ),
+			nxs_btns( [ nxs_btn( 'Durf te connecten', $u['contact'] ) ] ),
+		], 'nx-col' ),
+		nxs_con( [
+			nxs_html( '<ul class="nx-pains" role="list">'
+				. '<li>“We zijn vooral bezig met het oplossen van acute problemen.”</li>'
+				. '<li>“Mijn team ervaart structureel een hoge werkdruk. Hoe pakken we dat aan?”</li>'
+				. '<li>“We willen groeien, maar waar beginnen we?”</li>'
+				. '<li>“Hoe behouden we ons beste talent?”</li>'
+				. '<li>“Hoe zorgen we dat medewerkers open uitspreken wat er speelt?”</li>'
+				. '</ul>' ),
+		], 'nx-col' ),
 	] ),
 
 	// Aanbod direct onder de kop (verbeterronde dec. 2026): wat NexR biedt moet in scherm 1-2 staan, niet in scherm 4.
@@ -658,10 +676,11 @@ nxs_elementor( $p['home'], [
 			nxs_h( 'Waar we je mee helpen' ),
 		], 'nx-narrow' ),
 		nxs_con( [
-			nxs_card( [ nxs_h( 'Optimum Perspectief', 'h3' ), nxs_text( '<p>Onderzoek en advies. We brengen je organisatie scherp in kaart, zeggen eerlijk wat we zien en geven je een route naar je optimum.</p>' ), nxs_textlink( 'Lees meer over het Perspectief', $u['wat'] . '#aanbod' ) ] ),
-			nxs_card( [ nxs_h( 'Optimum Partnership', 'h3' ), nxs_text( '<p>Je benut ons als kritische en kundige partner. We blijven je op de voet volgen en geven gevraagd én ongevraagd feedback.</p>' ), nxs_textlink( 'Lees meer over het Partnership', $u['wat'] . '#aanbod' ) ] ),
+			nxs_card( [ nxs_h( 'Perspectief', 'h3' ), nxs_text( '<p>Onderzoek en advies. We brengen je organisatie scherp in kaart, zeggen eerlijk wat we zien en geven je een route naar je optimum.</p>' ), nxs_textlink( 'Lees meer over het Perspectief', $u['wat'] . '#aanbod' ) ] ),
+			nxs_card( [ nxs_h( 'Programma', 'h3' ), nxs_text( '<p>Een maatwerkcombinatie van training, coaching en consultancy die één of meer elementen naar een hoger niveau brengt. Zo ontstaat een krachtiger, samenhangend geheel.</p>' ), nxs_textlink( 'Lees meer over het Programma', $u['wat'] . '#aanbod' ) ] ),
+			nxs_card( [ nxs_h( 'Partnership', 'h3' ), nxs_text( '<p>Je benut ons als kritische en kundige partner. We blijven je op de voet volgen en geven gevraagd én ongevraagd feedback.</p>' ), nxs_textlink( 'Lees meer over het Partnership', $u['wat'] . '#aanbod' ) ] ),
 			nxs_card( [ nxs_h( 'The Predictive Index®', 'h3' ), nxs_text( '<p>Inzicht &amp; training van gedrag. Niet gokken, maar echt weten wat jouw mensen drijft, zodat je de hele HR-cyclus data-gedreven inricht.</p>' ), nxs_textlink( 'Ontdek The Predictive Index', $u['pi'] ) ] ),
-		], 'nx-grid-3' ),
+		], 'nx-grid-4' ),
 	] ),
 
 	nxs_section( 'nx-section--soft', [
@@ -819,7 +838,6 @@ nxs_elementor( $p['wat'], [
 // THE PREDICTIVE INDEX -------------------------------------------------------
 // Vernieuwd dec. 2026: volledige merknaam (nooit de afkorting), cijfers, resultaten en een klikbare simulatie
 // met fictieve gegevens in plaats van de uitlegvideo.
-$pi_logo = nxs_image( 'the-predictive-index-logo.png', 'Logo van The Predictive Index' );
 $tpi     = 'The Predictive Index®';
 $feature = static function ( string $num, string $title, string $text ): string {
 	return '<li class="nx-feature">' . ( $num ? '<span class="nx-feature__num" aria-hidden="true">' . esc_html( $num ) . '</span>' : '' ) . '<h3>' . esc_html( $title ) . '</h3><p>' . esc_html( $text ) . '</p></li>';
@@ -832,55 +850,35 @@ $faq = '[nexr_faq_item vraag="Wat is The Predictive Index?"]The Predictive Index
 	. '[nexr_faq_item vraag="Wat gebeurt er met mijn gegevens?"]De gegevens die je bij NexR invult, gebruiken we alleen om de uitkomst met je te bespreken. De vragenlijst zelf vul je in op de website van The Predictive Index. Meer lees je in onze privacyverklaring.[/nexr_faq_item]';
 
 nxs_elementor( $p['pi'], [
-	// 1. Kop
+	// 1. Kop: kort en rustig (zonder logo, op verzoek)
 	nxs_section( 'nx-section--dark nx-page-head nx-split nx-pi-hero', [
 		nxs_con( [
 			nxs_eyebrow( $tpi ),
 			nxs_h( 'Wat als jouw inzicht in talent en vermogen <em>tot 8 keer beter</em> is?', 'h1' ),
 			nxs_text( '<p class="nx-pi-q">Hoe wordt jouw organisatie succesvoller? En hoe voorkom je verzuim en verloop?</p>' ),
-			nxs_lead( 'The Predictive Index® helpt je mensen en teams beter te begrijpen. Zo onderbouw je beslissingen over talent met data: bij werving, ontwikkeling en samenwerking.' ),
 			nxs_btns( [ nxs_btn( 'Probeer de vragenlijst', $u['pivragen'] ), nxs_btn( 'Bekijk een voorbeeld', '#voorbeeld', 'light' ) ] ),
 		], 'nx-col' ),
-		nxs_con( [
-			nxs_html( $pi_logo ? '<div class="nx-pi-logo"><img src="' . esc_url( (string) wp_get_attachment_image_url( $pi_logo, 'medium' ) ) . '" width="300" height="127" alt="Logo van The Predictive Index"></div>' : '' ),
-			nxs_img( $img['zaal'], 'nx-img-rounded nx-img-wide', 'large' ),
-		], 'nx-col' ),
+		nxs_con( [ nxs_img( $img['zaal'], 'nx-img-rounded nx-img-wide', 'large' ) ], 'nx-col' ),
 	] ),
 
-	// 2. Wat is The Predictive Index?
-	nxs_section( '', [
-		nxs_con( [
-			nxs_eyebrow( 'Voor wie nieuw is' ),
-			nxs_h( 'Wat is The Predictive Index?' ),
-			nxs_lead( 'The Predictive Index® is een tool voor talentmanagement.' ),
-			nxs_text( '<p>Met de assessments van The Predictive Index® krijg je data. Die data helpt je bij beslissingen over werving en selectie, talentontwikkeling, leiderschap en teams.</p>' ),
-		], 'nx-narrow' ),
-		nxs_html( '<div class="nx-research"><p>The Predictive Index® is internationaal wetenschappelijk onderzocht op:</p><ul class="nx-features nx-features--compact">'
-			. $feature( '', 'Betrouwbaarheid', 'Geeft de meting steeds een consistente uitkomst?' )
-			. $feature( '', 'Validiteit', 'Meet het assessment wat het moet meten?' )
-			. $feature( '', 'Toegankelijkheid', 'Kan iedereen het assessment goed invullen?' )
-			. $feature( '', 'Eerlijkheid', 'Krijgt iedereen een gelijke kans, ongeacht achtergrond?' )
-			. '</ul></div>' ),
-	] ),
-
-	// 3. Cijfers
-	nxs_section( 'nx-section--dark', [
-		nxs_con( [ nxs_eyebrow( 'In cijfers' ), nxs_h( 'The Predictive Index® wordt veel gebruikt' ) ], 'nx-narrow' ),
-		nxs_sc( '[nexr_stats label="The Predictive Index in cijfers" items="10000|+|klanten;2500000|+|assessments"]' ),
-	] ),
-
-	// 4. Resultaten en toepassingen
-	nxs_section( 'nx-section--soft', [
-		nxs_con( [
-			nxs_eyebrow( 'Resultaten en toepassingen' ),
-			nxs_h( 'Wat The Predictive Index® je oplevert' ),
-		], 'nx-narrow' ),
-		nxs_html( '<ul class="nx-features">'
+	// 2. Eén sectie: wat het is, de cijfers en wat het oplevert
+	nxs_section( 'nx-section--soft nx-pi-intro', [
+		nxs_html( '<div class="nx-pi-intro__grid"><div>'
+			. '<p class="nx-eyebrow">Voor wie nieuw is</p>'
+			. '<h2>Wat is The Predictive Index?</h2>'
+			. '<p class="nx-pi-intro__lead">The Predictive Index® is een tool voor talentmanagement.</p>'
+			. '<p class="nx-pi-intro__text">Met de assessments krijg je data. Die helpt je bij beslissingen over werving en selectie, talentontwikkeling, leiderschap en teams.</p>'
+			. '<p class="nx-pi-intro__research">Internationaal wetenschappelijk onderzocht op:</p>'
+			. '<ul class="nx-tags"><li>Betrouwbaarheid</li><li>Validiteit</li><li>Toegankelijkheid</li><li>Eerlijkheid</li></ul>'
+			. '</div><div class="nx-pi-intro__stats"><p class="nx-pi-intro__stats-title" aria-hidden="true">The Predictive Index® in cijfers</p>'
+			. do_shortcode( '[nexr_stats label="The Predictive Index in cijfers" items="10000|+|klanten;2500000|+|assessments"]' )
+			. '</div></div>'
+			. '<div class="nx-pi-intro__results"><h3>Wat The Predictive Index® je oplevert</h3><ul class="nx-features">'
 			. $feature( '01', 'Minder verzuim en verloop', 'Krijg eerder zicht op wat mensen nodig hebben om goed te werken en zich te ontwikkelen.' )
 			. $feature( '02', 'Werving en selectie', 'Vergelijk wat een functie vraagt met wat een kandidaat meebrengt.' )
 			. $feature( '03', 'Talentontwikkeling', 'Begrijp talenten en maak gerichte ontwikkeling makkelijker.' )
 			. $feature( '04', 'Teamontwikkeling', 'Zie hoe mensen samenwerken en waar een team elkaar kan versterken.' )
-			. '</ul>' ),
+			. '</ul></div>' ),
 	] ),
 
 	// 5. Klikbare simulatie (fictief)

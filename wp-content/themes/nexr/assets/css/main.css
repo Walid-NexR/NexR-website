@@ -101,12 +101,17 @@ h4 { font-size: 1.15rem; }
 }
 .nx-eyebrow::before,
 .nx-eyebrow-w .elementor-heading-title::before {
+	/* Magenta NexR-pijl (zelfde vorm als het strategie-icoon) in plaats van een rondje. */
 	content: "";
-	width: .7em; height: .7em;
-	border: 2.5px solid currentColor;
-	border-radius: 50%;
+	width: 1em; height: 1.04em;
+	background: var(--nx-pink);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27340 0 267 277%27%3E%3Cpolygon points=%27468.51 0 435.32 33.2 517.55 115.43 340.14 115.43 340.14 162.38 516.52 162.38 435.32 243.59 468.51 276.79 606.91 138.39 468.51 0%27/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27340 0 267 277%27%3E%3Cpolygon points=%27468.51 0 435.32 33.2 517.55 115.43 340.14 115.43 340.14 162.38 516.52 162.38 435.32 243.59 468.51 276.79 606.91 138.39 468.51 0%27/%3E%3C/svg%3E") center / contain no-repeat;
 	flex: none;
 }
+.nx-section--dark .nx-eyebrow::before, .nx-eyebrow--light::before,
+.nx-section--dark .nx-eyebrow-w .elementor-heading-title::before { background: #FF4FA8; }
+.nx-section--pink .nx-eyebrow-w .elementor-heading-title::before { background: #fff; }
 .nx-section--dark .nx-eyebrow, .nx-eyebrow--light,
 .nx-section--dark .nx-eyebrow-w .elementor-heading-title { color: #FF4FA8; }
 .nx-section--pink .nx-eyebrow-w .elementor-heading-title { color: #fff; }
@@ -621,8 +626,6 @@ a.page-numbers:hover { border-color: var(--nx-black); }
 
 /* Merkiconen (dec. 2026): vierkant = structuur, pijl = strategie, hart = mens & leiderschap, cirkel = bedoeling.
    Deze vormen worden nergens anders als versiering gebruikt. */
-.nx-eyebrow::before,
-.nx-eyebrow-w .elementor-heading-title::before { width: 1.1em; height: 3px; border: 0; border-radius: 2px; background: currentColor; }
 .nx-img-accent::after { display: none; }
 .nx-checklist li::before, ul.nx-checklist li::before { border-radius: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E00D7C' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 100% no-repeat; }
 .nx-booklet__content li::before { border-radius: 2px; width: .7rem; height: 3px; top: .7em; }
@@ -653,7 +656,7 @@ a.page-numbers:hover { border-color: var(--nx-black); }
 .home .nx-hero .elementor-widget-heading h1.elementor-heading-title { font-size: clamp(2.6rem, 5.4vw, 4.9rem); line-height: 1.02; }
 .nx-hero .nx-hero-sub { margin-top: .25rem; }
 /* Meer lucht in de homepagekop: label boven de logoband en ruimte tussen de blokken. */
-.nx-logos-wrap { margin-top: clamp(2.25rem, 4vw, 3.25rem); padding-top: clamp(1.5rem, 2.5vw, 2rem); border-top: 1px solid rgba(255,255,255,.16); max-width: 36rem; }
+.nx-logos-wrap { margin: clamp(1.5rem, 3vw, 2.25rem) 0 clamp(1.75rem, 3vw, 2.5rem); padding: 0; max-width: 36rem; }
 .nx-logos__label { margin: 0 0 1rem; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.72); }
 .home .nx-hero .nx-hero-sub { margin: .5rem 0 .25rem; }
 .home .nx-hero .nx-lead-w { margin-bottom: .75rem; }
@@ -689,73 +692,124 @@ a.page-numbers:hover { border-color: var(--nx-black); }
 .nx-stat__label { font-size: 1.1rem; font-weight: 600; color: rgba(255,255,255,.8); }
 .nx-stat:first-child .nx-stat__num { color: var(--nx-pink); }
 
-/* Simulatie */
-.nx-sim { --sim-line: var(--nx-grey-line); margin-top: 1.5rem; background: #fff; color: var(--nx-ink); border-radius: var(--nx-radius); box-shadow: var(--nx-shadow); overflow: hidden; text-align: left; }
-.nx-sim__bar { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; padding: 1rem 1.25rem; border-bottom: 1px solid var(--sim-line); }
-.nx-sim__avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--nx-ink); color: #fff; font-weight: 800; font-size: .95rem; }
-.nx-sim__who { display: flex; flex-direction: column; line-height: 1.3; }
-.nx-sim__who span { font-size: .92rem; color: var(--nx-grey-dark); }
-.nx-sim__badge { margin-left: auto; padding: .35rem .75rem; border-radius: 999px; background: var(--nx-pink-soft); color: var(--nx-pink-dark); font-size: .85rem; font-weight: 700; }
-.nx-sim__body { display: grid; grid-template-columns: 230px minmax(0, 1fr); }
-.nx-sim__tabs { display: flex; flex-direction: column; gap: .25rem; padding: 1rem; border-right: 1px solid var(--sim-line); background: #fafafa; }
-.nx-sim__tablist { display: flex; flex-direction: column; gap: .25rem; }
-.nx-sim__tab { display: flex; align-items: center; gap: .5rem; width: 100%; padding: .7rem .85rem; border: 0; border-radius: var(--nx-radius-sm); background: transparent; color: var(--nx-ink); font: inherit; font-weight: 600; font-size: .98rem; text-align: left; cursor: pointer; }
-.nx-sim__tab:hover { background: #f0f0f0; }
-.nx-sim__tab[aria-selected="true"] { background: #fff; box-shadow: inset 3px 0 0 var(--nx-pink), 0 1px 3px rgba(0,0,0,.08); }
-.nx-sim__tab:focus-visible { outline: 3px solid var(--nx-pink); outline-offset: 2px; }
-.nx-sim__tab--locked { color: var(--nx-grey-dark); font-weight: 500; }
-.nx-sim__tab--locked:first-of-type, .nx-sim__tab:not(.nx-sim__tab--locked) + .nx-sim__tab--locked { margin-top: .75rem; }
-.nx-sim__lock { flex: none; width: 14px; height: 14px; }
-.nx-sim__hint { display: flex; align-items: center; gap: .4rem; margin: .5rem .85rem 0; font-size: .82rem; color: var(--nx-grey-dark); }
-.nx-sim__content { position: relative; min-height: 420px; }
-.nx-sim__panel { padding: clamp(1.25rem, 2.5vw, 2rem); transition: filter .25s var(--nx-ease); }
-.nx-sim__panel:focus-visible { outline: 3px solid var(--nx-pink); outline-offset: -3px; }
-.nx-sim.is-locked .nx-sim__panel { filter: blur(6px); opacity: .55; user-select: none; }
-.nx-sim__head h4 { margin: 0 0 .25rem; font-size: 1.2rem; }
-.nx-sim__head p { margin: 0 0 1.25rem; color: var(--nx-grey-dark); }
-.nx-sim__kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
-.nx-sim__kpi { display: flex; flex-direction: column; gap: .3rem; padding: 1rem; border: 1px solid var(--sim-line); border-radius: var(--nx-radius-sm); }
-.nx-sim__kpi-label { font-size: .88rem; color: var(--nx-grey-dark); }
-.nx-sim__kpi-value { font-size: 1.2rem; font-weight: 800; }
-.nx-sim__meter { height: 8px; border-radius: 99px; background: #eee; overflow: hidden; }
-.nx-sim__meter span { display: block; height: 100%; background: var(--nx-pink); border-radius: inherit; }
-.nx-sim__legend { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; margin: 0 0 .5rem; font-size: .85rem; color: var(--nx-grey-dark); }
-.nx-sim__key { display: inline-block; vertical-align: middle; margin-right: -.6rem; }
-.nx-sim__key--zone { width: 22px; height: 10px; border-radius: 99px; background: rgba(224,13,124,.25); }
-.nx-sim__key--dot { width: 12px; height: 12px; border-radius: 50%; background: var(--nx-ink); }
-.nx-sim__scales { margin: 0; padding: 0; list-style: none; }
-.nx-sim__scale { padding: .7rem 0; border-top: 1px solid #f0f0f0; }
-.nx-sim__scale:first-child { border-top: 0; }
-.nx-sim__poles { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .4rem; font-size: .88rem; font-weight: 600; }
-.nx-sim__track, .nx-sim__gauge-track { position: relative; height: 10px; border-radius: 99px; background: #eee; }
-.nx-sim__zone { position: absolute; top: 0; bottom: 0; border-radius: 99px; background: rgba(224,13,124,.25); }
-.nx-sim__dot { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 2px solid #fff; border-radius: 50%; background: var(--nx-ink); box-shadow: 0 0 0 1px var(--nx-ink); }
-.nx-sim__dot--big { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
-.nx-sim__desc { margin: .45rem 0 0; font-size: .92rem; color: var(--nx-grey-dark); }
-.nx-sim__note { margin-top: 1rem; padding: 1rem 1.1rem; background: var(--nx-pink-soft); border-radius: var(--nx-radius-sm); }
-.nx-sim__note ul { margin: .4rem 0 0; padding-left: 1.1rem; }
-.nx-sim__gauge { margin: .5rem 0 1rem; }
-.nx-sim__gauge-track { height: 16px; margin: 1.25rem 0 .5rem; }
-.nx-sim__verdict { margin: 0; padding: 1rem 1.1rem; border-left: 3px solid var(--nx-pink); background: #fafafa; }
-.nx-sim__lock-layer { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.25rem; background: rgba(255,255,255,.35); }
-.nx-sim__lock-layer[hidden] { display: none; }
-.nx-sim__lock-box { position: relative; max-width: 26rem; padding: 3.25rem 1.75rem 1.75rem; background: #fff; border-radius: var(--nx-radius); box-shadow: 0 20px 50px -15px rgba(0,0,0,.35); text-align: center; }
-.nx-sim__lock-title { margin: 0 0 1.25rem; font-size: 1.15rem; font-weight: 700; line-height: 1.4; }
-.nx-sim__lock-title:focus { outline: none; }
-.nx-sim__close { position: absolute; top: .6rem; right: .6rem; padding: .35rem .6rem; border: 0; border-radius: 8px; background: transparent; font: inherit; font-size: .88rem; font-weight: 600; color: var(--nx-grey-dark); cursor: pointer; }
-.nx-sim__close:hover { background: #f0f0f0; }
-.nx-sim__close:focus-visible { outline: 3px solid var(--nx-pink); }
+/* Samengevoegde sectie: uitleg, cijfers en resultaten */
+.nx-pi-intro__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+@media (max-width: 900px) { .nx-pi-intro__grid { grid-template-columns: 1fr; } }
+.nx-pi-intro h2 { margin: .5rem 0 1rem; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.08; }
+.nx-pi-intro__lead { margin: 0 0 .75rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 700; }
+.nx-pi-intro__text { margin: 0 0 1.5rem; color: var(--nx-grey-dark); }
+.nx-pi-intro__research { margin: 0 0 .6rem; font-size: .95rem; font-weight: 700; }
+.nx-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.nx-tags li { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .85rem; border-radius: 999px; background: #fff; border: 1px solid var(--nx-grey-line); font-size: .92rem; font-weight: 600; }
+.nx-tags li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--nx-pink); }
+.nx-pi-intro__stats { display: grid; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--nx-radius); background: var(--nx-black); color: #fff; }
+.nx-pi-intro__stats .nx-stats { grid-template-columns: 1fr; margin: 0; gap: 0; }
+.nx-pi-intro__stats .nx-stat { padding: 1.1rem 0; border: 0; border-radius: 0; border-top: 1px solid rgba(255,255,255,.16); }
+.nx-pi-intro__stats .nx-stat:first-child { border-top: 0; padding-top: 0; }
+.nx-pi-intro__stats .nx-stat:last-child { padding-bottom: 0; }
+.nx-pi-intro__stats .nx-stat__num { font-size: clamp(2.6rem, 5vw, 4rem); }
+.nx-pi-intro__stats-title { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.nx-pi-intro__results { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--nx-grey-line); }
+.nx-pi-intro__results h3 { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+.nx-pi-hero .elementor-widget-heading h1.elementor-heading-title { font-size: clamp(2.4rem, 4.8vw, 4.3rem); line-height: 1.04; }
+.elementor-widget-html .nx-features .nx-feature h3 { margin: 0 0 .4rem; font-size: 1.15rem; line-height: 1.25; letter-spacing: 0; }
+.elementor-widget-html .nx-pi-intro__results h3 { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+
+/* Simulatie in de stijl van de omgeving van The Predictive Index (fictieve gegevens) ---- */
+.nx-pisim { --pi-purple: #2B1153; --pi-accent: #5B2D8E; --pi-ink: #1E1A3C; --pi-text: #3F3D56; --pi-muted: #6B6880; --pi-line: #E4E3EA; --pi-bg: #F6F6F8; --pi-teal: #1B9BC0; --pi-peach: #F8C9B6;
+	position: relative; margin-top: 1.5rem; overflow: hidden; border-radius: 12px; background: var(--pi-bg); color: var(--pi-text); box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 18px 40px -18px rgba(30,20,60,.35);
+	font-family: Roboto, "Segoe UI", Arial, sans-serif; font-size: 15px; line-height: 1.5; text-align: left; }
+.nx-pisim__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 1.25rem; background: var(--pi-purple); color: #fff; }
+.nx-pisim__brand { font-weight: 700; font-size: 1.05rem; letter-spacing: .01em; }
+.nx-pisim__badge { padding: .3rem .75rem; border-radius: 6px; background: #fff; color: var(--pi-purple); font-size: .85rem; font-weight: 700; }
+.nx-pisim__stripe { height: 6px; background: linear-gradient(90deg, #F28B5B, #EC6F6C 55%, #E25B86); }
+.nx-pisim__person { padding: 1rem 1.25rem 1.1rem; background: #fff; border-bottom: 1px solid var(--pi-line); }
+.nx-pisim__crumb { margin: 0 0 .75rem; font-size: .85rem; color: var(--pi-muted); }
+.nx-pisim__crumb span { text-decoration: underline; }
+.nx-pisim__who { display: flex; align-items: center; gap: .9rem; }
+.nx-pisim__avatar { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--pi-teal); color: #fff; font-weight: 700; }
+.nx-pisim__name { margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.2; color: var(--pi-ink); }
+.nx-pisim__meta { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: .2rem 0 0; font-size: .88rem; color: var(--pi-muted); }
+.nx-pisim__meta strong { color: var(--pi-text); }
+.nx-pisim__body { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+.nx-pisim__content, .nx-pisim .nx-sim__panel { min-width: 0; }
+.nx-pisim__nav { padding: 1rem 0 1rem 1.25rem; }
+.nx-sim__tablist { display: flex; flex-direction: column; }
+.nx-pisim__group { display: block; margin: 1rem 0 .35rem; font-weight: 700; font-size: 1rem; color: var(--pi-ink); }
+.nx-pisim__group:first-child { margin-top: 0; }
+.nx-pisim .nx-sim__tab { display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; padding: .6rem .9rem; border: 0; border-left: 3px solid transparent; border-bottom: 1px solid var(--pi-line); border-radius: 0; background: transparent; color: var(--pi-text); font: inherit; font-size: .93rem; text-align: left; cursor: pointer; }
+.nx-pisim .nx-sim__tab:hover { background: #fff; }
+.nx-pisim .nx-sim__tab[aria-selected="true"] { background: #fff; border-left-color: var(--pi-accent); color: var(--pi-ink); font-weight: 500; }
+.nx-pisim .nx-sim__tab:focus-visible { outline: 3px solid var(--pi-accent); outline-offset: -3px; }
+.nx-pisim .nx-sim__tab--locked { color: var(--pi-muted); }
+.nx-pisim__lock { flex: none; width: 13px; height: 13px; color: #9A97AA; }
+.nx-pisim__hint { display: flex; align-items: center; gap: .4rem; margin: 1rem 0 0; font-size: .8rem; color: var(--pi-muted); }
+.nx-pisim__content { position: relative; min-height: 470px; }
+.nx-pisim .nx-sim__panel { padding: 1.25rem; transition: filter .25s ease; }
+.nx-pisim .nx-sim__panel:focus-visible { outline: 3px solid var(--pi-accent); outline-offset: -3px; }
+.nx-pisim.is-locked .nx-sim__panel { filter: blur(6px); opacity: .6; user-select: none; }
+.nx-pisim__card { margin-bottom: 1rem; padding: 1.25rem 1.4rem; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(30,20,60,.08); }
+.nx-pisim__card:last-child { margin-bottom: 0; }
+.nx-pisim__card h4 { margin: 0 0 .35rem; font-family: inherit; font-size: 1.1rem; font-weight: 700; color: var(--pi-ink); letter-spacing: 0; }
+.nx-pisim__cardhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; }
+.nx-pisim__score { font-size: .88rem; color: var(--pi-text); }
+.nx-pisim__score strong { color: #1E7F4F; }
+.nx-pisim__intro { margin: 0 0 .9rem; color: var(--pi-text); }
+.nx-pisim__legend { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: 0 0 .5rem; font-size: .85rem; color: var(--pi-text); }
+.nx-pisim__key-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--pi-teal); }
+.nx-pisim__key-zone { width: 26px; height: 12px; margin-left: .9rem; border-radius: 6px; background: var(--pi-peach); }
+.nx-pisim__scroll { overflow-x: auto; }
+.nx-pisim__chart { display: block; width: 100%; min-width: 560px; height: auto; }
+.nx-pisim__bell { display: block; width: 100%; min-width: 420px; max-width: 600px; height: auto; margin: 0 auto; }
+.nx-pisim__track { fill: #EDEDF1; }
+.nx-pisim__zone { fill: var(--pi-peach); }
+.nx-pisim__mid { stroke: #CFCDD8; stroke-width: 1.5; }
+.nx-pisim__link { fill: none; stroke: var(--pi-teal); stroke-width: 2.5; }
+.nx-pisim__dot { fill: var(--pi-teal); stroke: #fff; stroke-width: 2; }
+.nx-pisim__letter { font: 700 12px Roboto, Arial, sans-serif; fill: #fff; }
+.nx-pisim__pole { font: 400 14px Roboto, Arial, sans-serif; fill: var(--pi-text); }
+.nx-pisim__pole.is-strong { font-weight: 700; fill: var(--pi-ink); }
+.nx-pisim__tick { font: 400 13px Roboto, Arial, sans-serif; fill: var(--pi-muted); }
+.nx-pisim__axis { stroke: #CFCDD8; stroke-width: 2; }
+.nx-pisim__bell-zone { fill: var(--pi-peach); }
+.nx-pisim__bell-line { fill: none; stroke: var(--pi-ink); stroke-width: 2; }
+.nx-pisim__bell-me { stroke: var(--pi-teal); stroke-width: 3; }
+.nx-pisim__note { margin-bottom: 1rem; padding: .75rem 1rem; border-radius: 6px; background: #EDE3F8; color: var(--pi-ink); font-size: .9rem; }
+.nx-pisim__list { margin: 0; padding-left: 1.2rem; }
+.nx-pisim__list li { margin: .25rem 0; }
+.nx-pisim .nx-sim__lock-layer { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.25rem; background: rgba(246,246,248,.35); }
+.nx-pisim .nx-sim__lock-layer[hidden] { display: none; }
+.nx-pisim .nx-sim__lock-box { position: relative; max-width: 26rem; padding: 3.25rem 1.75rem 1.75rem; background: #fff; border-radius: 12px; box-shadow: 0 20px 50px -15px rgba(30,20,60,.4); text-align: center; font-family: var(--nx-font); }
+.nx-pisim .nx-sim__lock-title { margin: 0 0 1.25rem; font-size: 1.15rem; font-weight: 700; line-height: 1.4; color: var(--nx-ink); }
+.nx-pisim .nx-sim__lock-title:focus { outline: none; }
+.nx-pisim .nx-sim__close { position: absolute; top: .6rem; right: .6rem; padding: .35rem .6rem; border: 0; border-radius: 8px; background: transparent; font: inherit; font-size: .88rem; font-weight: 600; color: var(--nx-grey-dark); cursor: pointer; }
+.nx-pisim .nx-sim__close:hover { background: #f0f0f0; }
+.nx-pisim .nx-sim__close:focus-visible { outline: 3px solid var(--nx-pink); }
 @media (max-width: 760px) {
-	.nx-sim__body { grid-template-columns: 1fr; }
-	.nx-sim__tabs { flex-direction: row; flex-wrap: wrap; gap: .4rem; border-right: 0; border-bottom: 1px solid var(--sim-line); padding: .75rem; }
-	.nx-sim__tablist { flex-direction: row; flex-wrap: wrap; gap: .4rem; }
-	.nx-sim__tab { width: auto; flex: none; white-space: nowrap; padding: .55rem .8rem; font-size: .92rem; background: #fff; border: 1px solid var(--sim-line); }
-	.nx-sim__tab--locked:first-of-type, .nx-sim__tab:not(.nx-sim__tab--locked) + .nx-sim__tab--locked { margin-top: 0; }
-	.nx-sim__tab--locked { background: #f3f3f3; border-style: dashed; }
-	.nx-sim__tab[aria-selected="true"] { box-shadow: none; border-color: var(--nx-pink); background: var(--nx-pink-soft); }
-	.nx-sim__hint { flex-basis: 100%; margin: .25rem 0 0; }
-	.nx-sim__badge { margin-left: 0; }
-	.nx-sim__kpis { grid-template-columns: 1fr; }
-	.nx-sim__content { min-height: 380px; }
+	.nx-pisim__body { grid-template-columns: minmax(0, 1fr); }
+	.nx-pisim__nav, .nx-pisim__content { min-width: 0; }
+	.nx-pisim__badge { white-space: nowrap; }
+	.nx-pisim__brand { font-size: .95rem; }
+	.nx-pisim__nav { padding: .75rem 1rem; border-bottom: 1px solid var(--pi-line); }
+	.nx-pisim .nx-sim__tablist { flex-direction: row; flex-wrap: wrap; gap: .4rem; }
+	.nx-pisim__group { display: none; }
+	.nx-pisim .nx-sim__tab { width: auto; padding: .45rem .75rem; border: 1px solid var(--pi-line); border-radius: 6px; background: #fff; font-size: .88rem; }
+	.nx-pisim .nx-sim__tab[aria-selected="true"] { border-color: var(--pi-accent); box-shadow: inset 0 -3px 0 var(--pi-accent); }
+	.nx-pisim .nx-sim__tab--locked { background: #EFEFF3; border-style: dashed; }
+	.nx-pisim__hint { margin-top: .6rem; }
+	.nx-pisim .nx-sim__panel { padding: .9rem; }
+	.nx-pisim__card { padding: 1rem; }
+	.nx-pisim__bar { padding: .7rem 1rem; }
+	.nx-pisim__badge { font-size: .78rem; }
 }
-@media (prefers-reduced-motion: reduce) { .nx-sim__panel { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nx-pisim .nx-sim__panel { transition: none; } }
+.nx-pisim__swipe { display: none; margin: .4rem 0 0; font-size: .8rem; color: var(--pi-muted); text-align: center; }
+@media (max-width: 760px) { .nx-pisim__swipe { display: block; } .nx-pisim__chart { min-width: 640px; } .nx-pisim__bell { min-width: 0; } .nx-pisim__cardhead { display: block; } }
+
+/* Homepage: waarom NexR, met de hulpvragen van nexr.nl als tekstwolkjes */
+.elementor .e-con.nx-why { align-items: center; }
+.nx-pains { display: flex; flex-direction: column; gap: .85rem; margin: 0; padding: 0; list-style: none; }
+.nx-pains li { position: relative; max-width: 34rem; padding: 1rem 1.25rem 1rem 3.1rem; background: #fff; border-radius: 18px 18px 18px 4px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 24px -16px rgba(0,0,0,.25); font-weight: 600; font-size: 1.05rem; line-height: 1.45; color: var(--nx-ink); }
+.nx-pains li::before { content: ""; position: absolute; left: 1.15rem; top: 1.2rem; width: 1.1rem; height: 1.1rem; background: var(--nx-pink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='340 0 267 277'%3E%3Cpolygon points='468.51 0 435.32 33.2 517.55 115.43 340.14 115.43 340.14 162.38 516.52 162.38 435.32 243.59 468.51 276.79 606.91 138.39 468.51 0'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='340 0 267 277'%3E%3Cpolygon points='468.51 0 435.32 33.2 517.55 115.43 340.14 115.43 340.14 162.38 516.52 162.38 435.32 243.59 468.51 276.79 606.91 138.39 468.51 0'/%3E%3C/svg%3E") center / contain no-repeat; }
+.nx-pains li:nth-child(even) { margin-left: clamp(0rem, 4vw, 3rem); }
+@media (max-width: 680px) { .nx-pains li { font-size: 1rem; } .nx-pains li:nth-child(even) { margin-left: 0; } }

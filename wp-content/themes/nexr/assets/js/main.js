@@ -193,3 +193,20 @@
 	}, { threshold: 0.4 });
 	els.forEach(function (el) { io.observe(el); });
 })();
+
+/* Simulatie op smalle schermen: grafieken beginnen gecentreerd, zodat de stippen direct in beeld zijn. */
+(function () {
+	'use strict';
+	function center() {
+		document.querySelectorAll('.nx-pisim__scroll').forEach(function (s) {
+			if (s.scrollWidth > s.clientWidth && !s.dataset.centered && s.clientWidth) {
+				s.scrollLeft = (s.scrollWidth - s.clientWidth) / 2;
+				s.dataset.centered = '1';
+			}
+		});
+	}
+	center();
+	window.addEventListener('load', center);
+	document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.nx-pisim [role="tab"]')) setTimeout(center, 0); });
+	document.addEventListener('keyup', function (e) { if (e.target.closest && e.target.closest('.nx-pisim [role="tab"]')) setTimeout(center, 0); });
+})();

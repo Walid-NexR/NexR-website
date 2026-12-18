@@ -314,8 +314,9 @@ class Nexr_Shortcodes {
 	}
 
 	/**
-	 * Klikbare simulatie van een resultaatpagina van The Predictive Index, met fictieve gegevens.
-	 * Drie onderdelen zijn open; de overige tabs tonen een overlay met een uitnodiging voor een kennismaking.
+	 * Klikbare simulatie van een resultaatpagina van The Predictive Index, in de stijl en kleuren van de
+	 * echte omgeving (zoals op de schermopname van NexR), met uitsluitend fictieve gegevens.
+	 * Drie onderdelen zijn open; de overige tonen een overlay met een uitnodiging voor een kennismaking.
 	 * Werkt met toetsenbord (pijltjestoetsen, Home/End, Escape) en schermlezer; logica in het thema (main.js).
 	 */
 	public static function pi_sim( $atts ): string {
@@ -323,70 +324,123 @@ class Nexr_Shortcodes {
 		$cta = $a['cta'] ? $a['cta'] : home_url( '/contact/' );
 		$uid = 'nx-sim-' . wp_unique_id();
 
-		// Fictieve gegevens. Posities op een schaal van 0 tot 100; zone = wat de (fictieve) functie vraagt.
+		// Fictieve gegevens in standaarddeviaties (-3 tot +3); zone = gedragsdoel van de fictieve functie.
 		$factors = [
-			[ 'Samenwerkend', 'Zelfstandig', 72, 55, 85, 'Neemt graag zelf het initiatief en durft knopen door te hakken.' ],
-			[ 'Terughoudend', 'Sociaal', 60, 45, 75, 'Legt makkelijk contact en houdt van overleg.' ],
-			[ 'Snel schakelen', 'Rustig en stabiel', 34, 20, 50, 'Werkt graag in een hoog tempo en houdt van afwisseling.' ],
-			[ 'Flexibel', 'Precies', 78, 60, 90, 'Werkt nauwkeurig en houdt van duidelijke afspraken.' ],
+			[ 'A', 'Meewerkend', 'Onafhankelijk', 0.8, 0.2, 1.4 ],
+			[ 'B', 'Gereserveerd', 'Sociaal', 0.3, -0.3, 0.9 ],
+			[ 'C', 'Voortvarend', 'Onverstoorbaar', -1.0, -1.6, -0.4 ],
+			[ 'D', 'Flexibel', 'Precies', 1.2, 0.6, 1.8 ],
 		];
 
-		$rows = static function ( bool $zones ) use ( $factors ): string {
-			$h = '<ul class="nx-sim__scales">';
-			foreach ( $factors as [ $left, $right, $pos, $zmin, $zmax, $desc ] ) {
-				$sr = sprintf( 'Lotte staat op %d van 100, tussen %s en %s.', $pos, strtolower( $left ), strtolower( $right ) );
-				if ( $zones ) {
-					$sr .= sprintf( ' De functie vraagt %d tot %d.', $zmin, $zmax );
-				}
-				$h .= '<li class="nx-sim__scale"><div class="nx-sim__poles" aria-hidden="true"><span>' . esc_html( $left ) . '</span><span>' . esc_html( $right ) . '</span></div>'
-					. '<div class="nx-sim__track" aria-hidden="true">'
-					. ( $zones ? '<span class="nx-sim__zone" style="left:' . $zmin . '%;width:' . ( $zmax - $zmin ) . '%"></span>' : '' )
-					. '<span class="nx-sim__dot" style="left:' . $pos . '%"></span></div>'
-					. '<span class="screen-reader-text">' . esc_html( $sr ) . '</span>'
-					. ( $zones ? '' : '<p class="nx-sim__desc">' . esc_html( $desc ) . '</p>' )
-					. '</li>';
+		$chart = static function ( bool $zones ) use ( $factors, $uid ): string {
+			$x0 = 170; $x1 = 590; $u = ( $x1 - $x0 ) / 6; $X = static fn( float $s ): float => round( $x0 + ( $s + 3 ) * $u, 1 );
+			$svg = '<svg class="nx-pisim__chart" viewBox="0 0 760 250" focusable="false" aria-hidden="true">'
+				. '<line class="nx-pisim__mid" x1="' . $X( 0 ) . '" y1="14" x2="' . $X( 0 ) . '" y2="168"/>';
+			$pts = [];
+			foreach ( $factors as $i => [ $l, $left, $right, $v, $zmin, $zmax ] ) {
+				$y = 30 + $i * 40;
+				$svg .= '<text class="nx-pisim__pole' . ( $v < 0 ? ' is-strong' : '' ) . '" x="' . ( $x0 - 14 ) . '" y="' . ( $y + 5 ) . '" text-anchor="end">' . esc_html( $left ) . '</text>'
+					. '<rect class="nx-pisim__track" x="' . $x0 . '" y="' . ( $y - 11 ) . '" width="' . ( $x1 - $x0 ) . '" height="22" rx="11"/>'
+					. ( $zones ? '<rect class="nx-pisim__zone" x="' . $X( $zmin ) . '" y="' . ( $y - 11 ) . '" width="' . round( ( $zmax - $zmin ) * $u, 1 ) . '" height="22" rx="11"/>' : '' )
+					. '<text class="nx-pisim__pole' . ( $v >= 0 ? ' is-strong' : '' ) . '" x="' . ( $x1 + 14 ) . '" y="' . ( $y + 5 ) . '">' . esc_html( $right ) . '</text>';
+				$pts[] = [ $X( $v ), $y, $l ];
 			}
-			return $h . '</ul>';
+			$svg .= '<polyline class="nx-pisim__link" points="' . implode( ' ', array_map( static fn( $p ) => $p[0] . ',' . $p[1], $pts ) ) . '"/>';
+			foreach ( $pts as [ $px, $py, $l ] ) {
+				$svg .= '<circle class="nx-pisim__dot" cx="' . $px . '" cy="' . $py . '" r="11"/><text class="nx-pisim__letter" x="' . $px . '" y="' . ( $py + 4.5 ) . '" text-anchor="middle">' . $l . '</text>';
+			}
+			foreach ( [ -3, -2, -1, 0, 1, 2, 3 ] as $s ) {
+				$svg .= '<text class="nx-pisim__tick" x="' . $X( $s ) . '" y="196" text-anchor="middle">' . ( 0 === $s ? '0' : ( $s > 0 ? '+' : '−' ) . abs( $s ) . 'σ' ) . '</text>';
+			}
+			$svg .= '<text class="nx-pisim__pole" x="' . ( $x0 - 14 ) . '" y="231" text-anchor="end">Subjectief</text>'
+				. '<line class="nx-pisim__axis" x1="' . $x0 . '" y1="226" x2="' . $x1 . '" y2="226"/>'
+				. '<text class="nx-pisim__pole is-strong" x="' . ( $x1 + 14 ) . '" y="231">Objectief</text>'
+				. '<circle class="nx-pisim__dot" cx="' . $X( 0.4 ) . '" cy="226" r="11"/><text class="nx-pisim__letter" x="' . $X( 0.4 ) . '" y="230.5" text-anchor="middle">E</text>'
+				. '</svg>';
+			$sr = '<ul class="screen-reader-text">';
+			foreach ( $factors as [ $l, $left, $right, $v, $zmin, $zmax ] ) {
+				$sr .= '<li>' . esc_html( sprintf( '%s, %s tegenover %s: Lotte staat %s.%s', $l, $left, $right, $v >= 0 ? 'aan de kant van ' . strtolower( $right ) : 'aan de kant van ' . strtolower( $left ), $zones ? ' Dat valt binnen het gedragsdoel.' : '' ) ) . '</li>';
+			}
+			$sr .= '</ul>';
+			$legend = '<p class="nx-pisim__legend" aria-hidden="true"><span class="nx-pisim__key-dot"></span> = Lotte' . ( $zones ? ' <span class="nx-pisim__key-zone"></span> = Gedragsdoel voor deze functie' : '' ) . '</p>';
+			return $legend . '<div class="nx-pisim__scroll" tabindex="-1">' . $svg . '</div><p class="nx-pisim__swipe" aria-hidden="true">Schuif opzij voor de hele grafiek</p>' . $sr;
 		};
 
 		$open = [
-			'geschiktheid' => [ 'Geschiktheid', '<div class="nx-sim__head"><h4>Past Lotte bij de functie?</h4><p>We leggen het gedrag van Lotte naast wat de functie vraagt.</p></div>'
-				. '<div class="nx-sim__kpis"><div class="nx-sim__kpi"><span class="nx-sim__kpi-label">Gedrag</span><span class="nx-sim__kpi-value">Past goed</span><span class="nx-sim__meter" aria-hidden="true"><span style="width:85%"></span></span></div>'
-				. '<div class="nx-sim__kpi"><span class="nx-sim__kpi-label">Cognitief vermogen</span><span class="nx-sim__kpi-value">Past</span><span class="nx-sim__meter" aria-hidden="true"><span style="width:70%"></span></span></div></div>'
-				. '<p class="nx-sim__legend" aria-hidden="true"><span class="nx-sim__key nx-sim__key--zone"></span> Wat de functie vraagt <span class="nx-sim__key nx-sim__key--dot"></span> Lotte</p>'
-				. $rows( true ) ],
-			'gedrag'       => [ 'Gedrag', '<div class="nx-sim__head"><h4>Hoe werkt Lotte het liefst?</h4><p>Vier drijfveren bepalen hoe iemand zich op het werk gedraagt.</p></div>' . $rows( false )
-				. '<div class="nx-sim__note"><strong>Sterke punten</strong><ul><li>Pakt zaken zelf op</li><li>Brengt mensen bij elkaar</li><li>Levert zorgvuldig werk</li></ul></div>' ],
-			'cognitief'    => [ 'Cognitief vermogen', '<div class="nx-sim__head"><h4>Hoe snel leert Lotte iets nieuws?</h4><p>Dit laat zien hoe snel en juist iemand nieuwe informatie verwerkt.</p></div>'
-				. '<div class="nx-sim__gauge"><div class="nx-sim__gauge-track" aria-hidden="true"><span class="nx-sim__zone" style="left:45%;width:30%"></span><span class="nx-sim__dot nx-sim__dot--big" style="left:62%"></span></div>'
-				. '<div class="nx-sim__poles" aria-hidden="true"><span>Lager</span><span>Hoger</span></div>'
-				. '<p class="screen-reader-text">Lotte scoort 62 van 100. De functie vraagt 45 tot 75.</p></div>'
-				. '<p class="nx-sim__verdict">Lotte valt binnen wat de functie vraagt. Ze kan zich nieuwe taken goed eigen maken.</p>' ],
+			'gedrag'       => [ 'Over Lotte', 'Gedragsrapport', '<div class="nx-pisim__card"><h4>Gedragspatroon</h4><p class="nx-pisim__intro">Lotte werkt het liefst zelfstandig en nauwkeurig. Ze legt makkelijk contact en houdt van tempo.</p>' . $chart( false ) . '</div>'
+				. '<div class="nx-pisim__card"><h4>Sterke gedragskenmerken</h4><ul class="nx-pisim__list"><li>Neemt zelf het initiatief en hakt knopen door</li><li>Brengt mensen bij elkaar en overlegt graag</li><li>Werkt zorgvuldig en volgens duidelijke afspraken</li></ul></div>' ],
+			'geschiktheid' => [ 'Geschiktheid voor de functie', 'Geschiktheid gedragsdoel', '<div class="nx-pisim__card"><div class="nx-pisim__cardhead"><h4>Geschiktheid gedragsdoel</h4><span class="nx-pisim__score">Geschiktheidsscore: <strong>Hoog</strong></span></div><p class="nx-pisim__intro">Bekijk hoe de natuurlijke neigingen van Lotte overeenkomen met het gedragsdoel van de functie.</p>' . $chart( true ) . '</div>' ],
+			'cognitief'    => [ '', 'Geschiktheid van cognitief doel', '<div class="nx-pisim__note"><strong>Onthoud:</strong> cognitieve resultaten behandel je vertrouwelijk.</div><div class="nx-pisim__card"><div class="nx-pisim__cardhead"><h4>Cognitief Assessment</h4><span class="nx-pisim__score">Binnen het doel</span></div><p class="nx-pisim__intro">Hoe snel en juist verwerkt Lotte nieuwe informatie, vergeleken met andere mensen?</p>' . self::bell_curve( 62, 45, 75 ) . '</div>' ],
 		];
-		$locked = [ 'interview' => 'Interviewvragen', 'samenwerking' => 'Samenwerking', 'rapport' => 'Volledig rapport' ];
+		$locked = [ 'momentopname' => [ 'Over Lotte', 'Momentopname' ], 'interview' => [ 'Interviewbouwer', 'Interviewvragen' ], 'relatie' => [ 'Werkdynamiek', 'Relatiehandleiding' ] ];
+		$lock_svg = '<svg class="nx-pisim__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/></svg>';
 
+		// Volgorde in het menu, zoals in de omgeving: Over Lotte, Geschiktheid voor de functie, Interviewbouwer, Werkdynamiek.
+		$order  = [ [ 'L', 'momentopname' ], [ 'O', 'gedrag' ], [ 'O', 'geschiktheid' ], [ 'O', 'cognitief' ], [ 'L', 'interview' ], [ 'L', 'relatie' ] ];
 		$tabs   = '';
 		$panels = '';
-		$first  = true;
-		foreach ( $open as $key => [ $label, $html ] ) {
-			$tabs   .= sprintf( '<button type="button" role="tab" class="nx-sim__tab" id="%1$s-tab-%2$s" aria-controls="%1$s-panel-%2$s" aria-selected="%3$s" tabindex="%4$s" data-tab="%2$s">%5$s</button>', $uid, $key, $first ? 'true' : 'false', $first ? '0' : '-1', esc_html( $label ) );
-			$panels .= sprintf( '<div role="tabpanel" class="nx-sim__panel" id="%1$s-panel-%2$s" aria-labelledby="%1$s-tab-%2$s" tabindex="0"%3$s>%4$s</div>', $uid, $key, $first ? '' : ' hidden', $html );
-			$first   = false;
-		}
-		foreach ( $locked as $key => $label ) {
-			$tabs .= sprintf( '<button type="button" role="tab" class="nx-sim__tab nx-sim__tab--locked" id="%1$s-tab-%2$s" aria-selected="false" tabindex="-1" aria-haspopup="dialog" aria-controls="%1$s-lock" data-locked="1"><svg class="nx-sim__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/></svg>%3$s<span class="screen-reader-text"> (na een kennismaking)</span></button>', $uid, $key, esc_html( $label ) );
+		$group  = '';
+		foreach ( $order as [ $kind, $key ] ) {
+			[ $g, $label ] = 'O' === $kind ? [ $open[ $key ][0] ?: $group, $open[ $key ][1] ] : $locked[ $key ];
+			if ( $g !== $group ) {
+				$tabs .= '<span class="nx-pisim__group" aria-hidden="true">' . esc_html( $g ) . '</span>';
+				$group = $g;
+			}
+			if ( 'O' === $kind ) {
+				$sel     = 'geschiktheid' === $key;
+				$tabs   .= sprintf( '<button type="button" role="tab" class="nx-sim__tab" id="%1$s-tab-%2$s" aria-controls="%1$s-panel-%2$s" aria-selected="%3$s" tabindex="%4$s">%5$s</button>', $uid, $key, $sel ? 'true' : 'false', $sel ? '0' : '-1', esc_html( $label ) );
+				$panels .= sprintf( '<div role="tabpanel" class="nx-sim__panel" id="%1$s-panel-%2$s" aria-labelledby="%1$s-tab-%2$s" tabindex="0"%3$s>%4$s</div>', $uid, $key, $sel ? '' : ' hidden', $open[ $key ][2] );
+			} else {
+				$tabs .= sprintf( '<button type="button" role="tab" class="nx-sim__tab nx-sim__tab--locked" id="%1$s-tab-%2$s" aria-selected="false" tabindex="-1" aria-haspopup="dialog" aria-controls="%1$s-lock" data-locked="1">%3$s%4$s<span class="screen-reader-text"> (na een kennismaking)</span></button>', $uid, $key, esc_html( $label ), $lock_svg );
+			}
 		}
 
-		return '<div class="nx-sim" id="' . esc_attr( $uid ) . '" data-nx-sim>'
-			. '<div class="nx-sim__bar"><span class="nx-sim__avatar" aria-hidden="true">LJ</span><div class="nx-sim__who"><strong>Lotte Jansen</strong><span>Functie: projectcoördinator</span></div>'
-			. '<span class="nx-sim__badge">Dit is een fictief voorbeeld.</span></div>'
-			. '<div class="nx-sim__body"><div class="nx-sim__tabs"><div class="nx-sim__tablist" role="tablist" aria-label="Onderdelen van het resultaat">' . $tabs . '</div>'
-			. '<p class="nx-sim__hint"><svg class="nx-sim__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/></svg> Te zien na een kennismaking</p></div>'
-			. '<div class="nx-sim__content">' . $panels
+		return '<div class="nx-sim nx-pisim" id="' . esc_attr( $uid ) . '" data-nx-sim>'
+			. '<div class="nx-pisim__bar"><span class="nx-pisim__brand">The Predictive Index</span><span class="nx-pisim__badge">Dit is een fictief voorbeeld.</span></div>'
+			. '<div class="nx-pisim__stripe" aria-hidden="true"></div>'
+			. '<div class="nx-pisim__person"><p class="nx-pisim__crumb" aria-hidden="true"><span>Vacatures</span> › Projectcoördinator</p>'
+			. '<div class="nx-pisim__who"><span class="nx-pisim__avatar" aria-hidden="true">LJ</span><div><p class="nx-pisim__name">Lotte Jansen</p>'
+			. '<p class="nx-pisim__meta"><span><strong>Referentieprofiel:</strong> Specialist</span><span><strong>Functie:</strong> Projectcoördinator</span></p></div></div></div>'
+			. '<div class="nx-sim__body nx-pisim__body"><div class="nx-sim__tabs nx-pisim__nav"><div class="nx-sim__tablist" role="tablist" aria-label="Onderdelen van het resultaat">' . $tabs . '</div>'
+			. '<p class="nx-pisim__hint">' . $lock_svg . ' Te zien na een kennismaking</p></div>'
+			. '<div class="nx-sim__content nx-pisim__content">' . $panels
 			. '<div class="nx-sim__lock-layer" id="' . esc_attr( $uid ) . '-lock" role="dialog" aria-modal="false" aria-labelledby="' . esc_attr( $uid ) . '-lock-title" hidden>'
 			. '<div class="nx-sim__lock-box"><button type="button" class="nx-sim__close" data-close>Sluiten<span aria-hidden="true"> ×</span></button>'
 			. '<p class="nx-sim__lock-title" id="' . esc_attr( $uid ) . '-lock-title" tabindex="-1">Wil je ook deze resultaten bekijken? Plan een kennismaking met NexR.</p>'
 			. '<a class="nx-btn nx-btn--primary" href="' . esc_url( $cta ) . '">Plan een kennismaking</a></div></div>'
 			. '</div></div></div>';
+	}
+
+	/** Normaalverdeling (SVG) met de zone van het cognitief doel en een lijn waar de persoon staat. */
+	private static function bell_curve( int $pct, int $zmin, int $zmax ): string {
+		$w = 600; $h = 236; $base = 190; $top = 34;
+		$ppf = static function ( float $p ): float {
+			$p = min( 0.999, max( 0.001, $p ) );
+			$t = sqrt( -2 * log( $p < 0.5 ? $p : 1 - $p ) );
+			$z = $t - ( 2.515517 + 0.802853 * $t + 0.010328 * $t * $t ) / ( 1 + 1.432788 * $t + 0.189269 * $t * $t + 0.001308 * $t * $t * $t );
+			return $p < 0.5 ? -$z : $z;
+		};
+		$x  = static fn( float $z ): float => $w / 2 + $z * ( $w / 6.4 );
+		$y  = static fn( float $z ): float => $base - ( $base - $top ) * exp( -$z * $z / 2 );
+		$pt = static fn( float $z ): string => round( $x( $z ), 1 ) . ',' . round( $y( $z ), 1 );
+		$curve = [];
+		for ( $z = -3.2; $z <= 3.2001; $z += 0.1 ) { $curve[] = $pt( $z ); }
+		$z1 = $ppf( $zmin / 100 ); $z2 = $ppf( $zmax / 100 ); $zp = $ppf( $pct / 100 );
+		$zone = [ round( $x( $z1 ), 1 ) . ',' . $base ];
+		for ( $z = $z1; $z < $z2; $z += 0.05 ) { $zone[] = $pt( $z ); }
+		$zone[] = $pt( $z2 );
+		$zone[] = round( $x( $z2 ), 1 ) . ',' . $base;
+		$lx  = round( $x( $zp ), 1 );
+		$svg = '<svg class="nx-pisim__bell" viewBox="0 0 ' . $w . ' ' . $h . '" role="img" aria-label="' . esc_attr( sprintf( 'Normaalverdeling. Lotte scoort hoger dan %d procent van de mensen. Het cognitief doel van de functie ligt tussen %d en %d procent.', $pct, $zmin, $zmax ) ) . '" focusable="false">'
+			. '<polygon class="nx-pisim__bell-zone" points="' . implode( ' ', $zone ) . '"/>'
+			. '<polyline class="nx-pisim__bell-line" points="' . implode( ' ', $curve ) . '"/>'
+			. '<line class="nx-pisim__axis" x1="0" y1="' . $base . '" x2="' . $w . '" y2="' . $base . '"/>'
+			. '<line class="nx-pisim__bell-me" x1="' . $lx . '" y1="' . ( $top - 6 ) . '" x2="' . $lx . '" y2="' . $base . '"/>'
+			. '<circle class="nx-pisim__dot" cx="' . $lx . '" cy="' . ( $top - 14 ) . '" r="11"/><text class="nx-pisim__letter" x="' . $lx . '" y="' . ( $top - 9.5 ) . '" text-anchor="middle">L</text>'
+			. '<text class="nx-pisim__tick" x="4" y="' . ( $base + 26 ) . '">Lager</text>'
+			. '<text class="nx-pisim__tick" x="' . ( $w / 2 ) . '" y="' . ( $base + 26 ) . '" text-anchor="middle">Gemiddeld</text>'
+			. '<text class="nx-pisim__tick" x="' . ( $w - 4 ) . '" y="' . ( $base + 26 ) . '" text-anchor="end">Hoger</text>'
+			. '</svg>';
+		return '<p class="nx-pisim__legend" aria-hidden="true"><span class="nx-pisim__key-dot"></span> = Lotte <span class="nx-pisim__key-zone"></span> = Cognitief doel voor deze functie</p><div class="nx-pisim__scroll">' . $svg . '</div>';
 	}
 }
