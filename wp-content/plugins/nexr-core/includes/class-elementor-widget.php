@@ -44,7 +44,7 @@ class Nexr_Elementor_Block_Widget extends Widget_Base {
 				'testimonials' => 'Klantervaringen',
 				'booklets'     => 'Boekjes (overzicht)',
 				'posts'        => 'Blogberichten',
-				'optimum'      => 'NexR Optimum',
+				'optimum'      => 'NexR-model',
 				'thanks'       => 'Bedankmelding',
 				'pi_link'      => 'Knop naar PI-vragenlijst',
 			],

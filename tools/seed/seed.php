@@ -303,7 +303,7 @@ update_option( 'nexr_seed_images', $img );
 
 $p = [];
 $p['home']       = nxs_page( 'home', 'Home', [ 'seo_title' => 'NexR | Sterke connecties in teams en organisaties', 'seo_desc' => 'NexR helpt ambitieuze organisaties met organisatieontwikkeling, teamontwikkeling, leiderschap en The Predictive Index. Durf te connecten.' ] );
-$p['wat']        = nxs_page( 'wat-we-doen', 'Wat we doen', [ 'order' => 1, 'seo_title' => 'Wat we doen: organisatie- en teamontwikkeling | NexR', 'seo_desc' => 'Onderzoeken, adviseren, coachen en trainen: NexR brengt bedoeling, strategie, structuur en mens & leiderschap met elkaar in balans.' ] );
+$p['wat']        = nxs_page( 'wat-we-doen', 'Wat we doen', [ 'order' => 1, 'seo_title' => 'Wat we doen: organisatie- en teamontwikkeling | NexR', 'seo_desc' => 'Adviseren, coachen en trainen: NexR brengt bedoeling, strategie, structuur en mens & leiderschap met elkaar in balans.' ] );
 $p['pi']         = nxs_page( 'the-predictive-index', 'The Predictive Index', [ 'order' => 2, 'seo_title' => 'The Predictive Index: HR assessment voor werving en selectie | NexR', 'seo_desc' => 'Wat is The Predictive Index? Uitleg over de assessments voor werving en selectie, talentontwikkeling en teamontwikkeling. Klik door een voorbeeld of probeer de vragenlijst.' ] );
 $p['wie']        = nxs_page( 'wie-zijn-we', 'Wie zijn we', [ 'order' => 3, 'seo_title' => 'Wie zijn we: team en partners | NexR', 'seo_desc' => 'Maak kennis met het team en de partners van NexR. Word je zelf partner? Lees hoe dat werkt.' ] );
 $p['blog']       = nxs_page( 'kennisbank', 'Kennisbank', [ 'order' => 4, 'excerpt' => 'Artikelen over leiderschap, teams, organisatieontwikkeling en The Predictive Index.', 'seo_desc' => 'Artikelen van NexR over leiderschap, samenwerking, organisatiecultuur en The Predictive Index.' ] );
@@ -369,11 +369,11 @@ function nxs_booklet( string $slug, string $title, string $excerpt, string $pdf,
 $b_nexr = nxs_booklet(
 	'durf-te-connecten',
 	'Durf te connecten: het NexR-boekje',
-	'Voor wie wil weten hoe NexR werkt voordat je een gesprek plant. In 16 korte pagina\'s: het NexR Optimum, wat we doen en hoe dat er bij klanten uitzag.',
+	'Voor wie wil weten hoe NexR werkt voordat je een gesprek plant. In 16 korte pagina\'s: het NexR-model, wat we doen en hoe dat er bij klanten uitzag.',
 	$src_dir . '/2. Content/Boekje NexR def.pdf',
 	$img['cover_nexr'] ?: $img['tafel'],
 	1,
-	'<ul><li>Het NexR Optimum: bedoeling, strategie, structuur en mens &amp; leiderschap, en hoe ze samenhangen</li><li>Individuele coaching, teamcoaching en organisatieadvies op een rij</li><li>Twee praktijkverhalen en een korte introductie van The Predictive Index</li></ul>'
+	'<ul><li>Het NexR-model: bedoeling, strategie, structuur en mens &amp; leiderschap, en hoe ze samenhangen</li><li>Individuele coaching, teamcoaching en organisatieadvies op een rij</li><li>Twee praktijkverhalen en een korte introductie van The Predictive Index</li></ul>'
 );
 $b_pi   = nxs_booklet(
 	'the-predictive-index-in-het-kort',
@@ -440,7 +440,7 @@ $tq = static function ( array $keys ) use ( $tids ): string {
  * ---------------------------------------------------------------------- */
 
 $cat = [
-	'org'    => nxs_term( 'Organisatieontwikkeling', 'organisatieontwikkeling', 'Over bedoeling, strategie, structuur en cultuur: hoe organisaties in hun optimum komen en blijven.' ),
+	'org'    => nxs_term( 'Organisatieontwikkeling', 'organisatieontwikkeling', 'Over bedoeling, strategie, structuur en cultuur: hoe organisaties vandaag goed presteren en morgen relevant blijven.' ),
 	'lead'   => nxs_term( 'Leiderschap en samenwerking', 'leiderschap-en-samenwerking', 'Over leiderschap, besluitvorming en samenwerken in teams.' ),
 	'team'   => nxs_term( 'Teamontwikkeling', 'teamontwikkeling', 'Over teams die met en van elkaar leren.' ),
 	'pi'     => nxs_term( 'The Predictive Index', 'the-predictive-index', 'Over The Predictive Index en het gebruik van people data bij werving, selectie en ontwikkeling.' ),
@@ -676,7 +676,7 @@ nxs_elementor( $p['home'], [
 			nxs_h( 'Waar we je mee helpen' ),
 		], 'nx-narrow' ),
 		nxs_con( [
-			nxs_card( [ nxs_h( 'Perspectief', 'h3' ), nxs_text( '<p>Onderzoek en advies. We brengen je organisatie scherp in kaart, zeggen eerlijk wat we zien en geven je een route naar je optimum.</p>' ), nxs_textlink( 'Lees meer over het Perspectief', $u['wat'] . '#aanbod' ) ] ),
+			nxs_card( [ nxs_h( 'Perspectief', 'h3' ), nxs_text( '<p>Advies op maat. We brengen je organisatie scherp in kaart, zeggen eerlijk wat we zien en geven je een concrete route vooruit.</p>' ), nxs_textlink( 'Lees meer over het Perspectief', $u['wat'] . '#aanbod' ) ] ),
 			nxs_card( [ nxs_h( 'Programma', 'h3' ), nxs_text( '<p>Een maatwerkcombinatie van training, coaching en consultancy die één of meer elementen naar een hoger niveau brengt. Zo ontstaat een krachtiger, samenhangend geheel.</p>' ), nxs_textlink( 'Lees meer over het Programma', $u['wat'] . '#aanbod' ) ] ),
 			nxs_card( [ nxs_h( 'Partnership', 'h3' ), nxs_text( '<p>Je benut ons als kritische en kundige partner. We blijven je op de voet volgen en geven gevraagd én ongevraagd feedback.</p>' ), nxs_textlink( 'Lees meer over het Partnership', $u['wat'] . '#aanbod' ) ] ),
 			nxs_card( [ nxs_h( 'The Predictive Index®', 'h3' ), nxs_text( '<p>Inzicht &amp; training van gedrag. Niet gokken, maar echt weten wat jouw mensen drijft, zodat je de hele HR-cyclus data-gedreven inricht.</p>' ), nxs_textlink( 'Ontdek The Predictive Index', $u['pi'] ) ] ),
@@ -691,13 +691,13 @@ nxs_elementor( $p['home'], [
 	nxs_section( 'nx-section--soft', [
 		nxs_con( [
 			nxs_eyebrow( 'Hoe we werken' ),
-			nxs_h( 'Het NexR Optimum: vier elementen in samenhang' ),
+			nxs_h( 'Vier elementen in samenhang' ),
 			nxs_lead( 'We gaan samen op zoek naar de juiste combinatie van vier cruciale elementen voor een duurzaam succesvolle organisatie: bedoeling, strategie, structuur en de mens. Het gaat altijd om het geheel.' ),
 		], 'nx-narrow' ),
 		nxs_sc( '[nexr_optimum links="0"]' ),
 		nxs_btns( [ nxs_btn( 'Bekijk wat we doen', $u['wat'], 'dark' ) ] ),
 	] ),
-	// 'Van inzicht naar blijvende beweging' (Optimum Perspectief/Programma/Partnership) is vervangen door de drie diensten hierboven.
+	// 'Van inzicht naar blijvende beweging' (Perspectief/Programma/Partnership) is vervangen door de diensten hierboven.
 	nxs_section( 'nx-split', [
 		nxs_con( [
 			nxs_eyebrow( 'The Predictive Index®' ),
@@ -712,7 +712,7 @@ nxs_elementor( $p['home'], [
 		nxs_con( [
 			nxs_eyebrow( 'Gratis boekje' ),
 			nxs_h( 'Durf te connecten: het NexR-boekje' ),
-			nxs_text( '<p>Lees in je eigen tempo over het NexR Optimum, onze aanpak en ervaringen van klanten. Laat je e-mailadres achter en je ontvangt direct een persoonlijke downloadlink.</p>' ),
+			nxs_text( '<p>Lees in je eigen tempo over het NexR-model, onze aanpak en ervaringen van klanten. Laat je e-mailadres achter en je ontvangt direct een persoonlijke downloadlink.</p>' ),
 		], 'nx-col' ),
 		nxs_con( [ nxs_sc( '[nexr_form type="booklet" booklet="' . $b_nexr . '" compact="1" id="home"]' ) ], 'nx-form-panel' ),
 	] ),
@@ -741,8 +741,8 @@ nxs_elementor( $p['wat'], [
 	nxs_section( 'nx-section--soft nx-page-head nx-split', [
 		nxs_con( [
 			nxs_eyebrow( 'Wat we doen' ),
-			nxs_h( 'Onderzoeken, adviseren, coachen en trainen', 'h1' ),
-			nxs_lead( 'Samen, bedrijfskundig en vriendelijk rebels. NexR ondersteunt organisaties zó dat ze het hoogst haalbare bereiken. Niet eenmalig, maar elke dag opnieuw.' ),
+			nxs_h( 'Adviseren, coachen en trainen', 'h1' ),
+			nxs_lead( 'Samen, bedrijfskundig en net even anders. NexR ondersteunt je met raad en daad om vandaag te presteren en morgen relevant te blijven.' ),
 			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ), nxs_btn( 'Download het boekje', $u['downloads'], 'ghost' ) ] ),
 		], 'nx-col' ),
 		nxs_con( [ nxs_img( $img['sessie'], 'nx-img-rounded nx-img-wide', 'large' ) ], 'nx-col' ),
@@ -750,7 +750,7 @@ nxs_elementor( $p['wat'], [
 
 	nxs_section( '', [
 		nxs_con( [
-			nxs_eyebrow( 'Het NexR Optimum' ),
+			nxs_eyebrow( 'Het NexR-model' ),
 			nxs_h( 'Jouw organisatie onder de loep' ),
 			nxs_lead( 'We bekijken je organisatie van alle kanten. Bij onderdelen die wankelen, kijken we wat er nodig is om ze te verstevigen en meer in balans te brengen met het geheel. Soms staat een onderdeel juist té stevig: wat vandaag je sterkste kant is, kan morgen je grootste obstakel zijn.' ),
 		], 'nx-narrow' ),
@@ -765,26 +765,31 @@ nxs_elementor( $p['wat'], [
 	nxs_section( 'nx-section--soft', [
 		nxs_con( [
 			nxs_eyebrow( 'Ons aanbod' ),
-			nxs_h( 'Drie dingen waar we goed in zijn' ),
+			nxs_h( 'Vier dingen waar we goed in zijn' ),
 			nxs_lead( 'Elk traject is maatwerk. We sluiten aan op wat er al is: geen moeilijk gedoe, to-the-point en bruikbaar.' ),
 		], 'nx-narrow' ),
 		nxs_con( [
 			nxs_card( [
-				nxs_h( 'Optimum Perspectief', 'h3' ),
-				nxs_text( '<p><strong>Onderzoek en advies: scherp zien waar je staat.</strong> We kijken van alle kanten naar je organisatie en zeggen eerlijk wat we zien: wat werkt, wat schuurt en wat morgen je obstakel kan worden. Je krijgt een route naar je optimum: welke stap eerst komt, en waarom.</p>' . nxs_ul( [ 'Afhankelijk van de omvang: online vragenlijsten, observaties en (groeps)interviews', 'Terugkoppeling van huidige kwaliteiten en kansen', 'Een concreet plan met activiteiten en fasering' ] ) ),
+				nxs_h( 'Perspectief', 'h3' ),
+				nxs_text( '<p><strong>Advies: scherp zien waar je staat.</strong> We kijken van alle kanten naar je organisatie en zeggen eerlijk wat we zien: wat werkt, wat schuurt en wat morgen je obstakel kan worden. Je krijgt een concrete route: welke stap eerst komt, en waarom.</p>' . nxs_ul( [ 'Afhankelijk van de omvang: online vragenlijsten, observaties en (groeps)interviews', 'Terugkoppeling van huidige kwaliteiten en kansen', 'Een concreet plan met activiteiten en fasering' ] ) ),
 				nxs_textlink( 'Vraag naar de mogelijkheden', $u['contact'] ),
 			], 'nx-card-box--accent' ),
 			nxs_card( [
-				nxs_h( 'Optimum Partnership', 'h3' ),
-				nxs_text( '<p><strong>Je kritische en kundige partner.</strong> Een plan is pas waardevol als het gebeurt. We blijven je op de voet volgen, coachen je team en leidinggevenden en geven gevraagd én ongevraagd feedback. Zo blijf je inspelen op veranderingen en blijf je in je optimum.</p>' . nxs_ul( [ 'Individuele coaching en teamcoaching', 'Teamdagen en intervisie', 'Structurele feedback op bedoeling, strategie, structuur en mens' ] ) ),
+				nxs_h( 'Programma', 'h3' ),
+				nxs_text( '<p><strong>Training, coaching en advies op maat.</strong> Trainings-, coaching- en consultancy-activiteiten die één of meer elementen naar een hoger niveau brengen, altijd in samenhang met de andere drie.</p>' . nxs_ul( [ 'Trainingen: extern, in-company en op maat', 'Coaching: individueel en in teams', 'Advies: praktisch, realistisch en toepasbaar' ] ) ),
+				nxs_textlink( 'Vraag naar de mogelijkheden', $u['contact'] ),
+			] ),
+			nxs_card( [
+				nxs_h( 'Partnership', 'h3' ),
+				nxs_text( '<p><strong>Je kritische en kundige partner.</strong> Een plan is pas waardevol als het gebeurt. We blijven je op de voet volgen, coachen je team en leidinggevenden en geven gevraagd én ongevraagd feedback. Zo blijf je inspelen op veranderingen en blijf je morgen relevant.</p>' . nxs_ul( [ 'Individuele coaching en teamcoaching', 'Teamdagen en intervisie', 'Structurele feedback op bedoeling, strategie, structuur en mens' ] ) ),
 				nxs_textlink( 'Vraag naar de mogelijkheden', $u['contact'] ),
 			] ),
 			nxs_card( [
 				nxs_h( 'The Predictive Index®', 'h3' ),
-				nxs_text( '<p><strong>Inzicht &amp; training van gedrag.</strong> Niet gokken, maar echt weten. The Predictive Index is een wetenschappelijk onderbouwde, betrouwbare én gebruikersvriendelijke methode voor assessments van drijfveren en cognitief vermogen. Als Elite Associate partner van Humanostics leveren we PI én trainen we jouw mensen erin, zodat je de hele HR-cyclus data-gedreven inricht.</p>' . nxs_ul( [ 'Training in het gebruik van The Predictive Index', 'Hulp bij werving en selectie, talent- en teamontwikkeling', 'Begeleiding tot je er zelfstandig mee werkt' ] ) ),
+				nxs_text( '<p><strong>Inzicht &amp; training van gedrag.</strong> Niet gokken, maar echt weten. The Predictive Index is een wetenschappelijk onderbouwde, betrouwbare én gebruikersvriendelijke methode voor assessments van drijfveren en cognitief vermogen. Als Elite Associate partner van Humanostics leveren we The Predictive Index® én trainen we jouw mensen erin, zodat je de hele HR-cyclus data-gedreven inricht.</p>' . nxs_ul( [ 'Training in het gebruik van The Predictive Index', 'Hulp bij werving en selectie, talent- en teamontwikkeling', 'Begeleiding tot je er zelfstandig mee werkt' ] ) ),
 				nxs_textlink( 'Meer over The Predictive Index', $u['pi'] ),
 			] ),
-		], 'nx-grid-3' ),
+		], 'nx-grid-2' ),
 	], [ '_element_id' => 'aanbod' ] ),
 
 	nxs_section( 'nx-split', [
@@ -792,7 +797,7 @@ nxs_elementor( $p['wat'], [
 			nxs_eyebrow( 'Programma’s' ),
 			nxs_h( 'Waar we je mee helpen' ),
 			nxs_text( '<p>We geven advies, coachen en trainen (management)teams naar:</p>' . nxs_ul( [
-				'<strong>Een optimale organisatiestructuur</strong>: (her)structureren van taken, leren, besturen en HRM.',
+				'<strong>Een passende organisatiestructuur</strong>: (her)structureren van taken, leren, besturen en HRM.',
 				'<strong>Een kansrijke en gedragen strategie</strong>: doelen, acties en resultaten continu met elkaar verbinden.',
 				'<strong>Bewust leiderschap, samenwerken en besluiten nemen</strong>: zelfinzicht, bewust gedrag en daadkrachtige besluitvorming.',
 				'<strong>Een impactvolle bedoeling</strong>: de dieperliggende betekenis van je organisatie (her)formuleren.',
@@ -810,7 +815,7 @@ nxs_elementor( $p['wat'], [
 		nxs_con( [
 			nxs_eyebrow( 'Diagnose en intake' ),
 			nxs_h( 'Begin met een goed gesprek' ),
-			nxs_lead( 'Weet je nog niet precies waar je moet beginnen? In een vrijblijvend kennismakingsgesprek verkennen we samen waar je organisatie staat en of een Optimum Perspectief de logische eerste stap is.' ),
+			nxs_lead( 'Weet je nog niet precies waar je moet beginnen? In een vrijblijvend kennismakingsgesprek verkennen we samen waar je organisatie staat en of een Perspectief de logische eerste stap is.' ),
 			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ), nxs_btn( 'Lees eerst het boekje', $u['downloads'], 'light' ) ] ),
 		], 'nx-col' ),
 		nxs_con( [ nxs_img( $img['kennis'] ?: $img['spreker'], 'nx-img-rounded nx-img-wide nx-focus-top nx-reveal', 'large' ) ], 'nx-col' ),
@@ -908,7 +913,7 @@ nxs_elementor( $p['pi'], [
 		nxs_con( [
 			nxs_eyebrow( 'NexR en The Predictive Index®' ),
 			nxs_h( 'Meer dan een licentie' ),
-			nxs_text( '<p>The Predictive Index® is één van de bewezen methoden die wij voor onze klanten inzetten. NexR is Elite Associate partner van Humanostics en levert The Predictive Index®. We trainen jouw mensen in het gebruik en helpen je de inzichten te vertalen naar betere gesprekken, sterkere teams en scherpere keuzes.</p><p>We combineren The Predictive Index® met het NexR Optimum. Zo kijken we niet alleen naar individuen, maar ook naar hoe mensen, structuur, strategie en bedoeling met elkaar samenhangen.</p>' ),
+			nxs_text( '<p>The Predictive Index® is één van de bewezen methoden die wij voor onze klanten inzetten. NexR is Elite Associate partner van Humanostics en levert The Predictive Index®. We trainen jouw mensen in het gebruik en helpen je de inzichten te vertalen naar betere gesprekken, sterkere teams en scherpere keuzes.</p><p>We combineren The Predictive Index® met het NexR-model. Zo kijken we niet alleen naar individuen, maar ook naar hoe mensen, structuur, strategie en bedoeling met elkaar samenhangen.</p>' ),
 			nxs_img( $img['pi_elite'], 'nx-logo-img', 'medium' ),
 		], 'nx-col nx-reveal' ),
 		nxs_con( [
@@ -961,7 +966,7 @@ nxs_elementor( $p['wie'], [
 		nxs_con( [
 			nxs_eyebrow( 'Wie zijn we' ),
 			nxs_h( 'Hi, wij zijn NexR<em>®</em>', 'h1' ),
-			nxs_lead( 'Wij geloven dat de wereld een beetje mooier wordt door sterke connecties. Onderzoeken, adviseren, coachen en trainen doen we samen, bedrijfskundig en vriendelijk rebels.' ),
+			nxs_lead( 'Wij geloven dat de wereld een beetje mooier wordt door sterke connecties. Adviseren, coachen en trainen doen we samen, bedrijfskundig en net even anders.' ),
 			nxs_btns( [ nxs_btn( 'Maak kennis', $u['contact'] ), nxs_btn( 'Partner worden', '#partner-worden', 'ghost' ) ] ),
 		], 'nx-col' ),
 		nxs_con( [ nxs_img( $img['gesprek'] ?: $img['event'], 'nx-img-rounded nx-img-wide nx-focus-top', 'large' ) ], 'nx-col' ),
@@ -976,7 +981,7 @@ nxs_elementor( $p['wie'], [
 		nxs_con( [
 			nxs_eyebrow( 'Partners' ),
 			nxs_h( 'Onze partners' ),
-			nxs_lead( 'Samen met onze partners vormen we de NexR-community: zelfstandige professionals die vanuit dezelfde bedoeling werken aan het optimum van teams en organisaties.' ),
+			nxs_lead( 'Samen met onze partners vormen we de NexR-community: zelfstandige professionals die vanuit dezelfde bedoeling werken aan sterke teams en organisaties.' ),
 		], 'nx-narrow' ),
 		nxs_block( 'people', [ 'group' => 'partners' ] ),
 	] ),
@@ -987,7 +992,7 @@ nxs_elementor( $p['wie'], [
 		nxs_con( [
 			nxs_eyebrow( 'Waarom we bestaan' ),
 			nxs_h( 'Een mooiere wereld door <em>sterke connecties</em>' ),
-			nxs_text( '<p>Sterke connecties zorgen ervoor dat jouw team en organisatie in het optimum komt én blijft. Dat betekent dat je de dingen van vandaag goed doet en morgen de goede dingen doet. Zo blijf je als team en organisatie succesvol, vandaag én morgen.</p><p>We werken altijd vanuit “wat er is” naar het hoogst haalbare. Dat noemen wij het optimum.</p>' ),
+			nxs_text( '<p>Sterke connecties zorgen ervoor dat jouw team en organisatie vandaag goed presteert én morgen relevant blijft. Dat betekent dat je de dingen van vandaag goed doet en morgen de goede dingen doet. Zo blijf je als team en organisatie succesvol, vandaag én morgen.</p><p>We werken altijd vanuit “wat er is”. Optimaal bestaat niet: er komt altijd iets nieuws waar je je op aanpast. Daarom helpen we je vandaag goed te presteren en morgen relevant te blijven.</p>' ),
 			nxs_text( '<p>“Mensen, teams en organisaties in staat stellen om continu te presteren en te groeien.”</p>', 'nx-quote-big' ),
 			nxs_textlink( 'Lees hoe we werken', $u['wat'] ),
 		], 'nx-col nx-reveal' ),
@@ -996,13 +1001,13 @@ nxs_elementor( $p['wie'], [
 	nxs_section( 'nx-section--pink nx-split', [
 		nxs_con( [
 			nxs_eyebrow( 'Zo werken wij' ),
-			nxs_h( 'Samen, bedrijfskundig en <em>vriendelijk rebels</em>' ),
+			nxs_h( 'Samen, bedrijfskundig en <em>net even anders</em>' ),
 			nxs_lead( 'Werken met NexR® doe je voor positieve impact op team- en organisatieontwikkeling.' ),
 			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'], 'dark' ) ] ),
 		], 'nx-col' ),
 		nxs_con( [
 			nxs_text( nxs_ul( [
-				'We werken altijd vanuit “wat er al is” naar het hoogst haalbare: het optimum.',
+				'We werken altijd vanuit “wat er al is” naar wat vandaag werkt en morgen nodig is.',
 				'We geloven in connectie en blijven daarom aangehaakt bij jouw organisatie.',
 				'We zijn rebels en doen het vaak net even anders dan anders.',
 				'We geven veel om kwaliteit: wat we doen is doordacht en inhoudelijk onderbouwd.',
@@ -1015,7 +1020,7 @@ nxs_elementor( $p['wie'], [
 		nxs_con( [
 			nxs_eyebrow( 'NexR groeit!' ),
 			nxs_h( 'Partner worden?' ),
-			nxs_lead( 'Geloof jij in NexR®, ben je kundig en wil jij met NexR® aan het optimum van teams en organisaties werken? Wij connecten graag met potentiële NexR®-partners.' ),
+			nxs_lead( 'Geloof jij in NexR®, ben je kundig en wil jij met NexR® werken aan sterke teams en organisaties? Wij connecten graag met potentiële NexR®-partners.' ),
 			nxs_h( 'Wat gebeurt er na je aanmelding?', 'h3' ),
 			nxs_text( '<ol class="nx-checklist-ol"><li>We lezen je aanmelding met aandacht.</li><li>Lijkt er een match, dan nemen we contact met je op voor een kennismakingsgesprek.</li><li>In dat gesprek verkennen we samen of en hoe we kunnen samenwerken.</li></ol><p>Je ontvangt direct een bevestiging per e-mail.</p>' ),
 		], 'nx-col' ),
