@@ -228,7 +228,7 @@ class Nexr_Portal {
 	}
 
 	/** Materiaal voor de huidige gebruiker. */
-	private static function items_for_user( WP_User $user ): array {
+	public static function items_for_user( WP_User $user ): array {
 		$all = get_posts( [
 			'post_type'      => 'nexr_portal_item',
 			'post_status'    => 'publish',
@@ -379,6 +379,9 @@ class Nexr_Portal {
 		wp_nonce_field( 'nexr_portal_item_save', 'nexr_portal_nonce' );
 		$kind    = (string) get_post_meta( $post->ID, 'nexr_kind', true ) ?: 'rapport';
 		$chosen  = array_map( 'intval', (array) get_post_meta( $post->ID, 'nexr_clients', true ) );
+		if ( 'auto-draft' === $post->post_status && ! empty( $_GET['nexr_for'] ) ) { // phpcs:ignore
+			$chosen = [ absint( $_GET['nexr_for'] ) ]; // phpcs:ignore
+		}
 		$date    = (string) get_post_meta( $post->ID, 'nexr_date', true );
 		$time    = (string) get_post_meta( $post->ID, 'nexr_time', true );
 		$place   = (string) get_post_meta( $post->ID, 'nexr_place', true );
@@ -526,6 +529,7 @@ class Nexr_Portal {
 		$mode = (string) get_post_meta( $post->ID, 'nexr_mode', true ) ?: 'signup';
 		echo '<p><strong>Hoe meldt een klant zich aan?</strong><br><label><input type="radio" name="nexr_mode" value="signup"' . checked( $mode, 'signup', false ) . '> Direct aanmelden voor een datum</label><br><label><input type="radio" name="nexr_mode" value="contact"' . checked( $mode, 'contact', false ) . '> Interesse doorgeven, NexR neemt contact op (bijv. bij een betaalde training)</label></p>';
 		printf( '<p><label for="nexr_price_note">Kosten (zoals getoond)</label><br><input type="text" id="nexr_price_note" name="nexr_price_note" class="regular-text" value="%s" placeholder="Bijv. Gratis of Op aanvraag"></p>', esc_attr( (string) get_post_meta( $post->ID, 'nexr_price_note', true ) ) );
+		printf( '<p><label for="nexr_capacity">Maximaal aantal deelnemers per datum</label><br><input type="number" min="0" max="500" id="nexr_capacity" name="nexr_capacity" value="%s" class="small-text"> <span class="description">Leeg of 0 = geen maximum. Is een datum vol, dan komen nieuwe aanmeldingen op de wachtlijst.</span></p>', esc_attr( (string) ( get_post_meta( $post->ID, 'nexr_capacity', true ) ?: '' ) ) );
 		printf( '<p><label for="nexr_duration">Duur (kort)</label><br><input type="text" id="nexr_duration" name="nexr_duration" class="regular-text" value="%s" placeholder="Bijv. 2 dagdelen"></p>', esc_attr( (string) get_post_meta( $post->ID, 'nexr_duration', true ) ) );
 		echo '<p class="description">Voorbije data verdwijnen vanzelf uit het portaal. Gebruik de samenvatting voor de korte omschrijving op de kaart en het tekstvak voor de volledige uitleg.</p>';
 	}
@@ -538,6 +542,7 @@ class Nexr_Portal {
 		update_post_meta( $post_id, 'nexr_duration', sanitize_text_field( wp_unslash( $_POST['nexr_duration'] ?? '' ) ) );
 		update_post_meta( $post_id, 'nexr_mode', 'contact' === ( $_POST['nexr_mode'] ?? '' ) ? 'contact' : 'signup' );
 		update_post_meta( $post_id, 'nexr_price_note', sanitize_text_field( wp_unslash( $_POST['nexr_price_note'] ?? '' ) ) );
+		update_post_meta( $post_id, 'nexr_capacity', min( 500, absint( $_POST['nexr_capacity'] ?? 0 ) ) ?: '' );
 	}
 
 	public static function product_box( WP_Post $post ): void {
@@ -609,8 +614,10 @@ class Nexr_Portal {
 					'namen'      => mb_substr( sanitize_textarea_field( wp_unslash( $_POST['namen'] ?? '' ) ), 0, 2000 ),
 					'opmerking'  => mb_substr( sanitize_textarea_field( wp_unslash( $_POST['opmerking'] ?? '' ) ), 0, 2000 ),
 				];
-				$subject = 'Je aanmelding voor ' . $fields['training'];
-				$body    = "Hoi {$user->first_name},\n\nBedankt voor je aanmelding voor {$fields['training']} op {$fields['datum']} ({$n} " . ( 1 === $n ? 'deelnemer' : 'deelnemers' ) . ").\n\nWe bevestigen je plek zo snel mogelijk.\n\nHartelijke groet,\nTeam NexR";
+				$left     = Nexr_Admin_Extra::places_left( $tid, $session );
+				$waitlist = null !== $left && $n > $left;
+				$mail     = [ $waitlist ? 'training_waitlist' : 'training_confirm', [ 'training' => $fields['training'], 'datum' => $fields['datum'], 'aantal' => $n . ' ' . ( 1 === $n ? 'deelnemer' : 'deelnemers' ) ] ];
+				$meta     = [ 'nexr_training_id' => $tid, 'nexr_session' => $session ];
 				break;
 
 			case 'merch':
@@ -634,8 +641,7 @@ class Nexr_Portal {
 					'adres'      => $adres,
 					'opmerking'  => mb_substr( sanitize_textarea_field( wp_unslash( $_POST['opmerking'] ?? '' ) ), 0, 2000 ),
 				];
-				$subject = 'We hebben je bestelling ontvangen';
-				$body    = "Hoi {$user->first_name},\n\nBedankt voor je bestelling:\n" . $fields['bestelling'] . "\n\nWe nemen contact met je op over de levering.\n\nHartelijke groet,\nTeam NexR";
+				$mail = [ 'merch_confirm', [ 'bestelling' => $fields['bestelling'] ] ];
 				break;
 
 			default: // portal_question
@@ -652,8 +658,12 @@ class Nexr_Portal {
 					'onderwerp' => mb_substr( sanitize_text_field( wp_unslash( $_POST['onderwerp'] ?? '' ) ), 0, 160 ),
 					'bericht'   => $bericht,
 				];
-				$subject = 'We hebben je vraag ontvangen';
-				$body    = "Hoi {$user->first_name},\n\nBedankt voor je vraag. We nemen zo snel mogelijk contact met je op.\n\nHartelijke groet,\nTeam NexR";
+				$mail = $interest && 'nexr_training' === get_post_type( $interest )
+					? [ 'interest_confirm', [ 'training' => get_the_title( $interest ) ] ]
+					: [ 'question_confirm', [ 'onderwerp' => $fields['onderwerp'] ] ];
+				if ( $interest && 'nexr_training' === get_post_type( $interest ) ) {
+					$meta = [ 'nexr_training_id' => $interest ];
+				}
 		}
 
 		$sub_id = Nexr_Forms::create_submission( $what, $fields, (string) $user->user_email, (string) $user->display_name );
@@ -661,16 +671,25 @@ class Nexr_Portal {
 			self::back( $what, 'error' );
 		}
 		update_post_meta( $sub_id, 'nexr_user_id', (int) $user->ID );
+		foreach ( $meta ?? [] as $mk => $mv ) {
+			update_post_meta( $sub_id, $mk, $mv );
+		}
+		if ( ! empty( $waitlist ) ) {
+			update_post_meta( $sub_id, 'nexr_status', 'waitlist' );
+		}
 		$label = Nexr_Forms::definitions()[ $what ]['label'] ?? $what;
 		Nexr_Mailer::notify_admins(
 			'Nieuw in het klantenportaal: ' . $label,
 			"Er is een nieuwe {$label} binnengekomen via het klantenportaal.\n\nBekijk hem in WordPress (inloggen vereist):\n" . admin_url( 'post.php?post=' . $sub_id . '&action=edit' )
 		);
-		Nexr_Mailer::send( (string) $user->user_email, $subject, $body );
+		Nexr_Email_Templates::send( $mail[0], (string) $user->user_email, $mail[1] + [ 'voornaam' => $user->first_name ?: $user->display_name ] );
 		do_action( 'nexr/submission_created', $sub_id, $what, $fields );
 
 		if ( ! empty( $interest ) ) {
 			self::back( 'interest', 'ok', 'trainingen' );
+		}
+		if ( ! empty( $waitlist ) ) {
+			self::back( 'training', 'waitlist' );
 		}
 		self::back( $what, 'ok', 'training' === $what ? 'trainingen' : ( 'merch' === $what ? 'merch' : 'contact' ) );
 	}
@@ -687,7 +706,7 @@ class Nexr_Portal {
 			return '';
 		}
 		$code = substr( $code, strlen( $what ) + 1 );
-		$ok   = in_array( $code, [ 'ok', 'pw_ok' ], true );
+		$ok   = in_array( $code, [ 'ok', 'pw_ok', 'waitlist' ], true );
 		$msg  = match ( $code ) {
 			'ok'          => match ( $what ) {
 				'training' => 'Je aanmelding is ontvangen. Je krijgt een bevestiging per e-mail en wij bevestigen je plek.',
@@ -695,6 +714,7 @@ class Nexr_Portal {
 				'interest' => 'Bedankt voor je interesse. We nemen contact met je op.',
 				default    => 'Je vraag is verstuurd. We nemen zo snel mogelijk contact met je op.',
 			},
+			'waitlist'    => 'Deze datum is vol. Je staat op de wachtlijst; zodra er een plek vrijkomt, hoor je van ons.',
 			'choose_date' => 'Kies een datum om je aan te melden.',
 			'empty_order' => 'Kies bij minstens één artikel een aantal.',
 			'no_address'  => 'Vul een bezorgadres in.',
@@ -879,10 +899,19 @@ class Nexr_Portal {
 			};
 			$out .= '<li><div><p class="nx-portal__tag">' . esc_html( $defs[ $type ]['label'] ?? 'Aanvraag' ) . '</p>'
 				. ( $what ? '<p>' . esc_html( $what ) . '</p>' : '' )
-				. '<p class="nx-portal__meta">Verstuurd op ' . esc_html( wp_date( 'j F Y', strtotime( $s->post_date_gmt . ' UTC' ) ) ) . '</p></div>'
+				. '<p class="nx-portal__meta">Verstuurd op ' . esc_html( wp_date( 'j F Y', strtotime( $s->post_date_gmt . ' UTC' ) ) ) . '</p>'
+				. self::render_answers( $s->ID ) . '</div>'
 				. '<p class="nx-portal__status nx-portal__status--' . esc_attr( $status ) . '"><span class="screen-reader-text">Status: </span>' . esc_html( Nexr_Forms::statuses( $type )[ $status ] ?? $status ) . '</p></li>';
 		}
 		return $out . '</ul>';
+	}
+
+	private static function render_answers( int $id ): string {
+		$out = '';
+		foreach ( array_filter( (array) get_post_meta( $id, Nexr_Admin_Extra::ANSWERS, true ) ) as $a ) {
+			$out .= '<div class="nx-portal__answer"><p class="nx-portal__answer-head">Antwoord van NexR · ' . esc_html( wp_date( 'j F Y', (int) ( $a['t'] ?? 0 ) ) ) . '</p>' . wpautop( esc_html( (string) ( $a['text'] ?? '' ) ) ) . '</div>';
+		}
+		return $out;
 	}
 
 	private static function render_profile( WP_User $user, string $org ): string {
@@ -951,6 +980,17 @@ class Nexr_Portal {
 		return $out . '</ol>';
 	}
 
+	/** "Nog 4 plekken" of "Vol: wachtlijst"; niets als er geen maximum is. */
+	private static function places_label( ?int $left ): string {
+		if ( null === $left ) {
+			return '';
+		}
+		if ( 0 === $left ) {
+			return '<span class="nx-places is-full">Vol: aanmelden voor de wachtlijst</span>';
+		}
+		return '<span class="nx-places' . ( $left <= 3 ? ' is-low' : '' ) . '">Nog ' . $left . ' ' . ( 1 === $left ? 'plek' : 'plekken' ) . '</span>';
+	}
+
 	/** Komende data als losse onderdelen, voor de weergave. */
 	public static function session_parts( int $training_id ): array {
 		$out = [];
@@ -967,6 +1007,7 @@ class Nexr_Portal {
 				'date'    => wp_date( 'j F Y', $ts ),
 				'time'    => $parts[1] ?? '',
 				'place'   => $parts[2] ?? '',
+				'left'    => Nexr_Admin_Extra::places_left( $training_id, md5( $line ) ),
 			];
 		}
 		return $out;
@@ -1005,7 +1046,7 @@ class Nexr_Portal {
 			} elseif ( $sessions ) {
 				$out .= '<div class="nx-tcard__dates"><p class="nx-tcard__label">Eerstvolgende data</p><ul class="nx-tcard__list" role="list">';
 				foreach ( array_slice( $sessions, 0, 3 ) as $s ) {
-					$out .= '<li><span class="nx-tcard__cal" aria-hidden="true"><b>' . esc_html( $s['day'] ) . '</b>' . esc_html( $s['month'] ) . '</span><span><strong>' . esc_html( ucfirst( $s['weekday'] ) . ' ' . $s['date'] ) . '</strong><small>' . esc_html( implode( ' · ', array_filter( [ $s['time'], $s['place'] ] ) ) ) . '</small></span></li>';
+					$out .= '<li><span class="nx-tcard__cal" aria-hidden="true"><b>' . esc_html( $s['day'] ) . '</b>' . esc_html( $s['month'] ) . '</span><span><strong>' . esc_html( ucfirst( $s['weekday'] ) . ' ' . $s['date'] ) . '</strong><small>' . esc_html( implode( ' · ', array_filter( [ $s['time'], $s['place'] ] ) ) ) . '</small>' . self::places_label( $s['left'] ) . '</span></li>';
 				}
 				$out .= '</ul></div>';
 			} else {
@@ -1035,7 +1076,7 @@ class Nexr_Portal {
 			foreach ( $sessions as $key => $s ) {
 				$opts .= '<label class="nx-dlg__date"><input type="radio" name="sessie" value="' . esc_attr( $key ) . '" required>'
 					. '<span class="nx-dlg__cal" aria-hidden="true"><b>' . esc_html( $s['day'] ) . '</b>' . esc_html( $s['month'] ) . '</span>'
-					. '<span class="nx-dlg__when"><strong>' . esc_html( ucfirst( $s['weekday'] ) . ' ' . $s['date'] ) . '</strong><small>' . esc_html( implode( ' · ', array_filter( [ $s['time'], $s['place'] ] ) ) ) . '</small></span>'
+					. '<span class="nx-dlg__when"><strong>' . esc_html( ucfirst( $s['weekday'] ) . ' ' . $s['date'] ) . '</strong><small>' . esc_html( implode( ' · ', array_filter( [ $s['time'], $s['place'] ] ) ) ) . '</small>' . self::places_label( $s['left'] ) . '</span>'
 					. '<span class="nx-dlg__check" aria-hidden="true"></span></label>';
 			}
 			$forms .= '<dialog class="nx-dlg" id="' . esc_attr( $dlg ) . '" aria-labelledby="' . esc_attr( $dlg ) . '-t"><form class="nx-dlg__form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . self::hidden( 'training' )

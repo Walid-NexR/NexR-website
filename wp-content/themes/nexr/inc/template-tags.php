@@ -123,7 +123,7 @@ function nexr_post_cta(): void {
 			<h2 id="nx-post-cta-title" class="nx-post-cta__title">Ervaar zelf hoe The Predictive Index werkt</h2>
 			<p>Vul de PI-gedragsvragenlijst in. Daarna lichten we de uitkomst persoonlijk toe. Vrijblijvend: je zit nergens aan vast.</p>
 			<p class="nx-btn-row">
-				<a class="nx-btn nx-btn--primary" href="<?php echo esc_url( nexr_url( 'pi-vragenlijst' ) ); ?>">Probeer de PI-vragenlijst</a>
+				<a class="nx-btn nx-btn--primary" href="<?php echo esc_url( nexr_url( 'pi-vragenlijst' ) ); ?>">Probeer de vragenlijst</a>
 				<a class="nx-btn nx-btn--ghost" href="<?php echo esc_url( nexr_url( 'the-predictive-index' ) ); ?>">Meer over The Predictive Index</a>
 			</p>
 		<?php elseif ( $contact_only ) : ?>

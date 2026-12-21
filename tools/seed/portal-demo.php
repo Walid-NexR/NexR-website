@@ -151,6 +151,9 @@ $training = static function ( string $title, string $excerpt, string $mode, stri
 	update_post_meta( $id, 'nexr_mode', $mode );
 	update_post_meta( $id, 'nexr_price_note', $price );
 	update_post_meta( $id, 'nexr_duration', $duration );
+	if ( 'signup' === $mode ) {
+		update_post_meta( $id, 'nexr_capacity', 12 ); // Voorbeeld: maximaal 12 deelnemers per datum.
+	}
 };
 $training( 'PIP-training', 'De volledige training over The Predictive Index®, waarmee je gecertificeerd wordt. Aan deze training zijn kosten verbonden. Geef je interesse door, dan nemen we contact met je op.', 'contact', 'Op aanvraag', '' );
 $training( 'APiK', 'Een opfrisuur over The Predictive Index®. Zoals je auto een APK krijgt, krijgt jouw kennis van The Predictive Index® een APiK.', 'signup', 'Gratis', '1 uur', $d( 41 ) . " | 13:00 - 14:00 | Enschede (voorbeelddatum)\n" . $d( 72 ) . ' | 13:00 - 14:00 | Online (voorbeelddatum)' );

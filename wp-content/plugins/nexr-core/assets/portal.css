@@ -211,3 +211,14 @@ html:not(.nx-js) .nx-dlg [data-nx-close] { display: none; }
 	.nx-dlg__form { max-height: 92dvh; }
 	.nx-dlg__foot .nx-btn { flex: 1 1 auto; justify-content: center; }
 }
+
+/* Plekken per datum */
+.nx-places { display: inline-block; margin-top: .3rem; padding: .1rem .55rem; border-radius: 999px; background: #E7F6EE; color: #11603A; font-size: .78rem; font-weight: 700; }
+.nx-places.is-low { background: #FFF4D6; color: #7A4D00; }
+.nx-places.is-full { background: var(--nx-pink-soft, #FCE7F2); color: var(--nx-pink-dark, #B80A66); }
+.nx-tcard--contact .nx-places { background: rgba(255,255,255,.14); color: #fff; }
+/* Antwoord van NexR bij een vraag */
+.nx-portal__answer { margin-top: .75rem; padding: .75rem .9rem; border-left: 3px solid var(--nx-pink, #E00D7C); border-radius: 0 10px 10px 0; background: #FFF8FB; }
+.nx-portal__answer p { margin: 0 0 .4rem; }
+.nx-portal__answer p:last-child { margin-bottom: 0; }
+.nx-portal__answer-head { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--nx-pink-dark, #B80A66); }

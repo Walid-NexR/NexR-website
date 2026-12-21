@@ -62,7 +62,7 @@ class Nexr_Shortcodes {
 
 			case 'assessment':
 				$out .= sprintf(
-					'<p><a class="nx-btn nx-btn--primary" href="%s" target="_blank" rel="noopener">Start de PI-vragenlijst <span class="screen-reader-text">(opent in een nieuw venster)</span></a></p>',
+					'<p><a class="nx-btn nx-btn--primary" href="%s" target="_blank" rel="noopener">Start de vragenlijst <span class="screen-reader-text">(opent in een nieuw venster)</span></a></p>',
 					esc_url( nexr_setting( 'pi_assessment_url' ) )
 				);
 				$out .= $note;
@@ -285,7 +285,7 @@ class Nexr_Shortcodes {
 	}
 
 	public static function pi_link( $atts ): string {
-		$a = shortcode_atts( [ 'label' => 'Start de PI-vragenlijst', 'class' => 'nx-btn nx-btn--primary' ], $atts, 'nexr_pi_link' );
+		$a = shortcode_atts( [ 'label' => 'Start de vragenlijst', 'class' => 'nx-btn nx-btn--primary' ], $atts, 'nexr_pi_link' );
 		return sprintf(
 			'<a class="%s" href="%s" target="_blank" rel="noopener">%s<span class="screen-reader-text"> (opent in een nieuw venster)</span></a>',
 			esc_attr( $a['class'] ),

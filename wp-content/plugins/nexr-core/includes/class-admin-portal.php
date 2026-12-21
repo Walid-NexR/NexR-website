@@ -101,8 +101,14 @@ class Nexr_Admin_Portal {
 		$icon = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="#a7aaad" d="M2 9h11.2L9.1 4.9 10.5 3.5 17 10l-6.5 6.5-1.4-1.4 4.1-4.1H2z"/></svg>' );
 		add_menu_page( 'NexR-startpagina', 'NexR', Nexr_Post_Types::CAP, self::SLUG, [ __CLASS__, 'render' ], $icon, 2 );
 		add_submenu_page( self::SLUG, 'NexR-startpagina', 'Startpagina', Nexr_Post_Types::CAP, self::SLUG, [ __CLASS__, 'render' ] );
-		add_submenu_page( self::SLUG, 'Klanten', 'Klanten', 'list_users', 'nexr-klanten', [ __CLASS__, 'render_clients' ] );
-		add_submenu_page( self::SLUG, 'Website-gegevens', 'Website-gegevens', 'edit_theme_options', 'nexr-website', [ __CLASS__, 'render_site_settings' ] );
+		$open = class_exists( 'Nexr_Admin_Extra' ) ? Nexr_Admin_Extra::open_questions_count() : 0;
+		$bubble = $open ? ' <span class="awaiting-mod count-' . $open . '"><span class="pending-count">' . $open . '</span></span>' : '';
+		add_submenu_page( self::SLUG, 'Klantvragen', 'Klantvragen' . $bubble, Nexr_Post_Types::CAP, 'nexr-vragen', [ 'Nexr_Admin_Extra', 'render_questions' ] );
+		add_submenu_page( self::SLUG, 'Klanten', 'Klanten (CRM)', 'list_users', 'nexr-klanten', [ __CLASS__, 'render_clients' ] );
+		add_submenu_page( self::SLUG, 'Trainingen', 'Trainingen', Nexr_Post_Types::CAP, 'nexr-trainingen', [ 'Nexr_Admin_Extra', 'render_trainings' ] );
+		add_submenu_page( self::SLUG, 'E-mails', 'E-mails', 'edit_pages', 'nexr-emails', [ 'Nexr_Email_Templates', 'render_page' ] );
+		add_submenu_page( self::SLUG, 'Website-gegevens', 'Website-inhoud', 'edit_theme_options', 'nexr-website', [ __CLASS__, 'render_site_settings' ] );
+		add_submenu_page( self::SLUG, 'Medewerkers en logboek', 'Medewerkers en logboek', 'list_users', 'nexr-team', [ 'Nexr_Admin_Extra', 'render_team' ] );
 	}
 
 	public static function simple_mode(): bool {
@@ -177,7 +183,7 @@ class Nexr_Admin_Portal {
 	 * Weergave
 	 * ------------------------------------------------------------------- */
 
-	private static function styles(): void {
+	public static function styles(): void {
 		?>
 		<style>
 		.nx-admin{max-width:1180px;margin:20px 20px 40px 0;color:#111;font-size:14px}
@@ -224,11 +230,75 @@ class Nexr_Admin_Portal {
 		.nx-admin__form label{display:block;margin-bottom:4px;font-weight:600}
 		.nx-admin__form input[type=text],.nx-admin__form input[type=email],.nx-admin__form input[type=url]{width:100%}
 		.nx-admin table.widefat td,.nx-admin table.widefat th{vertical-align:middle}
+		.nx-admin__kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+		.nx-admin__kpis a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border:1px solid #D5D5D5;border-radius:14px;background:#fff;color:#111;text-decoration:none}
+		.nx-admin__kpis span{color:#50575e;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+		.nx-admin__kpis b{font-size:32px;line-height:1.1;font-weight:800}
+		.nx-admin__kpis small{color:#50575e}
+		.nx-admin__kpis .is-dark a{background:#000;border-color:#000;color:#fff}
+		.nx-admin__kpis .is-dark span,.nx-admin__kpis .is-dark small{color:rgba(255,255,255,.75)}
+		.nx-admin__kpis a:hover,.nx-admin__kpis a:focus{border-color:#E00D7C;box-shadow:0 0 0 1px #E00D7C}
+		.nx-admin__kpis a:focus{outline:2px solid #E00D7C;outline-offset:2px}
+		.nx-admin__chartcard{margin-top:16px}
+		.nx-admin__cardhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+		.nx-admin__total{margin:0;color:#50575e}
+		.nx-admin__total b{display:block;color:#111;font-size:24px;line-height:1.1;text-align:right}
+		.nx-admin__chart{display:block;width:100%;height:180px;margin-top:6px}
+		.nx-admin__chart rect{fill:#E00D7C}
+		.nx-admin__chart rect.zero{fill:#E5E5E5}
+		.nx-admin__chart rect:hover{fill:#B80A66}
+		.nx-admin__chart .grid{stroke:#EEE;stroke-width:1}
+		.nx-admin__axis{display:flex;justify-content:space-between;margin-top:6px;color:#50575e;font-size:12px}
+		.nx-admin__tabledata{margin-top:10px}
+		.nx-admin__tabledata summary{cursor:pointer;color:#B80A66;font-weight:600}
+		.nx-admin__tabledata table{max-width:360px;margin-top:8px}
+		.nx-admin__back{margin:16px 0 8px}
+		.nx-admin__back a{text-decoration:none;font-weight:600}
+		.nx-admin .nexr-badge--light{background:#fff;color:#111}
+		.nx-admin__head .nexr-badge--blocked{background:#E00D7C}
+		.nx-admin__facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 0;padding:0;list-style:none}
+		.nx-admin__facts li{padding:12px 14px;border-radius:10px;background:#F6F6F6}
+		.nx-admin__facts span{display:block;color:#50575e;font-size:12px}
+		.nx-admin__notes{margin:14px 0 0;padding:0;list-style:none}
+		.nx-admin__notes li{padding:10px 12px;margin-bottom:8px;border-left:3px solid #E00D7C;border-radius:0 8px 8px 0;background:#FFF8FB}
+		.nx-admin__notes p{margin:0 0 4px}
+		.nx-admin__notes small{color:#50575e}
+		.nx-inline{display:inline}
+		.nx-admin__row{margin-top:12px}
+		.nx-admin__tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
+		.nx-admin__tabs a{padding:6px 14px;border:1px solid #D5D5D5;border-radius:999px;background:#fff;color:#111;text-decoration:none;font-weight:600}
+		.nx-admin__tabs a[aria-current="page"]{background:#000;border-color:#000;color:#fff}
+		.nx-admin__tabs a:focus{outline:2px solid #E00D7C;outline-offset:2px}
+		.nx-admin__table td,.nx-admin__table th{padding:10px 12px}
+		.nx-admin__thread{display:grid;gap:10px;max-width:760px;margin:14px 0 16px}
+		.nx-admin__msg{padding:14px 16px;border:1px solid #D5D5D5;border-radius:12px;background:#fff}
+		.nx-admin__msg.is-nexr{margin-left:40px;border-color:#F3B6D6;background:#FFF8FB}
+		.nx-admin__msg header{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}
+		.nx-admin__msg header small{color:#50575e}
+		.nx-admin__msg p{margin:0}
+		.nx-admin form.nx-admin__card{max-width:760px}
+		.nx-admin__training{margin-top:16px}
+		.nx-admin__session{margin-top:16px;padding-top:14px;border-top:1px solid #EEE}
+		.nx-admin__session h3{margin:0 0 8px;font-size:15px}
+		.nx-admin__counts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+		.nx-admin__counts span{padding:6px 12px;border-radius:999px;background:#F6F6F6;color:#50575e}
+		.nx-admin__counts b{margin-right:4px;color:#111}
+		.nx-admin__mailgrid{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:16px;align-items:start;margin-top:12px}
+		.nx-admin__maillist ul{margin:0;padding:0;list-style:none}
+		.nx-admin__maillist li{padding:8px 0;border-bottom:1px solid #F0F0F0}
+		.nx-admin__maillist li:last-child{border-bottom:0}
+		.nx-admin__maillist a{font-weight:600;text-decoration:none}
+		.nx-admin__maillist a[aria-current="page"]{color:#111}
+		.nx-admin__maillist a[aria-current="page"]::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#E00D7C}
+		.nx-admin__maillist small{display:block;color:#50575e}
+		.nx-admin__preview{margin-top:16px}
+		.nx-admin__mail{padding:16px 18px;border:1px solid #E5E5E5;border-radius:10px;background:#FAFAFA;font-family:Georgia,serif;line-height:1.6;white-space:normal}
+		@media (max-width:782px){.nx-admin{margin-right:10px}.nx-admin__mailgrid{grid-template-columns:1fr}.nx-admin__grid{grid-template-columns:1fr}.nx-admin__msg.is-nexr{margin-left:16px}.nx-admin__table{display:block;overflow-x:auto}}
 		</style>
 		<?php
 	}
 
-	private static function notice(): void {
+	public static function notice(): void {
 		$codes = [
 			'saved'       => [ 'success', 'Opgeslagen.' ],
 			'invited'     => [ 'success', 'De klant is toegevoegd en heeft een uitnodiging gekregen om een wachtwoord in te stellen.' ],
@@ -238,6 +308,11 @@ class Nexr_Admin_Portal {
 			'exists'      => [ 'error', 'Er bestaat al een account met dit e-mailadres.' ],
 			'invalid'     => [ 'error', 'Vul een naam en een geldig e-mailadres in.' ],
 			'error'       => [ 'error', 'Er ging iets mis. Probeer het opnieuw.' ],
+			'answered'    => [ 'success', 'Je antwoord is verstuurd naar de klant en staat in het portaal.' ],
+			'invalid_answer' => [ 'error', 'Schrijf eerst een antwoord.' ],
+			'status_mailed'  => [ 'success', 'Status gewijzigd. De klant heeft hierover een e-mail gekregen.' ],
+			'staff_invited'  => [ 'success', 'De medewerker is toegevoegd en heeft een e-mail gekregen om een wachtwoord in te stellen.' ],
+			'missing_var'    => [ 'error', 'Niet opgeslagen: deze e-mail moet het verplichte veld blijven bevatten (bijv. {link} of {antwoord}).' ],
 		];
 		$code = sanitize_key( $_GET['nx_msg'] ?? '' ); // phpcs:ignore
 		if ( isset( $codes[ $code ] ) ) {
@@ -271,6 +346,7 @@ class Nexr_Admin_Portal {
 			</nav>
 		</header>
 
+		<?php Nexr_Admin_Extra::kpis( $days ); Nexr_Admin_Extra::chart( $days ); ?>
 		<h2 class="screen-reader-text">Snelle acties</h2>
 		<div class="nx-admin__actions">
 			<?php
@@ -292,6 +368,7 @@ class Nexr_Admin_Portal {
 		</div>
 
 		<div class="nx-admin__grid">
+			<?php Nexr_Admin_Extra::dashboard_cards(); ?>
 			<section class="nx-admin__card" aria-labelledby="nx-a-acties">
 				<h2 id="nx-a-acties">Acties op de website</h2>
 				<p class="nx-admin__src">Bron: aanvragen die in deze WordPress-site zijn opgeslagen. Periode: <?php echo esc_html( $since . ' t/m ' . $now ); ?>.</p>
@@ -429,6 +506,11 @@ class Nexr_Admin_Portal {
 			wp_die( 'Geen toegang.' );
 		}
 		self::styles();
+		$card = absint( $_GET['klant'] ?? 0 ); // phpcs:ignore
+		if ( $card ) {
+			Nexr_Admin_Extra::render_client_card( $card );
+			return;
+		}
 		$clients = Nexr_Portal::clients();
 		echo '<div class="wrap nx-admin"><h1>Klanten</h1>';
 		self::notice();
@@ -462,7 +544,7 @@ class Nexr_Admin_Portal {
 			<tbody>
 			<?php foreach ( $clients as $c ) : $blocked = self::is_blocked( $c->ID ); ?>
 				<tr>
-					<td><strong><?php echo esc_html( $c->display_name ); ?></strong></td>
+					<td><a href="<?php echo esc_url( admin_url( 'admin.php?page=nexr-klanten&klant=' . $c->ID ) ); ?>"><strong><?php echo esc_html( $c->display_name ); ?></strong></a><br><small>Laatst ingelogd: <?php echo esc_html( Nexr_Admin_Extra::last_login( $c->ID ) ); ?></small></td>
 					<td><?php echo esc_html( (string) get_user_meta( $c->ID, 'nexr_org', true ) ); ?></td>
 					<td><?php echo esc_html( $c->user_email ); ?></td>
 					<td><span class="nexr-badge<?php echo $blocked ? ' nexr-badge--blocked' : ''; ?>"><?php echo $blocked ? 'Ingetrokken' : 'Actief'; ?></span></td>
@@ -478,7 +560,7 @@ class Nexr_Admin_Portal {
 								<button class="button" name="nx_do" value="block" type="submit" onclick="return confirm('Toegang van deze klant intrekken? De klant wordt direct uitgelogd.');">Toegang intrekken<span class="screen-reader-text"> voor <?php echo esc_html( $c->display_name ); ?></span></button>
 							<?php endif; ?>
 						</form>
-						<a class="button-link" href="<?php echo esc_url( get_edit_user_link( $c->ID ) ); ?>">Bewerken</a>
+						<a class="button-link" href="<?php echo esc_url( admin_url( 'admin.php?page=nexr-klanten&klant=' . $c->ID ) ); ?>">Klantkaart</a>
 						<?php endif; ?>
 					</td>
 				</tr>
@@ -530,6 +612,7 @@ class Nexr_Admin_Portal {
 			printf( '<p><label for="%1$s">%2$s</label><input type="%3$s" id="%1$s" name="%1$s" value="%4$s"></p>', esc_attr( $key ), esc_html( $label ), esc_attr( $type ), esc_attr( $value ) );
 		}
 		echo '</div><p><button type="submit" class="button button-primary">Opslaan</button></p></form>';
+		Nexr_Admin_Extra::announcement_form();
 		if ( current_user_can( 'manage_options' ) ) {
 			echo '<p class="nx-admin__foot">E-mailinstellingen, bewaartermijnen en bedankpagina\'s staan bij <a href="' . esc_url( admin_url( 'edit.php?post_type=nexr_submission&page=nexr-settings' ) ) . '">Aanvragen › Instellingen</a>.</p>';
 		}
@@ -564,6 +647,7 @@ class Nexr_Admin_Portal {
 					$val = 'url' === $type ? esc_url_raw( trim( (string) $raw ) ) : ( 'email' === $type ? sanitize_email( (string) $raw ) : sanitize_text_field( (string) $raw ) );
 					set_theme_mod( $key, $val );
 				}
+				do_action( 'nexr/audit', 'Website-gegevens aangepast', '' );
 				self::back( 'nexr-website', 'saved' );
 
 			case 'invite':
@@ -599,7 +683,8 @@ class Nexr_Admin_Portal {
 				}
 				update_user_meta( $id, 'nexr_org', sanitize_text_field( wp_unslash( $_POST['org'] ?? '' ) ) );
 				update_user_meta( $id, 'show_admin_bar_front', 'false' );
-				self::send_password_link( get_userdata( $id ), true );
+				self::send_password_link( get_userdata( $id ), 'client_invite' );
+				do_action( 'nexr/audit', 'Klant uitgenodigd', trim( $first . ' ' . $last ) );
 				self::back( 'nexr-klanten', 'invited' );
 
 			case 'reset':
@@ -611,38 +696,39 @@ class Nexr_Admin_Portal {
 				if ( ! $u || ! in_array( Nexr_Portal::ROLE, (array) $u->roles, true ) || ! current_user_can( 'edit_user', $uid ) ) {
 					wp_die( 'Geen toegang.' );
 				}
+				$page = 'card' === ( $_POST['nx_back'] ?? '' ) ? 'nexr-klanten&klant=' . $uid : 'nexr-klanten';
 				if ( 'reset' === $do ) {
-					self::send_password_link( $u, false );
-					self::back( 'nexr-klanten', 'reset' );
+					self::send_password_link( $u, 'client_reset' );
+					do_action( 'nexr/audit', 'Wachtwoordlink gestuurd', $u->display_name );
+					self::back( $page, 'reset' );
 				}
 				if ( 'block' === $do ) {
 					update_user_meta( $uid, 'nexr_portal_blocked', '1' );
 					WP_Session_Tokens::get_instance( $uid )->destroy_all();
-					self::back( 'nexr-klanten', 'blocked' );
+					do_action( 'nexr/audit', 'Toegang ingetrokken', $u->display_name );
+					self::back( $page, 'blocked' );
 				}
 				delete_user_meta( $uid, 'nexr_portal_blocked' );
-				self::back( 'nexr-klanten', 'unblocked' );
+				do_action( 'nexr/audit', 'Toegang hersteld', $u->display_name );
+				self::back( $page, 'unblocked' );
 		}
 		wp_safe_redirect( self::url() );
 		exit;
 	}
 
 	/** Uitnodiging of wachtwoordlink via de NexR-mailer (lokaal: alleen gelogd, met afgekorte link). */
-	private static function send_password_link( WP_User $u, bool $invite ): void {
+	public static function send_password_link( WP_User $u, string $template ): void {
 		$key = get_password_reset_key( $u );
 		if ( is_wp_error( $key ) ) {
 			return;
 		}
 		$link = network_site_url( 'wp-login.php?action=rp&key=' . rawurlencode( $key ) . '&login=' . rawurlencode( $u->user_login ), 'login' );
-		$name = $u->first_name ?: $u->display_name;
-		if ( $invite ) {
-			$subject = 'Je toegang tot het klantenportaal van NexR';
-			$body    = "Hoi {$name},\n\nNexR heeft een account voor je aangemaakt in het klantenportaal. Daar vind je je rapporten, verslagen en planning, en meld je je aan voor trainingen.\n\nStel via deze link zelf een wachtwoord in (24 uur geldig):\n{$link}\n\nDaarna log je in via " . Nexr_Portal::url() . "\nJe gebruikersnaam is: {$u->user_login} (of gebruik je e-mailadres).\n\nHartelijke groet,\nTeam NexR";
-		} else {
-			$subject = 'Stel een nieuw wachtwoord in voor het klantenportaal';
-			$body    = "Hoi {$name},\n\nVia deze link stel je een nieuw wachtwoord in voor het klantenportaal van NexR (24 uur geldig):\n{$link}\n\nHeb je hier niet om gevraagd? Dan kun je deze e-mail negeren.\n\nHartelijke groet,\nTeam NexR";
-		}
-		Nexr_Mailer::send( $u->user_email, $subject, $body );
+		Nexr_Email_Templates::send( $template, $u->user_email, [
+			'voornaam'       => $u->first_name ?: $u->display_name,
+			'link'           => $link,
+			'portaal'        => 'staff_invite' === $template ? admin_url() : Nexr_Portal::url(),
+			'gebruikersnaam' => $u->user_login,
+		] );
 	}
 
 	/* ---------------------------------------------------------------------

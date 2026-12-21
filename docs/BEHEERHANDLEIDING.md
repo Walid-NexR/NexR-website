@@ -62,6 +62,24 @@ De statistieken blijven dan in die plugin staan, alleen voor beheerders.
 
 ## 4. Inhoud beheren
 
+### Menu NexR (overzicht)
+
+Links in het zwarte menu staat onder **NexR**:
+
+| Onderdeel | Wat je er doet |
+|---|---|
+| Startpagina | Kerncijfers (open klantvragen, nieuwe aanvragen, aangemelde deelnemers, actieve klanten), grafiek *aanvragen per dag* (bij 12 maanden: per maand; nieuwsbrief telt niet mee), open klantvragen en komende trainingen. |
+| Klantvragen | Vragen en interesse (bijv. PIP-training) uit het portaal. Open een vraag, schrijf een antwoord: de klant krijgt een e-mail en ziet het antwoord in het portaal bij *Mijn aanvragen*. Het getal in het menu is het aantal open vragen. |
+| Klanten (CRM) | Alle klanten. Klik een naam voor de **klantkaart**: materiaal en planning, alles wat de klant verstuurde, interne notities (nooit zichtbaar voor de klant; geen gevoelige gegevens noteren), gegevens wijzigen, wachtwoordlink, toegang intrekken. |
+| Trainingen | Deelnemers per training en datum, met **Bevestigen**, **Wachtlijst** en **Annuleren**. Bij bevestigen en wachtlijst krijgt de klant automatisch een e-mail. Stel bij de training *Maximaal aantal deelnemers per datum* in; is een datum vol, dan ziet de klant "Vol: aanmelden voor de wachtlijst" en komt een nieuwe aanmelding op de wachtlijst. Knop *Afdrukken* geeft een printbare deelnemerslijst. |
+| E-mails | Alle automatische e-mails, met voorbeeld. Velden zoals {voornaam} worden ingevuld. Mails met een link of antwoord kunnen niet zonder {link} / {antwoord} worden opgeslagen. *Standaardtekst terugzetten* herstelt de oorspronkelijke tekst. |
+| Website-inhoud | Contactgegevens en knoptekst, plus de **mededeling bovenaan de website** (aan/uit, tekst, link, einddatum). Bezoekers kunnen de balk wegklikken. |
+| Medewerkers en logboek | Wie het beheer kan gebruiken en wanneer die voor het laatst inlogde. Een administrator kan hier een medewerker (rol NexR-beheerder) uitnodigen. Het **logboek** bewaart de laatste 500 acties van medewerkers: publiceren, statuswijzigingen, notities, antwoorden, klanttoegang, rollen, plugins. Geen bezoekers, geen IP-adressen, geen inhoud van aanvragen. |
+
+Het hele beheer heeft de NexR-uitstraling (zwart menu, roze accenten). `/wp-admin/` opent in de eenvoudige weergave direct de startpagina.
+
+**Laatst ingelogd** wordt per account bijgehouden (alleen het tijdstip) voor de klantkaart en het medewerkersoverzicht.
+
 ### Kennisbankartikel
 
 1. Ga naar **Artikel toevoegen**.

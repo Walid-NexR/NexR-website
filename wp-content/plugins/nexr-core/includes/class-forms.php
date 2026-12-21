@@ -100,7 +100,7 @@ class Nexr_Forms {
 				],
 			],
 			'assessment' => [
-				'label'    => 'PI-vragenlijst',
+				'label'    => 'Vragenlijst The Predictive Index®',
 				'submit'   => 'Naar de vragenlijst',
 				'thanks'   => 'page_thanks_assessment',
 				'fields'   => [
@@ -600,7 +600,7 @@ class Nexr_Forms {
 				$body    = "{$hi}\n\nBedankt voor je interesse om partner van NexR te worden. We hebben je aanmelding ontvangen.\n\nWat gebeurt er nu?\n1. We lezen je aanmelding met aandacht.\n2. Lijkt er een match, dan nemen we contact met je op voor een kennismakingsgesprek.\n3. In dat gesprek verkennen we samen of en hoe we kunnen samenwerken.\n\nHartelijke groet,\nTeam NexR";
 				break;
 			case 'assessment':
-				$subject = 'Je aanmelding voor de PI-vragenlijst';
+				$subject = 'Je aanmelding voor de vragenlijst van The Predictive Index®';
 				$body    = "{$hi}\n\nBedankt voor je aanmelding. Je kunt de vragenlijst van The Predictive Index invullen via deze link:\n" . nexr_setting( 'pi_assessment_url' ) . "\n\nNa het invullen nemen we contact met je op om de uitkomst toe te lichten.\n\nHartelijke groet,\nTeam NexR";
 				break;
 			default:

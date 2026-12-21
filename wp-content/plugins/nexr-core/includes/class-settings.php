@@ -161,7 +161,7 @@ class Nexr_Settings {
 
 				<h2>The Predictive Index</h2>
 				<table class="form-table" role="presentation">
-					<tr><th scope="row"><label for="pi_assessment_url">Link naar de PI-vragenlijst</label></th><td><input class="large-text" type="url" id="pi_assessment_url" name="<?php echo esc_attr( $name ); ?>[pi_assessment_url]" value="<?php echo esc_attr( $s['pi_assessment_url'] ); ?>"><p class="description">Overgenomen van de huidige site (knop "Probeer de vragenlijst").</p></td></tr>
+					<tr><th scope="row"><label for="pi_assessment_url">Link naar de vragenlijst van The Predictive Index®</label></th><td><input class="large-text" type="url" id="pi_assessment_url" name="<?php echo esc_attr( $name ); ?>[pi_assessment_url]" value="<?php echo esc_attr( $s['pi_assessment_url'] ); ?>"><p class="description">Overgenomen van de huidige site (knop "Probeer de vragenlijst").</p></td></tr>
 				</table>
 
 				<h2>Pagina's</h2>

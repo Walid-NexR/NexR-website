@@ -112,7 +112,7 @@ class Nexr_Privacy {
 		}
 		wp_add_privacy_policy_content(
 			'NexR Core',
-			'<p>Via de formulieren op deze website (contact, boekje aanvragen, partner worden, PI-vragenlijst en nieuwsbrief) verwerken we alleen de gegevens die je zelf invult. We gebruiken die uitsluitend voor het doel van het formulier. Aanvragen worden automatisch verwijderd na de bewaartermijn die in de beheeromgeving is ingesteld. Voor de nieuwsbrief vragen we apart en uitdrukkelijk toestemming, met een bevestigingsmail (dubbele opt-in). Je IP-adres wordt niet opgeslagen; voor misbruikbescherming gebruiken we kortstondig een onomkeerbare hash.</p>'
+			'<p>Via de formulieren op deze website (contact, boekje aanvragen, partner worden, de vragenlijst van The Predictive Index® en nieuwsbrief) verwerken we alleen de gegevens die je zelf invult. We gebruiken die uitsluitend voor het doel van het formulier. Aanvragen worden automatisch verwijderd na de bewaartermijn die in de beheeromgeving is ingesteld. Voor de nieuwsbrief vragen we apart en uitdrukkelijk toestemming, met een bevestigingsmail (dubbele opt-in). Je IP-adres wordt niet opgeslagen; voor misbruikbescherming gebruiken we kortstondig een onomkeerbare hash.</p>'
 		);
 	}
 }
