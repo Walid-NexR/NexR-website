@@ -29,6 +29,7 @@ function nexr_icon( string $name ): string {
 		'facebook'  => '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>',
 		'instagram' => '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>',
 		'clock'     => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+		'user'      => '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
 	];
 	if ( ! isset( $icons[ $name ] ) ) {
 		return '';
@@ -108,7 +109,13 @@ function nexr_post_cta(): void {
 	// Verbeterronde dec. 2026: de vervolgstap sluit aan op het onderwerp van het artikel.
 	// Staat het artikel in de categorie The Predictive Index, dan is de vragenlijst de logische eerste stap.
 	// (De categorie kies je in de editor; een losse vermelding van PI in de tekst telt bewust niet.)
-	$pi = has_category( 'the-predictive-index', get_the_ID() );
+	// In de editor kan per artikel een andere oproep worden gekozen (metabox 'Oproep onderaan het artikel').
+	$choice = (string) get_post_meta( get_the_ID(), '_nexr_cta', true );
+	if ( 'none' === $choice ) {
+		return;
+	}
+	$pi = 'pi' === $choice || ( '' === $choice && has_category( 'the-predictive-index', get_the_ID() ) );
+	$contact_only = 'contact' === $choice;
 	?>
 	<aside class="nx-post-cta" aria-labelledby="nx-post-cta-title">
 		<p class="nx-eyebrow">Verder praten?</p>
@@ -119,6 +126,10 @@ function nexr_post_cta(): void {
 				<a class="nx-btn nx-btn--primary" href="<?php echo esc_url( nexr_url( 'pi-vragenlijst' ) ); ?>">Probeer de PI-vragenlijst</a>
 				<a class="nx-btn nx-btn--ghost" href="<?php echo esc_url( nexr_url( 'the-predictive-index' ) ); ?>">Meer over The Predictive Index</a>
 			</p>
+		<?php elseif ( $contact_only ) : ?>
+			<h2 id="nx-post-cta-title" class="nx-post-cta__title">Benieuwd wat dit voor jouw team of organisatie betekent?</h2>
+			<p>Plan een vrijblijvend kennismakingsgesprek. We denken graag met je mee.</p>
+			<p class="nx-btn-row"><a class="nx-btn nx-btn--primary" href="<?php echo esc_url( nexr_url( 'contact' ) ); ?>">Plan een kennismaking</a></p>
 		<?php else : ?>
 			<h2 id="nx-post-cta-title" class="nx-post-cta__title">Benieuwd wat dit voor jouw team of organisatie betekent?</h2>
 			<p>Vraag gratis het NexR-boekje aan, of plan een vrijblijvend kennismakingsgesprek.</p>

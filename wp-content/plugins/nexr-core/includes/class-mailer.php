@@ -71,7 +71,7 @@ class Nexr_Mailer {
 		$log   = get_option( self::LOG_OPTION, [] );
 		$log   = is_array( $log ) ? $log : [];
 		// Maak persoonlijke tokens onbruikbaar in de log.
-		$clean = preg_replace( '/([?&](?:token|t|nexr_nl_token)=)[A-Za-z0-9_\-]{8,}/', '$1•••', $text );
+		$clean = preg_replace( '/([?&](?:token|t|nexr_nl_token|key)=)[A-Za-z0-9_\-%]{8,}/', '$1•••', $text );
 		array_unshift( $log, [
 			'time'    => time(),
 			'to'      => implode( ', ', array_map( 'nexr_mask_email', $to ) ),

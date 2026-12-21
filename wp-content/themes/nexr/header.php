@@ -43,6 +43,9 @@ if ( ! nexr_elementor_location( 'header' ) ) :
 					'fallback_cb'    => 'nexr_fallback_menu',
 				] );
 				?>
+				<?php if ( class_exists( 'Nexr_Portal' ) ) : ?>
+					<a class="nx-header__login" href="<?php echo esc_url( Nexr_Portal::url() ); ?>"><?php echo nexr_icon( 'user' ); ?><span><?php echo is_user_logged_in() ? 'Mijn portaal' : 'Inloggen'; ?></span></a>
+				<?php endif; ?>
 				<a class="nx-btn nx-btn--primary nx-header__cta" href="<?php echo esc_url( $cta_url ); ?>"><?php echo esc_html( nexr_mod( 'nexr_header_cta_label' ) ); ?></a>
 			</nav>
 		</div>

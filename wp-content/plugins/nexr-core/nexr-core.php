@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       NexR Core
- * Description:       Functionaliteit voor nexr.nl: aanvragen (contact, boekjes, partners, PI-assessment, nieuwsbrief), beveiligde boekje-downloads, team/partners, klantverhalen, SEO-basis en integratiepunten.
+ * Description:       Functionaliteit voor nexr.nl: aanvragen (contact, boekjes, partners, PI-assessment, nieuwsbrief), beveiligde boekje-downloads, klantenportaal, team/partners, klantverhalen, SEO-basis en integratiepunten.
  * Version:           1.0.0
  * Requires at least: 6.4
  * Requires PHP:      8.0
@@ -31,6 +31,9 @@ require_once NEXR_CORE_DIR . 'includes/class-privacy.php';
 require_once NEXR_CORE_DIR . 'includes/class-integrations.php';
 require_once NEXR_CORE_DIR . 'includes/class-shortcodes.php';
 require_once NEXR_CORE_DIR . 'includes/class-seo.php';
+require_once NEXR_CORE_DIR . 'includes/class-portal.php';
+require_once NEXR_CORE_DIR . 'includes/class-admin-portal.php';
+require_once NEXR_CORE_DIR . 'includes/class-login-security.php';
 
 add_action( 'plugins_loaded', static function () {
 	Nexr_Settings::init();
@@ -43,6 +46,9 @@ add_action( 'plugins_loaded', static function () {
 	Nexr_Integrations::init();
 	Nexr_Shortcodes::init();
 	Nexr_Seo::init();
+	Nexr_Portal::init();
+	Nexr_Admin_Portal::init();
+	Nexr_Login_Security::init();
 
 	// Elementor-widget alleen laden als Elementor actief is.
 	add_action( 'elementor/widgets/register', static function ( $widgets_manager ) {

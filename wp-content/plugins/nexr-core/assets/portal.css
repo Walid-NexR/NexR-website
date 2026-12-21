@@ -1,0 +1,133 @@
+/* Klantenportaal (NexR). Gebruikt de kleuren en knoppen van het thema. */
+.nx-portal { --pp-line: var(--nx-grey-line, #D5D5D5); --pp-soft: var(--nx-grey-soft, #F0F0F0); font-family: var(--nx-font, system-ui, sans-serif); color: var(--nx-ink, #111); text-align: left; }
+.nx-portal h2 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -.01em; }
+.nx-portal h3 { margin: 0 0 .35rem; font-size: 1.1rem; line-height: 1.3; }
+.nx-portal p { margin: 0 0 .75rem; }
+.nx-portal__intro { color: var(--nx-grey-dark, #404040); max-width: 40rem; }
+.nx-portal__meta { color: var(--nx-grey-dark, #404040); font-size: .9rem; }
+.nx-portal__empty { padding: 1.25rem 1.4rem; border: 1px dashed var(--pp-line); border-radius: var(--nx-radius-sm, 10px); color: var(--nx-grey-dark, #404040); }
+
+/* Kop en navigatie */
+.nx-portal__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem 1.75rem; background: var(--nx-black, #000); color: #fff; border-radius: var(--nx-radius, 18px); }
+.nx-portal__hello { margin: 0; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.01em; }
+.nx-portal__org { margin: .15rem 0 0; color: #FF4FA8; font-weight: 700; }
+.nx-portal__staff { margin: .5rem 0 0; font-size: .85rem; color: rgba(255,255,255,.75); }
+.nx-portal__staff a { color: #fff; }
+.nx-portal__head .nx-btn--ghost { border-color: #fff; color: #fff; }
+.nx-portal__nav { position: sticky; top: calc(var(--nx-header-h, 76px) + .5rem); z-index: 5; display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 0; padding: .5rem; background: rgba(255,255,255,.94); border: 1px solid var(--pp-line); border-radius: 999px; backdrop-filter: blur(6px); }
+.nx-portal__nav a { padding: .45rem 1rem; border-radius: 999px; color: var(--nx-ink, #111); font-weight: 600; font-size: .95rem; text-decoration: none; }
+.nx-portal__nav a:hover, .nx-portal__nav a:focus-visible { background: var(--nx-pink-soft, #FCE7F2); color: var(--nx-pink-dark, #B80A66); }
+.nx-portal__section { padding: clamp(2rem, 4vw, 3rem) 0 0; scroll-margin-top: calc(var(--nx-header-h, 76px) + 4.5rem); }
+
+/* Meldingen */
+.nx-portal__notice { margin: 0 0 1rem; padding: .85rem 1.1rem; border-radius: var(--nx-radius-sm, 10px); font-weight: 600; }
+.nx-portal__notice.is-ok { background: #E7F6EE; color: #11603A; }
+.nx-portal__notice.is-error { background: var(--nx-pink-soft, #FCE7F2); color: var(--nx-pink-dark, #B80A66); }
+
+/* Materiaal */
+.nx-portal__docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.nx-portal__doc { position: relative; display: flex; flex-direction: column; padding: 1.25rem 1.35rem; background: #fff; border: 1px solid var(--pp-line); border-radius: var(--nx-radius-sm, 10px); }
+.nx-portal__doc p:not(.nx-portal__meta) { font-size: .95rem; }
+.nx-portal__tag { align-self: flex-start; margin-bottom: .6rem; padding: .2rem .6rem; border-radius: 999px; background: var(--pp-soft); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.nx-portal__doc--rapport .nx-portal__tag { background: var(--nx-pink-soft, #FCE7F2); color: var(--nx-pink-dark, #B80A66); }
+.nx-portal__doc--boekje .nx-portal__tag { background: #111; color: #fff; }
+.nx-portal__dl { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: .4rem; padding-top: .5rem; color: var(--nx-ink, #111); font-weight: 700; text-decoration: underline; text-decoration-color: var(--nx-pink, #E00D7C); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.nx-portal__dl::after { content: "→"; color: var(--nx-pink, #E00D7C); }
+.nx-portal__dl::before { content: ""; position: absolute; inset: 0; }
+.nx-portal__dl:focus-visible { outline: 3px solid var(--nx-pink, #E00D7C); outline-offset: 3px; }
+
+/* Planning */
+.nx-portal__plan { margin: 1rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--pp-line); }
+.nx-portal__event { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); gap: 1.1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--pp-line); }
+.nx-portal__date { margin: 0; display: grid; place-items: center; align-content: center; height: 4.25rem; border-radius: var(--nx-radius-sm, 10px); background: var(--nx-pink, #E00D7C); color: #fff; font-size: .8rem; font-weight: 700; text-transform: uppercase; line-height: 1; }
+.nx-portal__date span { display: block; margin-bottom: .2rem; font-size: 1.6rem; font-weight: 800; }
+.nx-portal__event .nx-portal__dl { padding-top: 0; }
+.nx-portal__event .nx-portal__dl::before { display: none; }
+
+/* Trainingen */
+.nx-portal__trainings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 1.25rem; margin-top: 1rem; }
+.nx-portal__training { padding: 1.5rem; background: var(--pp-soft); border-radius: var(--nx-radius, 18px); }
+.nx-portal__more { margin: 0 0 1rem; }
+.nx-portal__more summary { cursor: pointer; font-weight: 700; }
+
+/* Formulieren */
+.nx-portal__form { margin: 0; }
+.nx-portal__field { margin: 0 0 1rem; border: 0; padding: 0; min-width: 0; }
+.nx-portal__field label, .nx-portal__field legend { display: block; margin-bottom: .35rem; font-weight: 700; font-size: .95rem; }
+.nx-portal__field input[type="text"], .nx-portal__field input[type="number"], .nx-portal__field textarea { width: 100%; padding: .7rem .85rem; border: 1.5px solid #8a8a8a; border-radius: var(--nx-radius-sm, 10px); background: #fff; font: inherit; color: inherit; }
+.nx-portal__field--small input { max-width: 7rem; }
+.nx-portal__field input:focus-visible, .nx-portal__field textarea:focus-visible { outline: 3px solid var(--nx-pink, #E00D7C); outline-offset: 1px; border-color: var(--nx-ink, #111); }
+.nx-portal__choice { display: flex; align-items: flex-start; gap: .55rem; margin: 0 0 .45rem; padding: .6rem .8rem; background: #fff; border: 1.5px solid var(--pp-line); border-radius: var(--nx-radius-sm, 10px); font-weight: 500 !important; cursor: pointer; }
+.nx-portal__choice:has(input:checked) { border-color: var(--nx-pink, #E00D7C); box-shadow: inset 0 0 0 1px var(--nx-pink, #E00D7C); }
+.nx-portal__choice input { margin-top: .2rem; accent-color: var(--nx-pink, #E00D7C); }
+
+/* Merch */
+.nx-portal__products { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
+.nx-portal__product { display: flex; flex-direction: column; padding: 1rem; background: #fff; border: 1px solid var(--pp-line); border-radius: var(--nx-radius-sm, 10px); }
+.nx-portal__product p:not(.nx-portal__meta):not(.nx-portal__price) { font-size: .92rem; color: var(--nx-grey-dark, #404040); }
+.nx-portal__product .nx-portal__field { margin: auto 0 0; display: flex; align-items: center; gap: .6rem; }
+.nx-portal__product .nx-portal__field label { margin: 0; }
+.nx-portal__product.is-soldout { opacity: .65; }
+.nx-portal__pimg { display: grid; place-items: center; aspect-ratio: 4 / 3; margin: -.25rem -.25rem .9rem; overflow: hidden; border-radius: 8px; background: var(--pp-soft); }
+.nx-portal__pimg img { width: 100%; height: 100%; object-fit: cover; }
+.nx-portal__noimg svg { width: 3rem; height: 3rem; color: var(--nx-pink, #E00D7C); }
+.nx-portal__price { font-weight: 800; }
+.nx-portal__shop-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.25rem; padding: 1.25rem; background: var(--pp-soft); border-radius: var(--nx-radius-sm, 10px); }
+.nx-portal__shop-foot button { justify-self: start; }
+
+/* Contact */
+.nx-portal__contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.5rem 2.5rem; align-items: start; }
+.nx-portal__contact .nx-btn { margin: 0 .4rem .5rem 0; }
+
+/* Inloggen */
+.nx-portal--login { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem; }
+.nx-portal__login, .nx-portal__login-aside { padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--nx-radius, 18px); }
+.nx-portal__login { background: #fff; border: 1px solid var(--pp-line); }
+.nx-portal__login-aside { background: var(--nx-black, #000); color: #fff; }
+.nx-portal__login-aside .nx-btn--ghost { border-color: #fff; color: #fff; }
+.nx-portal__login form p { margin: 0 0 1rem; }
+.nx-portal__login label { display: block; margin-bottom: .35rem; font-weight: 700; }
+.nx-portal__login input[type="text"], .nx-portal__login input[type="password"] { width: 100%; padding: .75rem .9rem; border: 1.5px solid #8a8a8a; border-radius: var(--nx-radius-sm, 10px); font: inherit; }
+.nx-portal__login input:focus-visible { outline: 3px solid var(--nx-pink, #E00D7C); outline-offset: 1px; }
+.nx-portal__login .login-remember label { display: flex; align-items: center; gap: .5rem; font-weight: 500; }
+.nx-portal__small { font-size: .9rem; }
+
+@media (max-width: 760px) {
+	.nx-portal__nav { border-radius: var(--nx-radius-sm, 10px); }
+	.nx-portal__nav a { padding: .4rem .7rem; font-size: .9rem; }
+	.nx-portal__shop-foot, .nx-portal__contact, .nx-portal--login { grid-template-columns: 1fr; }
+	.nx-portal__head { padding: 1.25rem; }
+}
+
+/* Mijn aanvragen */
+.nx-portal__requests { margin: 1rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--pp-line); }
+.nx-portal__requests li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: .5rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--pp-line); }
+.nx-portal__requests li p { margin: 0 0 .25rem; }
+.nx-portal__requests .nx-portal__tag { display: inline-block; margin-bottom: .4rem; }
+.nx-portal__status { margin: 0; padding: .25rem .75rem; border-radius: 999px; background: var(--pp-soft); font-size: .85rem; font-weight: 700; white-space: nowrap; }
+.nx-portal__status--new { background: var(--nx-pink-soft, #FCE7F2); color: var(--nx-pink-dark, #B80A66); }
+.nx-portal__status--confirmed, .nx-portal__status--sent, .nx-portal__status--done { background: #E7F6EE; color: #11603A; }
+.nx-portal__status--in_progress { background: #111; color: #fff; }
+
+/* Mijn gegevens */
+.nx-portal__account { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; margin-top: 1rem; align-items: start; }
+.nx-portal__dl-list { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.25rem; margin: 0 0 1rem; }
+.nx-portal__dl-list dt { font-weight: 700; }
+.nx-portal__dl-list dd { margin: 0; overflow-wrap: anywhere; }
+.nx-portal__password { padding: 1.5rem; background: var(--pp-soft); border-radius: var(--nx-radius, 18px); }
+.nx-portal__password h3 { margin-bottom: 1rem; }
+.nx-portal__field input[type="password"] { width: 100%; padding: .7rem .85rem; border: 1.5px solid #8a8a8a; border-radius: var(--nx-radius-sm, 10px); background: #fff; font: inherit; }
+.nx-portal__field input[type="password"]:focus-visible { outline: 3px solid var(--nx-pink, #E00D7C); outline-offset: 1px; border-color: var(--nx-ink, #111); }
+.nx-portal__privacy, .nx-portal__muted { margin-top: 2rem; color: var(--nx-grey-dark, #404040); font-size: .88rem; }
+.nx-portal__muted { margin-top: .5rem; }
+@media (max-width: 760px) {
+	.nx-portal__account { grid-template-columns: 1fr; }
+	.nx-portal__dl-list { grid-template-columns: 1fr; gap: .1rem; }
+	.nx-portal__dl-list dd { margin-bottom: .6rem; }
+}
+@media (max-width: 760px) {
+	/* Eén scrollbare rij, zodat de navigatie de inhoud niet bedekt. */
+	.nx-portal__nav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: 999px; }
+	.nx-portal__nav::-webkit-scrollbar { display: none; }
+	.nx-portal__nav a { flex: 0 0 auto; }
+}

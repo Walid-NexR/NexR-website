@@ -311,6 +311,9 @@ $p['downloads']  = nxs_page( 'downloads', 'Downloads', [ 'order' => 5, 'seo_titl
 $p['contact']    = nxs_page( 'contact', 'Contact', [ 'order' => 6, 'seo_title' => 'Contact | NexR in Enschede', 'seo_desc' => 'Neem contact op met NexR voor een vrijblijvende kennismaking. Hulsmaatstraat 60, Enschede.' ] );
 $p['pivragen']   = nxs_page( 'pi-vragenlijst', 'Probeer de PI-vragenlijst', [ 'order' => 7, 'seo_title' => 'Probeer de PI-vragenlijst | NexR', 'seo_desc' => 'Vul je gegevens in en ga door naar de gedragsvragenlijst van The Predictive Index. NexR licht de uitkomst daarna toe.' ] );
 $p['privacy']    = nxs_page( 'privacyverklaring', 'Privacyverklaring', [ 'order' => 20, 'seo_desc' => 'Hoe NexR omgaat met persoonsgegevens die via deze website worden verzameld: welke gegevens, waarom, hoe lang en wat je rechten zijn.' ] );
+$p['portaal']    = nxs_page( 'klantenportaal', 'Klantenportaal', [ 'order' => 21, 'seo_title' => 'Klantenportaal | NexR', 'seo_desc' => 'Inloggen in het klantenportaal van NexR.' ] );
+update_post_meta( $p['portaal'], '_nexr_noindex', '1' );
+update_option( 'nexr_portal_page_id', $p['portaal'] );
 $p['t_contact']  = nxs_page( 'bedankt', 'Bedankt voor je bericht', [ 'order' => 30 ] );
 $p['t_booklet']  = nxs_page( 'bedankt-boekje', 'Je boekje is onderweg', [ 'order' => 31 ] );
 $p['t_partner']  = nxs_page( 'bedankt-partner', 'Bedankt voor je aanmelding', [ 'order' => 32 ] );
@@ -1157,6 +1160,19 @@ $thanks( $p['t_assess'], 'Bijna klaar', 'Start nu de PI-vragenlijst', 'Bedankt v
 $thanks( $p['t_news'], 'Nog één stap', 'Check je mailbox', 'We hebben je een e-mail gestuurd. Klik op de link in die e-mail om je inschrijving te bevestigen. Zonder bevestiging ontvang je niets.', 'newsletter', [ nxs_btn( 'Naar de kennisbank', $u['blog'], 'ghost' ) ] );
 $thanks( $p['t_newsconf'], 'Nieuwsbrief', 'Nieuwsbrief van NexR', 'Hieronder zie je de status van je inschrijving.', 'newsletter_confirmed', [ nxs_btn( 'Naar de homepage', home_url( '/' ), 'ghost' ) ] );
 
+// KLANTENPORTAAL ------------------------------------------------------------------
+// Persoonlijke inhoud wordt door de shortcode getoond na inloggen; de pagina zelf staat op noindex.
+nxs_elementor( $p['portaal'], [
+	nxs_section( 'nx-section--soft nx-page-head', [
+		nxs_con( [
+			nxs_eyebrow( 'Klantenportaal' ),
+			nxs_h( 'Alles van je traject <em>op één plek</em>', 'h1' ),
+			nxs_lead( 'Rapporten, boekjes, verslagen en je planning. Meld je hier ook aan voor trainingen en bestel stickers en merch.' ),
+		], 'nx-narrow' ),
+	] ),
+	nxs_section( 'nx-section--tight', [ nxs_sc( '[nexr_portal]' ) ] ),
+] );
+
 /* -------------------------------------------------------------------------
  * 8. Menu's
  * ---------------------------------------------------------------------- */
@@ -1181,7 +1197,7 @@ function nxs_menu( string $name, string $location, array $items ): void {
 	set_theme_mod( 'nav_menu_locations', $locations );
 }
 nxs_menu( 'Hoofdmenu', 'primary', [ [ 'Wat we doen', $p['wat'] ], [ 'The Predictive Index', $p['pi'] ], [ 'Wie zijn we', $p['wie'] ], [ 'Kennisbank', $p['blog'] ], [ 'Downloads', $p['downloads'] ] ] );
-nxs_menu( 'Footermenu', 'footer', [ [ 'Home', $p['home'] ], [ 'Wat we doen', $p['wat'] ], [ 'The Predictive Index', $p['pi'] ], [ 'Probeer de vragenlijst', $p['pivragen'] ], [ 'Wie zijn we', $p['wie'] ], [ 'Partner worden', $u['wie'] . '#partner-worden' ], [ 'Kennisbank', $p['blog'] ], [ 'Downloads', $p['downloads'] ], [ 'Contact', $p['contact'] ] ] );
+nxs_menu( 'Footermenu', 'footer', [ [ 'Home', $p['home'] ], [ 'Wat we doen', $p['wat'] ], [ 'The Predictive Index', $p['pi'] ], [ 'Probeer de vragenlijst', $p['pivragen'] ], [ 'Wie zijn we', $p['wie'] ], [ 'Partner worden', $u['wie'] . '#partner-worden' ], [ 'Kennisbank', $p['blog'] ], [ 'Downloads', $p['downloads'] ], [ 'Contact', $p['contact'] ], [ 'Klantenportaal', $p['portaal'] ] ] );
 nxs_menu( 'Juridisch', 'legal', [ [ 'Privacyverklaring', $p['privacy'] ] ] );
 
 /* -------------------------------------------------------------------------

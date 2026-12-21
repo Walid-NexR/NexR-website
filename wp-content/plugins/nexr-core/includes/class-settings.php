@@ -30,6 +30,9 @@ class Nexr_Settings {
 			'retention_partner'        => 365,
 			'retention_assessment'     => 365,
 			'retention_newsletter'     => 0,      // 0 = bewaren zolang de inschrijving loopt; uitgeschreven/onbevestigd wordt na 30 dagen opgeruimd.
+			'retention_training'       => 0,      // Klantenportaal: bewaartermijn nog door NexR te bepalen (0 = niet automatisch verwijderen).
+			'retention_merch'          => 0,
+			'retention_portal_question' => 0,
 			'booklet_link_days'        => 7,
 			'booklet_max_downloads'    => 5,
 			'booklet_show_link_on_thanks' => 0,
@@ -87,7 +90,7 @@ class Nexr_Settings {
 		$out['notify_emails'] = implode( ', ', $emails );
 		$out['from_name']     = sanitize_text_field( $input['from_name'] ?? $d['from_name'] );
 		$out['from_email']    = sanitize_email( $input['from_email'] ?? '' );
-		foreach ( [ 'contact', 'booklet', 'partner', 'assessment', 'newsletter' ] as $t ) {
+		foreach ( [ 'contact', 'booklet', 'partner', 'assessment', 'newsletter', 'training', 'merch', 'portal_question' ] as $t ) {
 			$out[ 'retention_' . $t ] = max( 0, min( 3650, (int) ( $input[ 'retention_' . $t ] ?? $d[ 'retention_' . $t ] ) ) );
 		}
 		$out['booklet_link_days']           = max( 1, min( 60, (int) ( $input['booklet_link_days'] ?? 7 ) ) );
@@ -141,7 +144,7 @@ class Nexr_Settings {
 				<h2>Bewaartermijnen (dagen)</h2>
 				<p>Aanvragen ouder dan deze termijn worden dagelijks automatisch en definitief verwijderd. 0 = niet automatisch verwijderen.</p>
 				<table class="form-table" role="presentation">
-					<?php foreach ( [ 'contact', 'booklet', 'partner', 'assessment', 'newsletter' ] as $t ) : ?>
+					<?php foreach ( [ 'contact', 'booklet', 'partner', 'assessment', 'newsletter', 'training', 'merch', 'portal_question' ] as $t ) : ?>
 						<tr><th scope="row"><label for="retention_<?php echo esc_attr( $t ); ?>"><?php echo esc_html( $labels[ $t ]['label'] ?? $t ); ?></label></th>
 						<td><input type="number" min="0" max="3650" id="retention_<?php echo esc_attr( $t ); ?>" name="<?php echo esc_attr( $name ); ?>[retention_<?php echo esc_attr( $t ); ?>]" value="<?php echo esc_attr( (string) $s[ 'retention_' . $t ] ); ?>" class="small-text">
 						<?php if ( 'newsletter' === $t ) : ?><span class="description">Onbevestigde en uitgeschreven inschrijvingen worden altijd na 30 dagen verwijderd.</span><?php endif; ?>

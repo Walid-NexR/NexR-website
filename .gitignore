@@ -39,6 +39,7 @@ local-site.json
 /conf/
 /logs/
 LOKALE-BEHEERDER-LOGIN.txt
+PORTAAL-TESTACCOUNTS.txt
 
 # --- Geheimen en configuratie -------------------------------------------------
 .env
