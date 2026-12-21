@@ -131,3 +131,83 @@
 	.nx-portal__nav::-webkit-scrollbar { display: none; }
 	.nx-portal__nav a { flex: 0 0 auto; }
 }
+
+/* Trainingen: kaarten */
+.nx-portal__trainings { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem; }
+.nx-tcard { display: flex; flex-direction: column; padding: clamp(1.25rem, 2.5vw, 1.75rem); background: #fff; border: 1px solid var(--pp-line); border-radius: var(--nx-radius, 18px); box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.nx-tcard--contact { background: var(--nx-black, #000); color: #fff; border-color: var(--nx-black, #000); }
+.nx-tcard__top { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .9rem; }
+.nx-tcard__badge { padding: .25rem .7rem; border-radius: 999px; background: var(--nx-pink-soft, #FCE7F2); color: var(--nx-pink-dark, #B80A66); font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.nx-tcard__badge.is-free { background: #E7F6EE; color: #11603A; }
+.nx-tcard--contact .nx-tcard__badge { background: rgba(255,255,255,.14); color: #fff; }
+.nx-tcard__dur { color: var(--nx-grey-dark, #404040); font-size: .88rem; font-weight: 600; }
+.nx-tcard--contact .nx-tcard__dur { color: rgba(255,255,255,.75); }
+.nx-tcard__title { margin: 0 0 .5rem !important; font-size: clamp(1.35rem, 2.2vw, 1.6rem) !important; letter-spacing: -.01em; }
+.nx-tcard__text { margin: 0 0 1.1rem !important; color: var(--nx-grey-dark, #404040); }
+.nx-tcard--contact .nx-tcard__text { color: rgba(255,255,255,.85); }
+.nx-tcard__dates { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--pp-line); }
+.nx-tcard--contact .nx-tcard__dates { border-top-color: rgba(255,255,255,.2); }
+.nx-tcard__label { margin: 0 0 .6rem !important; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--nx-grey-dark, #404040); }
+.nx-tcard--contact .nx-tcard__label { color: #FF4FA8; }
+.nx-tcard__none { margin: 0 !important; }
+.nx-tcard__list { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.nx-tcard__list li { display: flex; align-items: center; gap: .8rem; }
+.nx-tcard__list strong { display: block; font-size: .95rem; }
+.nx-tcard__list small { display: block; color: var(--nx-grey-dark, #404040); font-size: .85rem; }
+.nx-tcard__cal, .nx-dlg__cal { flex: 0 0 auto; display: grid; place-items: center; align-content: center; width: 3rem; height: 3rem; border-radius: 10px; background: var(--pp-soft); font-size: .68rem; font-weight: 700; text-transform: uppercase; line-height: 1; }
+.nx-tcard__cal b, .nx-dlg__cal b { display: block; margin-bottom: .1rem; font-size: 1.15rem; font-weight: 800; }
+.nx-tcard__foot { margin-top: 1.25rem; }
+.nx-tcard__foot .nx-btn { width: 100%; justify-content: center; }
+.nx-tcard--contact .nx-portal__more summary { color: #fff; }
+
+/* Trainingen: aanmeldvenster */
+.nx-dlg { width: min(560px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: var(--nx-radius, 18px); color: var(--nx-ink, #111); box-shadow: 0 24px 64px -16px rgba(0,0,0,.45); font-family: var(--nx-font, system-ui, sans-serif); }
+.nx-dlg::backdrop { background: rgba(0,0,0,.55); backdrop-filter: blur(2px); }
+.nx-dlg[open] { display: flex; }
+.nx-dlg__form { display: flex; flex-direction: column; width: 100%; max-height: calc(100dvh - 2rem); }
+.nx-dlg__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.4rem 1.5rem 1rem; border-bottom: 1px solid var(--nx-grey-line, #D5D5D5); }
+.nx-dlg__eyebrow { margin: 0 0 .25rem; color: var(--nx-pink-dark, #B80A66); font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.nx-dlg__title { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+.nx-dlg__meta { margin: .3rem 0 0; color: var(--nx-grey-dark, #404040); font-size: .9rem; }
+.nx-dlg__close { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 999px; background: var(--nx-grey-soft, #F0F0F0); color: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.nx-dlg__close:hover, .nx-dlg__close:focus-visible { background: var(--nx-pink-soft, #FCE7F2); outline: 3px solid var(--nx-pink, #E00D7C); outline-offset: 1px; }
+.nx-dlg__body { flex: 1 1 auto; overflow-y: auto; padding: 1.25rem 1.5rem; }
+.nx-dlg__body > p { margin: 0 0 1rem; }
+.nx-dlg__set { margin: 0 0 1.25rem; padding: 0; border: 0; min-width: 0; }
+.nx-dlg__set legend { margin-bottom: .6rem; padding: 0; font-weight: 800; font-size: 1rem; }
+.nx-dlg__dates { display: grid; gap: .5rem; }
+.nx-dlg__date { position: relative; display: flex; align-items: center; gap: .85rem; padding: .7rem .9rem; border: 1.5px solid var(--nx-grey-line, #D5D5D5); border-radius: 12px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.nx-dlg__date input { position: absolute; opacity: 0; pointer-events: none; }
+.nx-dlg__date:hover { border-color: #8a8a8a; }
+.nx-dlg__date:has(input:checked) { border-color: var(--nx-pink, #E00D7C); box-shadow: inset 0 0 0 1px var(--nx-pink, #E00D7C); background: #FFF8FB; }
+.nx-dlg__date:has(input:checked) .nx-dlg__cal { background: var(--nx-pink, #E00D7C); color: #fff; }
+.nx-dlg__date:has(input:focus-visible) { outline: 3px solid var(--nx-pink, #E00D7C); outline-offset: 2px; }
+.nx-dlg__when { flex: 1 1 auto; }
+.nx-dlg__when strong { display: block; }
+.nx-dlg__when small { display: block; color: var(--nx-grey-dark, #404040); font-size: .85rem; }
+.nx-dlg__check { flex: 0 0 auto; width: 1.25rem; height: 1.25rem; border: 2px solid #8a8a8a; border-radius: 50%; }
+.nx-dlg__date:has(input:checked) .nx-dlg__check { border-color: var(--nx-pink, #E00D7C); background: radial-gradient(circle, var(--nx-pink, #E00D7C) 0 45%, #fff 50%); }
+.nx-dlg__stepper { display: inline-flex; align-items: center; gap: .4rem; margin-bottom: .9rem; }
+.nx-dlg__stepper button { width: 2.5rem; height: 2.5rem; border: 1.5px solid #8a8a8a; border-radius: 999px; background: #fff; font-size: 1.25rem; line-height: 1; cursor: pointer; }
+.nx-dlg__stepper button:hover, .nx-dlg__stepper button:focus-visible { border-color: var(--nx-pink, #E00D7C); outline: 2px solid var(--nx-pink, #E00D7C); outline-offset: 1px; }
+.nx-dlg__stepper input { width: 3.5rem; height: 2.5rem; border: 1.5px solid #8a8a8a; border-radius: 10px; text-align: center; font: inherit; font-weight: 700; -moz-appearance: textfield; }
+.nx-dlg__stepper input::-webkit-outer-spin-button, .nx-dlg__stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.nx-dlg__stepper input:focus-visible { outline: 3px solid var(--nx-pink, #E00D7C); outline-offset: 1px; }
+.nx-dlg__unit { margin-left: .25rem; color: var(--nx-grey-dark, #404040); }
+.nx-dlg__names { margin-bottom: 0; }
+.nx-dlg__opt { color: var(--nx-grey-dark, #404040); font-weight: 500; }
+.nx-dlg__extra { margin: 0 0 1rem; }
+.nx-dlg__extra summary { cursor: pointer; font-weight: 700; color: var(--nx-ink, #111); text-decoration: underline; text-decoration-color: var(--nx-pink, #E00D7C); text-underline-offset: 4px; }
+.nx-dlg__extra[open] summary { margin-bottom: .6rem; }
+.nx-dlg__who { margin: 0 !important; padding: .75rem .9rem; border-radius: 10px; background: var(--nx-grey-soft, #F0F0F0); font-size: .88rem; color: var(--nx-grey-dark, #404040); }
+.nx-dlg__foot { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .6rem; padding: 1rem 1.5rem 1.25rem; border-top: 1px solid var(--nx-grey-line, #D5D5D5); background: #fff; }
+.nx-dlg textarea { width: 100%; padding: .7rem .85rem; border: 1.5px solid #8a8a8a; border-radius: 10px; font: inherit; }
+.nx-dlg textarea:focus-visible { outline: 3px solid var(--nx-pink, #E00D7C); outline-offset: 1px; border-color: #111; }
+/* Zonder JavaScript: het formulier gewoon onder de kaarten tonen. */
+html:not(.nx-js) .nx-dlg { position: static; display: block; width: auto; margin: 1rem 0; box-shadow: none; border: 1px solid var(--nx-grey-line, #D5D5D5); }
+html:not(.nx-js) .nx-dlg [data-nx-close] { display: none; }
+@media (max-width: 600px) {
+	.nx-dlg { width: 100vw; max-width: 100vw; max-height: 100dvh; margin: auto 0 0; border-radius: 18px 18px 0 0; }
+	.nx-dlg__form { max-height: 92dvh; }
+	.nx-dlg__foot .nx-btn { flex: 1 1 auto; justify-content: center; }
+}

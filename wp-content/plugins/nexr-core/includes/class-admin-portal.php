@@ -38,6 +38,13 @@ class Nexr_Admin_Portal {
 		add_action( 'add_meta_boxes_post', [ __CLASS__, 'cta_box' ] );
 		add_action( 'save_post_post', [ __CLASS__, 'save_cta' ] );
 		add_action( 'admin_bar_menu', [ __CLASS__, 'admin_bar' ], 31 );
+		// Het standaard WordPress-dashboard opent in de eenvoudige weergave de NexR-startpagina.
+		add_action( 'load-index.php', static function () {
+			if ( self::simple_mode() && current_user_can( Nexr_Post_Types::CAP ) ) {
+				wp_safe_redirect( self::url() );
+				exit;
+			}
+		} );
 	}
 
 	/* ---------------------------------------------------------------------

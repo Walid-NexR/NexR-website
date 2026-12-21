@@ -670,7 +670,7 @@ class Nexr_Portal {
 		do_action( 'nexr/submission_created', $sub_id, $what, $fields );
 
 		if ( ! empty( $interest ) ) {
-			self::back( 'interest', 'ok', 'training-' . $interest );
+			self::back( 'interest', 'ok', 'trainingen' );
 		}
 		self::back( $what, 'ok', 'training' === $what ? 'trainingen' : ( 'merch' === $what ? 'merch' : 'contact' ) );
 	}
@@ -770,8 +770,8 @@ class Nexr_Portal {
 
 			<section class="nx-portal__section" id="trainingen" aria-labelledby="nx-p-trainingen">
 				<h2 id="nx-p-trainingen">Trainingen</h2>
-				<p class="nx-portal__intro">Meld jezelf of je collega's aan. Je krijgt een bevestiging per e-mail.</p>
-				<?php echo self::notice( 'training' ); // phpcs:ignore ?>
+				<p class="nx-portal__intro">Meld jezelf of je collega's aan voor een training over The Predictive Index®. Je krijgt een bevestiging per e-mail.</p>
+				<?php echo self::notice( 'training' ) . self::notice( 'interest' ); // phpcs:ignore ?>
 				<?php echo self::render_trainings(); // phpcs:ignore ?>
 			</section>
 
@@ -951,50 +951,134 @@ class Nexr_Portal {
 		return $out . '</ol>';
 	}
 
+	/** Komende data als losse onderdelen, voor de weergave. */
+	public static function session_parts( int $training_id ): array {
+		$out = [];
+		foreach ( preg_split( '/\R/', (string) get_post_meta( $training_id, 'nexr_sessions', true ) ) as $line ) {
+			$parts = array_map( 'trim', explode( '|', $line ) );
+			if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $parts[0] ?? '' ) || strtotime( $parts[0] . ' 23:59' ) < time() ) {
+				continue;
+			}
+			$ts = strtotime( $parts[0] . ' 12:00' );
+			$out[ md5( $line ) ] = [
+				'day'     => wp_date( 'j', $ts ),
+				'month'   => wp_date( 'M', $ts ),
+				'weekday' => wp_date( 'l', $ts ),
+				'date'    => wp_date( 'j F Y', $ts ),
+				'time'    => $parts[1] ?? '',
+				'place'   => $parts[2] ?? '',
+			];
+		}
+		return $out;
+	}
+
 	private static function render_trainings(): string {
 		$trainings = self::trainings();
 		if ( ! $trainings ) {
 			return '<p class="nx-portal__empty">Er staan op dit moment geen trainingen open.</p>';
 		}
-		$out = '<div class="nx-portal__trainings">';
+		$user  = wp_get_current_user();
+		$out   = '<div class="nx-portal__trainings">';
+		$forms = '';
 		foreach ( $trainings as $t ) {
-			$sessions = self::sessions( $t->ID );
+			$sessions = self::session_parts( $t->ID );
 			$duration = (string) get_post_meta( $t->ID, 'nexr_duration', true );
 			$id       = 'training-' . $t->ID;
 			$mode     = (string) get_post_meta( $t->ID, 'nexr_mode', true ) ?: 'signup';
 			$price    = (string) get_post_meta( $t->ID, 'nexr_price_note', true );
-			$out     .= '<article class="nx-portal__training" id="' . esc_attr( $id ) . '" aria-labelledby="' . esc_attr( $id ) . '-t">'
-				. '<h3 id="' . esc_attr( $id ) . '-t">' . esc_html( get_the_title( $t ) ) . '</h3>'
-				. ( $duration || $price ? '<p class="nx-portal__meta">' . esc_html( implode( ' · ', array_filter( [ $duration, $price ] ) ) ) . '</p>' : '' )
-				. ( $t->post_excerpt ? '<p>' . esc_html( $t->post_excerpt ) . '</p>' : '' )
+			$title    = get_the_title( $t );
+			$free     = 0 === strcasecmp( $price, 'gratis' );
+			$dlg      = $id . '-dialog';
+
+			// Kaart.
+			$out .= '<article class="nx-tcard' . ( 'contact' === $mode ? ' nx-tcard--contact' : '' ) . '" id="' . esc_attr( $id ) . '" aria-labelledby="' . esc_attr( $id ) . '-t">'
+				. '<div class="nx-tcard__top">'
+				. ( $price ? '<span class="nx-tcard__badge' . ( $free ? ' is-free' : '' ) . '">' . esc_html( $price ) . '</span>' : '' )
+				. ( $duration ? '<span class="nx-tcard__dur">' . esc_html( $duration ) . '</span>' : '' )
+				. '</div>'
+				. '<h3 class="nx-tcard__title" id="' . esc_attr( $id ) . '-t">' . esc_html( $title ) . '</h3>'
+				. ( $t->post_excerpt ? '<p class="nx-tcard__text">' . esc_html( $t->post_excerpt ) . '</p>' : '' )
 				. ( trim( $t->post_content ) ? '<details class="nx-portal__more"><summary>Meer over deze training</summary>' . wp_kses_post( wpautop( $t->post_content ) ) . '</details>' : '' );
+
 			if ( 'contact' === $mode ) {
-				$out .= ( 'interest' === explode( '.', sanitize_text_field( wp_unslash( $_GET['nx_p'] ?? '' ) ) )[0] ? self::notice( 'interest' ) : '' )
-					. '<form class="nx-portal__form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . self::hidden( 'portal_question' )
-					. '<input type="hidden" name="interesse" value="' . (int) $t->ID . '">'
-					. '<p class="nx-portal__field"><label for="' . esc_attr( $id ) . '-vraag">Vraag of opmerking (optioneel)</label><textarea id="' . esc_attr( $id ) . '-vraag" name="bericht" rows="3" maxlength="3000" placeholder="Bijv. met hoeveel mensen, of wanneer het jullie uitkomt"></textarea></p>'
-					. '<button type="submit" class="nx-btn nx-btn--primary">Neem contact met me op</button></form></article>';
+				$out .= '<div class="nx-tcard__dates"><p class="nx-tcard__label">Data</p><p class="nx-tcard__none">In overleg, op een moment dat jullie uitkomt.</p></div>';
+			} elseif ( $sessions ) {
+				$out .= '<div class="nx-tcard__dates"><p class="nx-tcard__label">Eerstvolgende data</p><ul class="nx-tcard__list" role="list">';
+				foreach ( array_slice( $sessions, 0, 3 ) as $s ) {
+					$out .= '<li><span class="nx-tcard__cal" aria-hidden="true"><b>' . esc_html( $s['day'] ) . '</b>' . esc_html( $s['month'] ) . '</span><span><strong>' . esc_html( ucfirst( $s['weekday'] ) . ' ' . $s['date'] ) . '</strong><small>' . esc_html( implode( ' · ', array_filter( [ $s['time'], $s['place'] ] ) ) ) . '</small></span></li>';
+				}
+				$out .= '</ul></div>';
+			} else {
+				$out .= '<div class="nx-tcard__dates"><p class="nx-tcard__label">Data</p><p class="nx-tcard__none">Nog geen nieuwe data gepland.</p></div>';
+			}
+
+			$button = 'contact' === $mode || ! $sessions ? 'Interesse doorgeven' : 'Aanmelden';
+			$out   .= '<div class="nx-tcard__foot"><button type="button" class="nx-btn nx-btn--primary" data-nx-open="' . esc_attr( $dlg ) . '" aria-haspopup="dialog">' . esc_html( $button ) . '<span class="screen-reader-text"> voor ' . esc_html( $title ) . '</span></button></div></article>';
+
+			// Formulier in een venster.
+			$head = '<header class="nx-dlg__head"><div><p class="nx-dlg__eyebrow">' . esc_html( $button ) . '</p><h2 class="nx-dlg__title" id="' . esc_attr( $dlg ) . '-t">' . esc_html( $title ) . '</h2>'
+				. ( $duration || $price ? '<p class="nx-dlg__meta">' . esc_html( implode( ' · ', array_filter( [ $duration, $price ] ) ) ) . '</p>' : '' )
+				. '</div><button type="button" class="nx-dlg__close" data-nx-close aria-label="Sluiten">&times;</button></header>';
+			$who  = '<p class="nx-dlg__who">Je meldt je aan als <strong>' . esc_html( $user->display_name ) . '</strong>' . ( get_user_meta( $user->ID, 'nexr_org', true ) ? ' (' . esc_html( (string) get_user_meta( $user->ID, 'nexr_org', true ) ) . ')' : '' ) . '. De bevestiging gaat naar ' . esc_html( $user->user_email ) . '.</p>';
+
+			if ( 'contact' === $mode || ! $sessions ) {
+				$forms .= '<dialog class="nx-dlg" id="' . esc_attr( $dlg ) . '" aria-labelledby="' . esc_attr( $dlg ) . '-t"><form class="nx-dlg__form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . self::hidden( 'portal_question' )
+					. '<input type="hidden" name="interesse" value="' . (int) $t->ID . '">' . $head
+					. '<div class="nx-dlg__body"><p>' . ( 'contact' === $mode ? 'Geef je interesse door. We nemen contact met je op om de mogelijkheden, de planning en de kosten te bespreken.' : 'Er zijn nog geen nieuwe data. Geef je interesse door, dan laten we het je weten zodra er een datum is.' ) . '</p>'
+					. '<p class="nx-portal__field"><label for="' . esc_attr( $dlg ) . '-msg">Wil je iets meegeven? <span class="nx-dlg__opt">(optioneel)</span></label><textarea id="' . esc_attr( $dlg ) . '-msg" name="bericht" rows="3" maxlength="3000" placeholder="Bijv. met hoeveel mensen, of welke periode jullie uitkomt"></textarea></p>'
+					. $who . '</div>'
+					. '<footer class="nx-dlg__foot"><button type="button" class="nx-btn nx-btn--ghost" data-nx-close>Annuleren</button><button type="submit" class="nx-btn nx-btn--primary">Interesse versturen</button></footer></form></dialog>';
 				continue;
 			}
-			if ( ! $sessions ) {
-				$out .= '<p class="nx-portal__empty">Er zijn nog geen nieuwe data. <a href="#contact">Laat ons weten</a> dat je interesse hebt.</p></article>';
-				continue;
+
+			$opts = '';
+			foreach ( $sessions as $key => $s ) {
+				$opts .= '<label class="nx-dlg__date"><input type="radio" name="sessie" value="' . esc_attr( $key ) . '" required>'
+					. '<span class="nx-dlg__cal" aria-hidden="true"><b>' . esc_html( $s['day'] ) . '</b>' . esc_html( $s['month'] ) . '</span>'
+					. '<span class="nx-dlg__when"><strong>' . esc_html( ucfirst( $s['weekday'] ) . ' ' . $s['date'] ) . '</strong><small>' . esc_html( implode( ' · ', array_filter( [ $s['time'], $s['place'] ] ) ) ) . '</small></span>'
+					. '<span class="nx-dlg__check" aria-hidden="true"></span></label>';
 			}
-			$out .= '<form class="nx-portal__form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . self::hidden( 'training' )
-				. '<input type="hidden" name="training" value="' . (int) $t->ID . '">'
-				. '<fieldset class="nx-portal__field"><legend>Kies een datum <span aria-hidden="true">*</span></legend>';
-			$first = true;
-			foreach ( $sessions as $key => $label ) {
-				$out  .= '<label class="nx-portal__choice"><input type="radio" name="sessie" value="' . esc_attr( $key ) . '"' . ( $first ? ' required' : '' ) . '> <span>' . esc_html( $label ) . '</span></label>';
-				$first = false;
-			}
-			$out .= '</fieldset>'
-				. '<p class="nx-portal__field nx-portal__field--small"><label for="' . esc_attr( $id ) . '-n">Aantal deelnemers</label><input type="number" id="' . esc_attr( $id ) . '-n" name="deelnemers" min="1" max="20" value="1" inputmode="numeric"></p>'
-				. '<p class="nx-portal__field"><label for="' . esc_attr( $id ) . '-namen">Namen van de deelnemers</label><textarea id="' . esc_attr( $id ) . '-namen" name="namen" rows="2" maxlength="2000"></textarea></p>'
-				. '<p class="nx-portal__field"><label for="' . esc_attr( $id ) . '-opm">Opmerking</label><textarea id="' . esc_attr( $id ) . '-opm" name="opmerking" rows="2" maxlength="2000"></textarea></p>'
-				. '<button type="submit" class="nx-btn nx-btn--primary">Aanmelden voor ' . esc_html( get_the_title( $t ) ) . '</button></form></article>';
+			$forms .= '<dialog class="nx-dlg" id="' . esc_attr( $dlg ) . '" aria-labelledby="' . esc_attr( $dlg ) . '-t"><form class="nx-dlg__form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . self::hidden( 'training' )
+				. '<input type="hidden" name="training" value="' . (int) $t->ID . '">' . $head
+				. '<div class="nx-dlg__body">'
+				. '<fieldset class="nx-dlg__set"><legend>1. Kies een datum</legend><div class="nx-dlg__dates">' . $opts . '</div></fieldset>'
+				. '<fieldset class="nx-dlg__set"><legend>2. Met hoeveel personen?</legend><div class="nx-dlg__stepper"><button type="button" data-nx-step="-1" aria-label="Eén persoon minder">&minus;</button>'
+				. '<label class="screen-reader-text" for="' . esc_attr( $dlg ) . '-n">Aantal deelnemers</label><input type="number" id="' . esc_attr( $dlg ) . '-n" name="deelnemers" min="1" max="20" value="1" inputmode="numeric">'
+				. '<button type="button" data-nx-step="1" aria-label="Eén persoon meer">+</button><span class="nx-dlg__unit">deelnemer(s)</span></div>'
+				. '<p class="nx-portal__field nx-dlg__names"><label for="' . esc_attr( $dlg ) . '-namen">Namen van de deelnemers <span class="nx-dlg__opt">(optioneel)</span></label><textarea id="' . esc_attr( $dlg ) . '-namen" name="namen" rows="2" maxlength="2000" placeholder="Eén naam per regel"></textarea></p></fieldset>'
+				. '<details class="nx-dlg__extra"><summary>Opmerking toevoegen</summary><p class="nx-portal__field"><label class="screen-reader-text" for="' . esc_attr( $dlg ) . '-opm">Opmerking</label><textarea id="' . esc_attr( $dlg ) . '-opm" name="opmerking" rows="2" maxlength="2000" placeholder="Bijv. dieetwensen of toegankelijkheid"></textarea></p></details>'
+				. $who . '</div>'
+				. '<footer class="nx-dlg__foot"><button type="button" class="nx-btn nx-btn--ghost" data-nx-close>Annuleren</button><button type="submit" class="nx-btn nx-btn--primary">Aanmelding versturen</button></footer></form></dialog>';
 		}
-		return $out . '</div>';
+		$out .= '</div>' . $forms;
+		$out .= <<<'JS'
+<script>
+(function () {
+	if (window.nxPortalDialogs) { return; }
+	window.nxPortalDialogs = true;
+	var last = null;
+	document.addEventListener('click', function (e) {
+		var open = e.target.closest('[data-nx-open]');
+		if (open) {
+			var d = document.getElementById(open.getAttribute('data-nx-open'));
+			if (d && d.showModal) { last = open; d.showModal(); var f = d.querySelector('input[type=radio], textarea'); if (f) { f.focus(); } e.preventDefault(); }
+			return;
+		}
+		var close = e.target.closest('[data-nx-close]');
+		if (close) { var dc = close.closest('dialog'); if (dc) { dc.close(); } return; }
+		if (e.target.matches && e.target.matches('dialog.nx-dlg')) { e.target.close(); } // klik naast het venster
+		var step = e.target.closest('[data-nx-step]');
+		if (step) {
+			var input = step.parentNode.querySelector('input[type=number]');
+			var v = Math.min(20, Math.max(1, (parseInt(input.value, 10) || 1) + parseInt(step.getAttribute('data-nx-step'), 10)));
+			input.value = v;
+		}
+	});
+	document.addEventListener('close', function (e) { if (e.target.matches && e.target.matches('dialog.nx-dlg') && last) { last.focus(); } }, true);
+})();
+</script>
+JS;
+		return $out;
 	}
 
 	private static function render_merch(): string {
