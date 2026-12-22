@@ -2,7 +2,7 @@
     "title": "The Predictive Index",
     "slug": "the-predictive-index",
     "status": "publish",
-    "modified": "2026-12-21 15:11:27",
+    "modified": "2026-12-22 13:18:03",
     "template": "elementor_header_footer",
     "page_settings": {
         "hide_title": "yes"
@@ -12,7 +12,6 @@
             "id": "7192929",
             "elType": "container",
             "settings": {
-                "content_width": "boxed",
                 "css_classes": "nx-section nx-section--dark nx-page-head nx-split nx-pi-hero",
                 "html_tag": "section"
             },
@@ -41,8 +40,7 @@
                             "elType": "widget",
                             "settings": {
                                 "title": "Wat als jouw inzicht in talent en vermogen <em>tot 8 keer beter</em> is?",
-                                "header_size": "h1",
-                                "_css_classes": ""
+                                "header_size": "h1"
                             },
                             "elements": [],
                             "widgetType": "heading"
@@ -51,8 +49,7 @@
                             "id": "e30fe7b",
                             "elType": "widget",
                             "settings": {
-                                "editor": "<p class=\"nx-pi-q\">Hoe wordt jouw organisatie succesvoller? En hoe voorkom je verzuim en verloop?</p>",
-                                "_css_classes": ""
+                                "editor": "<p class=\"nx-pi-q\">Hoe wordt jouw organisatie succesvoller? En hoe voorkom je verzuim en verloop?</p>"
                             },
                             "elements": [],
                             "widgetType": "text-editor"
@@ -86,7 +83,7 @@
                                     "settings": {
                                         "text": "Bekijk een voorbeeld",
                                         "link": {
-                                            "url": "#voorbeeld",
+                                            "url": "#werving",
                                             "is_external": "",
                                             "nofollow": ""
                                         },
@@ -96,10 +93,10 @@
                                     "widgetType": "button"
                                 }
                             ],
-                            "isInner": false
+                            "isInner": true
                         }
                     ],
-                    "isInner": false
+                    "isInner": true
                 },
                 {
                     "id": "401838d",
@@ -117,14 +114,13 @@
                                     "id": 9,
                                     "url": "http://nexr.local/wp-content/uploads/2026/12/nexr-pi-event-zaal.jpg"
                                 },
-                                "image_size": "large",
                                 "_css_classes": "nx-img-rounded nx-img-wide"
                             },
                             "elements": [],
                             "widgetType": "image"
                         }
                     ],
-                    "isInner": false
+                    "isInner": true
                 }
             ],
             "isInner": false
@@ -133,7 +129,6 @@
             "id": "c1a63e5",
             "elType": "container",
             "settings": {
-                "content_width": "boxed",
                 "css_classes": "nx-section nx-section--soft nx-pi-intro",
                 "html_tag": "section"
             },
@@ -142,7 +137,7 @@
                     "id": "e6efa7a",
                     "elType": "widget",
                     "settings": {
-                        "html": "<div class=\"nx-pi-intro__grid\"><div><p class=\"nx-eyebrow\">Voor wie nieuw is</p><h2>Wat is The Predictive Index?</h2><p class=\"nx-pi-intro__lead\">The Predictive Index® is een tool voor talentmanagement.</p><p class=\"nx-pi-intro__text\">Met de assessments krijg je data. Die helpt je bij beslissingen over werving en selectie, talentontwikkeling, leiderschap en teams.</p><p class=\"nx-pi-intro__research\">Internationaal wetenschappelijk onderzocht op:</p><ul class=\"nx-tags\"><li>Betrouwbaarheid</li><li>Validiteit</li><li>Toegankelijkheid</li><li>Eerlijkheid</li></ul></div><div class=\"nx-pi-intro__stats\"><p class=\"nx-pi-intro__stats-title\" aria-hidden=\"true\">The Predictive Index® in cijfers</p><dl class=\"nx-stats\" aria-label=\"The Predictive Index in cijfers\"><div class=\"nx-stat\"><dt class=\"nx-stat__label\">klanten</dt><dd class=\"nx-stat__num\"><span class=\"nx-stat__value\" data-count=\"10000\" data-suffix=\"+\" aria-hidden=\"true\">10.000+</span><span class=\"screen-reader-text\">10.000+</span></dd></div><div class=\"nx-stat\"><dt class=\"nx-stat__label\">assessments</dt><dd class=\"nx-stat__num\"><span class=\"nx-stat__value\" data-count=\"2500000\" data-suffix=\"+\" aria-hidden=\"true\">2.500.000+</span><span class=\"screen-reader-text\">2.500.000+</span></dd></div></dl></div></div><div class=\"nx-pi-intro__results\"><h3>Wat The Predictive Index® je oplevert</h3><ul class=\"nx-features\"><li class=\"nx-feature\"><span class=\"nx-feature__num\" aria-hidden=\"true\">01</span><h3>Minder verzuim en verloop</h3><p>Krijg eerder zicht op wat mensen nodig hebben om goed te werken en zich te ontwikkelen.</p></li><li class=\"nx-feature\"><span class=\"nx-feature__num\" aria-hidden=\"true\">02</span><h3>Werving en selectie</h3><p>Vergelijk wat een functie vraagt met wat een kandidaat meebrengt.</p></li><li class=\"nx-feature\"><span class=\"nx-feature__num\" aria-hidden=\"true\">03</span><h3>Talentontwikkeling</h3><p>Begrijp talenten en maak gerichte ontwikkeling makkelijker.</p></li><li class=\"nx-feature\"><span class=\"nx-feature__num\" aria-hidden=\"true\">04</span><h3>Teamontwikkeling</h3><p>Zie hoe mensen samenwerken en waar een team elkaar kan versterken.</p></li></ul></div>"
+                        "html": "<div class=\"nx-pi-intro__grid\"><div><p class=\"nx-eyebrow\">Voor wie nieuw is</p><h2>Wat is The Predictive Index?</h2><p class=\"nx-pi-intro__lead\">The Predictive Index® is een tool voor talentmanagement.</p><p class=\"nx-pi-intro__text\">Meten geeft inzicht. Ontwikkelen geeft impact. Met The Predictive Index®  doe je allebei, zonder blijf je gokken.</p><p class=\"nx-pi-intro__research\">Internationaal wetenschappelijk onderzocht op:</p><ul class=\"nx-tags\"><li>Betrouwbaarheid</li><li>Validiteit</li><li>Toegankelijkheid</li><li>Eerlijkheid</li></ul></div><div class=\"nx-pi-intro__stats\"><p class=\"nx-pi-intro__stats-title\" aria-hidden=\"true\">The Predictive Index® in cijfers</p><dl class=\"nx-stats\" aria-label=\"The Predictive Index in cijfers\"><div class=\"nx-stat\"><dt class=\"nx-stat__label\">klanten</dt><dd class=\"nx-stat__num\"><span class=\"nx-stat__value\" data-count=\"10000\" data-suffix=\"+\" aria-hidden=\"true\">10.000+</span><span class=\"screen-reader-text\">10.000+</span></dd></div><div class=\"nx-stat\"><dt class=\"nx-stat__label\">assessments</dt><dd class=\"nx-stat__num\"><span class=\"nx-stat__value\" data-count=\"2500000\" data-suffix=\"+\" aria-hidden=\"true\">2.500.000+</span><span class=\"screen-reader-text\">2.500.000+</span></dd></div></dl></div></div><div class=\"nx-pi-intro__results\"><h3>Wat The Predictive Index® je oplevert</h3><ul class=\"nx-features\"><li class=\"nx-feature\"><span class=\"nx-feature__num\" aria-hidden=\"true\">01</span><h3>Minder verzuim en verloop</h3><p>Krijg eerder zicht op wat mensen nodig hebben om goed te werken en zich te ontwikkelen.</p></li><li class=\"nx-feature\"><span class=\"nx-feature__num\" aria-hidden=\"true\">02</span><h3>Werving en selectie</h3><p>Vergelijk wat een functie vraagt met wat een kandidaat meebrengt.</p></li><li class=\"nx-feature\"><span class=\"nx-feature__num\" aria-hidden=\"true\">03</span><h3>Talentontwikkeling</h3><p>Begrijp talenten en maak gerichte ontwikkeling makkelijker.</p></li><li class=\"nx-feature\"><span class=\"nx-feature__num\" aria-hidden=\"true\">04</span><h3>Teamontwikkeling</h3><p>Zie hoe mensen samenwerken en waar een team elkaar kan versterken.</p></li></ul></div>"
                     },
                     "elements": [],
                     "widgetType": "html"
@@ -151,28 +146,30 @@
             "isInner": false
         },
         {
-            "id": "ae9726e",
+            "id": "f25cc87",
             "elType": "container",
+            "isInner": false,
             "settings": {
                 "content_width": "boxed",
-                "css_classes": "nx-section",
+                "css_classes": "nx-section nx-section--dark nx-pi-hire",
                 "html_tag": "section",
-                "_element_id": "voorbeeld"
+                "_element_id": "werving"
             },
             "elements": [
                 {
-                    "id": "830742e",
+                    "id": "81f8416",
                     "elType": "container",
                     "settings": {
                         "content_width": "full",
                         "css_classes": "nx-narrow"
                     },
+                    "isInner": false,
                     "elements": [
                         {
-                            "id": "a6ef70f",
+                            "id": "1ab7f67",
                             "elType": "widget",
                             "settings": {
-                                "title": "Zo ziet een resultaat eruit",
+                                "title": "Werving en selectie",
                                 "header_size": "p",
                                 "_css_classes": "nx-eyebrow-w"
                             },
@@ -180,10 +177,10 @@
                             "widgetType": "heading"
                         },
                         {
-                            "id": "5f2be04",
+                            "id": "5e16b04",
                             "elType": "widget",
                             "settings": {
-                                "title": "Klik zelf door een voorbeeld",
+                                "title": "Van functieprofiel tot de <em>juiste kandidaat</em>",
                                 "header_size": "h2",
                                 "_css_classes": ""
                             },
@@ -191,35 +188,32 @@
                             "widgetType": "heading"
                         },
                         {
-                            "id": "c12959c",
+                            "id": "34f2d2a",
                             "elType": "widget",
                             "settings": {
-                                "editor": "<p>Zo ziet een resultaat van The Predictive Index® eruit. Kies een onderdeel. Drie onderdelen zijn open. De andere laten we je graag zien in een kennismaking.</p>",
+                                "editor": "<p>Zo werkt werven met The Predictive Index®, stap voor stap. De schermen zijn nagebouwd, de gegevens fictief.</p>",
                                 "_css_classes": ""
                             },
                             "elements": [],
                             "widgetType": "text-editor"
                         }
-                    ],
-                    "isInner": false
+                    ]
                 },
                 {
-                    "id": "497c786",
+                    "id": "af40938",
                     "elType": "widget",
                     "settings": {
-                        "shortcode": "[nexr_pi_sim cta=\"http://nexr.local/contact/\"]"
+                        "shortcode": "[nexr_pi_hire cta=\"http://nexr.local/contact/\"]"
                     },
                     "elements": [],
                     "widgetType": "shortcode"
                 }
-            ],
-            "isInner": false
+            ]
         },
         {
             "id": "9a9bc7f",
             "elType": "container",
             "settings": {
-                "content_width": "boxed",
                 "css_classes": "nx-section nx-section--soft",
                 "html_tag": "section"
             },
@@ -247,15 +241,13 @@
                             "id": "d4a7a37",
                             "elType": "widget",
                             "settings": {
-                                "title": "Drie assessments, elk met een eigen doel",
-                                "header_size": "h2",
-                                "_css_classes": ""
+                                "title": "Drie assessments, elk met een eigen doel"
                             },
                             "elements": [],
                             "widgetType": "heading"
                         }
                     ],
-                    "isInner": false
+                    "isInner": true
                 },
                 {
                     "id": "3faa9e0",
@@ -278,8 +270,7 @@
                                     "elType": "widget",
                                     "settings": {
                                         "title": "Gedragsassessment",
-                                        "header_size": "h3",
-                                        "_css_classes": ""
+                                        "header_size": "h3"
                                     },
                                     "elements": [],
                                     "widgetType": "heading"
@@ -288,14 +279,13 @@
                                     "id": "eb378d5",
                                     "elType": "widget",
                                     "settings": {
-                                        "editor": "<p>Meet de eigenschappen van een medewerker. Dit geeft inzicht in kwaliteiten en valkuilen. Dat helpt bij zelfbewustzijn, goede communicatie en weerbaarheid.</p>",
-                                        "_css_classes": ""
+                                        "editor": "<p>Meet de eigenschappen van een medewerker. Dit geeft inzicht in kwaliteiten en valkuilen. Dat helpt bij zelfbewustzijn, goede communicatie en weerbaarheid.</p>"
                                     },
                                     "elements": [],
                                     "widgetType": "text-editor"
                                 }
                             ],
-                            "isInner": false
+                            "isInner": true
                         },
                         {
                             "id": "f143b00",
@@ -310,8 +300,7 @@
                                     "elType": "widget",
                                     "settings": {
                                         "title": "Cognitief Assessment",
-                                        "header_size": "h3",
-                                        "_css_classes": ""
+                                        "header_size": "h3"
                                     },
                                     "elements": [],
                                     "widgetType": "heading"
@@ -320,14 +309,13 @@
                                     "id": "9c60249",
                                     "elType": "widget",
                                     "settings": {
-                                        "editor": "<p>Meet hoe snel en juist iemand informatie verwerkt. Dat is belangrijk bij het oplossen van problemen en het nemen van doordachte beslissingen.</p>",
-                                        "_css_classes": ""
+                                        "editor": "<p>Meet hoe snel en juist iemand informatie verwerkt. Dat is belangrijk bij het oplossen van problemen en het nemen van doordachte beslissingen.</p>"
                                     },
                                     "elements": [],
                                     "widgetType": "text-editor"
                                 }
                             ],
-                            "isInner": false
+                            "isInner": true
                         },
                         {
                             "id": "9d76c08",
@@ -342,8 +330,7 @@
                                     "elType": "widget",
                                     "settings": {
                                         "title": "Job Assessment",
-                                        "header_size": "h3",
-                                        "_css_classes": ""
+                                        "header_size": "h3"
                                     },
                                     "elements": [],
                                     "widgetType": "heading"
@@ -352,26 +339,88 @@
                                     "id": "170b21d",
                                     "elType": "widget",
                                     "settings": {
-                                        "editor": "<p>Laat zien welk gedrag en vermogen nodig zijn voor succes in een functie. Zo leg je kandidaat en functie naast elkaar.</p>",
-                                        "_css_classes": ""
+                                        "editor": "<p>Laat zien welk gedrag en vermogen nodig zijn voor succes in een functie. Zo leg je kandidaat en functie naast elkaar.</p>"
                                     },
                                     "elements": [],
                                     "widgetType": "text-editor"
                                 }
                             ],
-                            "isInner": false
+                            "isInner": true
                         }
                     ],
-                    "isInner": false
+                    "isInner": true
                 }
             ],
             "isInner": false
         },
         {
+            "id": "ef2213e",
+            "elType": "container",
+            "isInner": false,
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "5f99909",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "isInner": false,
+                    "elements": [
+                        {
+                            "id": "0e595f2",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Verantwoord gebruik",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "cb1083c",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Kijk naar de hele mens",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "6e7d7ac",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>The Predictive Index® geeft je extra houvast, maar neemt de beslissing niet voor je. Je neemt een mens aan, niet alleen een profiel. Kijk daarom altijd naar het hele plaatje: hoofd, hart en aktetas.</p>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ]
+                },
+                {
+                    "id": "1f9a07c",
+                    "elType": "widget",
+                    "settings": {
+                        "shortcode": "[nexr_pi_whole]"
+                    },
+                    "elements": [],
+                    "widgetType": "shortcode"
+                }
+            ]
+        },
+        {
             "id": "2ddf64c",
             "elType": "container",
             "settings": {
-                "content_width": "boxed",
                 "css_classes": "nx-section nx-split",
                 "html_tag": "section"
             },
@@ -399,9 +448,7 @@
                             "id": "ddce7a2",
                             "elType": "widget",
                             "settings": {
-                                "title": "Meer dan een licentie",
-                                "header_size": "h2",
-                                "_css_classes": ""
+                                "title": "Meer dan een licentie"
                             },
                             "elements": [],
                             "widgetType": "heading"
@@ -410,8 +457,7 @@
                             "id": "ef01775",
                             "elType": "widget",
                             "settings": {
-                                "editor": "<p>The Predictive Index® is één van de bewezen methoden die wij voor onze klanten inzetten. NexR is Elite Associate partner van Humanostics en levert The Predictive Index®. We trainen jouw mensen in het gebruik en helpen je de inzichten te vertalen naar betere gesprekken, sterkere teams en scherpere keuzes.</p><p>We combineren The Predictive Index® met het NexR-model. Zo kijken we niet alleen naar individuen, maar ook naar hoe mensen, structuur, strategie en bedoeling met elkaar samenhangen.</p>",
-                                "_css_classes": ""
+                                "editor": "<p>The Predictive Index® is één van de bewezen methoden die wij voor onze klanten inzetten. NexR is Elite Associate partner van Humanostics en levert The Predictive Index®. We trainen jouw mensen in het gebruik en helpen je de inzichten te vertalen naar betere gesprekken, sterkere teams en scherpere keuzes.</p><p>We combineren The Predictive Index® met het NexR-model. Zo kijken we niet alleen naar individuen, maar ook naar hoe mensen, structuur, strategie en bedoeling met elkaar samenhangen.</p>"
                             },
                             "elements": [],
                             "widgetType": "text-editor"
@@ -431,7 +477,7 @@
                             "widgetType": "image"
                         }
                     ],
-                    "isInner": false
+                    "isInner": true
                 },
                 {
                     "id": "cd246ca",
@@ -446,8 +492,7 @@
                             "elType": "widget",
                             "settings": {
                                 "title": "Zo begin je",
-                                "header_size": "h3",
-                                "_css_classes": ""
+                                "header_size": "h3"
                             },
                             "elements": [],
                             "widgetType": "heading"
@@ -473,8 +518,7 @@
                                             "elType": "widget",
                                             "settings": {
                                                 "title": "Vul de vragenlijst in",
-                                                "header_size": "h3",
-                                                "_css_classes": ""
+                                                "header_size": "h3"
                                             },
                                             "elements": [],
                                             "widgetType": "heading"
@@ -483,14 +527,13 @@
                                             "id": "26626d6",
                                             "elType": "widget",
                                             "settings": {
-                                                "editor": "<p>Laat je gegevens achter en ga direct door naar de gedragsvragenlijst van The Predictive Index®.</p>",
-                                                "_css_classes": ""
+                                                "editor": "<p>Laat je gegevens achter en ga direct door naar de gedragsvragenlijst van The Predictive Index®.</p>"
                                             },
                                             "elements": [],
                                             "widgetType": "text-editor"
                                         }
                                     ],
-                                    "isInner": false
+                                    "isInner": true
                                 },
                                 {
                                     "id": "ac0fc7d",
@@ -505,8 +548,7 @@
                                             "elType": "widget",
                                             "settings": {
                                                 "title": "Bespreek de uitkomst",
-                                                "header_size": "h3",
-                                                "_css_classes": ""
+                                                "header_size": "h3"
                                             },
                                             "elements": [],
                                             "widgetType": "heading"
@@ -515,14 +557,13 @@
                                             "id": "a23949d",
                                             "elType": "widget",
                                             "settings": {
-                                                "editor": "<p>We nemen contact met je op en lichten je profiel toe.</p>",
-                                                "_css_classes": ""
+                                                "editor": "<p>We nemen contact met je op en lichten je profiel toe.</p>"
                                             },
                                             "elements": [],
                                             "widgetType": "text-editor"
                                         }
                                     ],
-                                    "isInner": false
+                                    "isInner": true
                                 },
                                 {
                                     "id": "b5181fb",
@@ -537,8 +578,7 @@
                                             "elType": "widget",
                                             "settings": {
                                                 "title": "Ontdek de mogelijkheden",
-                                                "header_size": "h3",
-                                                "_css_classes": ""
+                                                "header_size": "h3"
                                             },
                                             "elements": [],
                                             "widgetType": "heading"
@@ -547,17 +587,16 @@
                                             "id": "ee749e5",
                                             "elType": "widget",
                                             "settings": {
-                                                "editor": "<p>Samen kijken we wat The Predictive Index® voor jouw team of organisatie kan betekenen.</p>",
-                                                "_css_classes": ""
+                                                "editor": "<p>Samen kijken we wat The Predictive Index® voor jouw team of organisatie kan betekenen.</p>"
                                             },
                                             "elements": [],
                                             "widgetType": "text-editor"
                                         }
                                     ],
-                                    "isInner": false
+                                    "isInner": true
                                 }
                             ],
-                            "isInner": false
+                            "isInner": true
                         },
                         {
                             "id": "f53b312",
@@ -583,10 +622,10 @@
                                     "widgetType": "button"
                                 }
                             ],
-                            "isInner": false
+                            "isInner": true
                         }
                     ],
-                    "isInner": false
+                    "isInner": true
                 }
             ],
             "isInner": false
@@ -595,7 +634,6 @@
             "id": "4eb2b33",
             "elType": "container",
             "settings": {
-                "content_width": "boxed",
                 "css_classes": "nx-section nx-section--soft",
                 "html_tag": "section"
             },
@@ -623,15 +661,13 @@
                             "id": "de5414e",
                             "elType": "widget",
                             "settings": {
-                                "title": "Zo gebruiken organisaties The Predictive Index®",
-                                "header_size": "h2",
-                                "_css_classes": ""
+                                "title": "Zo gebruiken organisaties The Predictive Index®"
                             },
                             "elements": [],
                             "widgetType": "heading"
                         }
                     ],
-                    "isInner": false
+                    "isInner": true
                 },
                 {
                     "id": "dac3f50",
@@ -649,7 +685,6 @@
             "id": "3d66f27",
             "elType": "container",
             "settings": {
-                "content_width": "boxed",
                 "css_classes": "nx-section",
                 "html_tag": "section"
             },
@@ -677,9 +712,7 @@
                             "id": "7aa0730",
                             "elType": "widget",
                             "settings": {
-                                "title": "Vragen over The Predictive Index®",
-                                "header_size": "h2",
-                                "_css_classes": ""
+                                "title": "Vragen over The Predictive Index®"
                             },
                             "elements": [],
                             "widgetType": "heading"
@@ -718,7 +751,7 @@
                             "widgetType": "text-editor"
                         }
                     ],
-                    "isInner": false
+                    "isInner": true
                 }
             ],
             "isInner": false
@@ -727,7 +760,6 @@
             "id": "4dff26b",
             "elType": "container",
             "settings": {
-                "content_width": "boxed",
                 "css_classes": "nx-section nx-section--pink nx-split",
                 "html_tag": "section"
             },
@@ -755,9 +787,7 @@
                             "id": "440280a",
                             "elType": "widget",
                             "settings": {
-                                "title": "The Predictive Index® in het kort",
-                                "header_size": "h2",
-                                "_css_classes": ""
+                                "title": "The Predictive Index® in het kort"
                             },
                             "elements": [],
                             "widgetType": "heading"
@@ -766,14 +796,13 @@
                             "id": "f1ea749",
                             "elType": "widget",
                             "settings": {
-                                "editor": "<p>Alles over de assessments en de toepassingen op een rij, met ervaringen van gebruikers. Je ontvangt een persoonlijke downloadlink per e-mail.</p>",
-                                "_css_classes": ""
+                                "editor": "<p>Alles over de assessments en de toepassingen op een rij, met ervaringen van gebruikers. Je ontvangt een persoonlijke downloadlink per e-mail.</p>"
                             },
                             "elements": [],
                             "widgetType": "text-editor"
                         }
                     ],
-                    "isInner": false
+                    "isInner": true
                 },
                 {
                     "id": "b99667e",
@@ -793,7 +822,7 @@
                             "widgetType": "shortcode"
                         }
                     ],
-                    "isInner": false
+                    "isInner": true
                 }
             ],
             "isInner": false
@@ -802,7 +831,6 @@
             "id": "20e1494",
             "elType": "container",
             "settings": {
-                "content_width": "boxed",
                 "css_classes": "nx-section nx-section--dark nx-center",
                 "html_tag": "section"
             },
@@ -819,9 +847,7 @@
                             "id": "49bc26f",
                             "elType": "widget",
                             "settings": {
-                                "title": "Benieuwd wat The Predictive Index® voor jou kan doen?",
-                                "header_size": "h2",
-                                "_css_classes": ""
+                                "title": "Benieuwd wat The Predictive Index® voor jou kan doen?"
                             },
                             "elements": [],
                             "widgetType": "heading"
@@ -860,10 +886,10 @@
                                     "widgetType": "button"
                                 }
                             ],
-                            "isInner": false
+                            "isInner": true
                         }
                     ],
-                    "isInner": false
+                    "isInner": true
                 }
             ],
             "isInner": false

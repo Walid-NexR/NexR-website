@@ -210,3 +210,32 @@
 	document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.nx-pisim [role="tab"]')) setTimeout(center, 0); });
 	document.addEventListener('keyup', function (e) { if (e.target.closest && e.target.closest('.nx-pisim [role="tab"]')) setTimeout(center, 0); });
 })();
+
+/* Van functie tot kandidaat: knop "Volgende stap" en voortgangsbalk. Tabs zelf lopen via [data-nx-sim]. */
+(function () {
+	'use strict';
+	document.querySelectorAll('.nx-pih').forEach(function (box) {
+		var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+		var bar = box.querySelector('.nx-pih__progress');
+		function sync() {
+			var i = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+			if (bar) bar.style.setProperty('--pih-step', Math.max(i, 0));
+			box.style.setProperty('--pih-step', Math.max(i, 0));
+			var t = tabs[i];
+			var list = t && t.parentNode;
+			if (list && list.scrollWidth > list.clientWidth) list.scrollTo({ left: t.offsetLeft - 16, behavior: 'smooth' });
+		}
+		tabs.forEach(function (t) { new MutationObserver(sync).observe(t, { attributes: true, attributeFilter: ['aria-selected'] }); });
+		box.addEventListener('click', function (e) {
+			var n = e.target.closest('[data-pih-next]');
+			if (!n) return;
+			var i = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+			var next = tabs[Math.min(i + 1, tabs.length - 1)];
+			next.click();
+			next.focus({ preventScroll: true });
+			var top = box.getBoundingClientRect().top + window.scrollY - 110;
+			if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
+		});
+		sync();
+	});
+})();

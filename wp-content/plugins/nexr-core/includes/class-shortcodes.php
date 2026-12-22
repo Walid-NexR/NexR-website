@@ -24,6 +24,8 @@ class Nexr_Shortcodes {
 		add_shortcode( 'nexr_optimum', [ __CLASS__, 'optimum' ] );
 		add_shortcode( 'nexr_pi_link', [ __CLASS__, 'pi_link' ] );
 		add_shortcode( 'nexr_pi_sim', [ __CLASS__, 'pi_sim' ] );
+		add_shortcode( 'nexr_pi_hire', [ __CLASS__, 'pi_hire' ] );
+		add_shortcode( 'nexr_pi_whole', [ __CLASS__, 'pi_whole' ] );
 		add_shortcode( 'nexr_stats', [ __CLASS__, 'stats' ] );
 	}
 
@@ -410,6 +412,191 @@ class Nexr_Shortcodes {
 			. '<a class="nx-btn nx-btn--primary" href="' . esc_url( $cta ) . '">Plan een kennismaking</a></div></div>'
 			. '</div></div></div>';
 	}
+
+	/* ------------------------------------------------------------------
+	 * Van functie tot kandidaat: zo werkt werven met The Predictive Index®.
+	 * Vier stappen met een nagebouwd, fictief scherm per stap. Geen echte namen of resultaten.
+	 * ------------------------------------------------------------------ */
+	public static function pi_hire( $atts ): string {
+		$a   = shortcode_atts( [ 'cta' => '' ], $atts, 'nexr_pi_hire' );
+		$cta = $a['cta'] ? $a['cta'] : home_url( '/contact/' );
+		$uid = 'nx-pih-' . wp_unique_id();
+		$job = 'Teamleider Operations';
+
+		// Gedragsdoel van de fictieve functie (in standaarddeviaties) en het patroon van de fictieve kandidaat.
+		$rows = [
+			[ 'A', 'Meewerkend', 'Onafhankelijk', 0.2, 1.6, 1.1 ],
+			[ 'B', 'Gereserveerd', 'Sociaal', 0.4, 1.8, 1.3 ],
+			[ 'C', 'Voortvarend', 'Onverstoorbaar', -1.6, -0.4, -0.2 ],
+			[ 'D', 'Flexibel', 'Precies', -0.6, 0.8, -1.1 ],
+		];
+		$pct  = static fn( float $s ): float => round( ( $s + 3 ) / 6 * 100, 1 );
+		$bars = static function ( bool $dots ) use ( $rows, $pct ): string {
+			$h = '<div class="nx-pih__bars" aria-hidden="true">';
+			foreach ( $rows as [ $l, $left, $right, $zmin, $zmax, $v ] ) {
+				$in = $v >= $zmin && $v <= $zmax;
+				$h .= '<div class="nx-pih__row"><span class="nx-pih__pole">' . esc_html( $left ) . '</span><span class="nx-pih__track">'
+					. '<span class="nx-pih__zone" style="left:' . $pct( $zmin ) . '%;width:' . round( $pct( $zmax ) - $pct( $zmin ), 1 ) . '%"></span>'
+					. ( $dots ? '<span class="nx-pih__dot' . ( $in ? '' : ' is-out' ) . '" style="left:' . $pct( $v ) . '%">' . $l . '</span>' : '' )
+					. '</span><span class="nx-pih__pole">' . esc_html( $right ) . '</span></div>';
+			}
+			return $h . '<div class="nx-pih__ticks"><span></span><span>−3σ</span><span>0</span><span>+3σ</span><span></span></div></div>';
+		};
+		$mini = static function ( array $vals ) use ( $rows ): string {
+			$s = '<svg class="nx-pih__mini" viewBox="0 0 96 40" aria-hidden="true" focusable="false">';
+			$pts = [];
+			foreach ( $rows as $i => $r ) {
+				$y    = 6 + $i * 9.4;
+				$s   .= '<rect x="0" y="' . ( $y - 2.5 ) . '" width="96" height="5" rx="2.5" class="t"/><rect x="' . round( ( $r[3] + 3 ) * 16, 1 ) . '" y="' . ( $y - 2.5 ) . '" width="' . round( ( $r[4] - $r[3] ) * 16, 1 ) . '" height="5" rx="2.5" class="z"/>';
+				$pts[] = round( ( $vals[ $i ] + 3 ) * 16, 1 ) . ',' . $y;
+			}
+			$s .= '<polyline points="' . implode( ' ', $pts ) . '"/>';
+			foreach ( $pts as $p ) {
+				[ $x, $y ] = explode( ',', $p );
+				$s .= '<circle cx="' . $x . '" cy="' . $y . '" r="2.6"/>';
+			}
+			return $s . '</svg>';
+		};
+		$score = static function ( $n ): string {
+			if ( ! is_int( $n ) ) {
+				return '<span class="nx-pih__pending">' . esc_html( $n ) . '</span>';
+			}
+			$c = $n >= 7 ? 'good' : ( $n >= 4 ? 'mid' : 'low' );
+			return '<span class="nx-pih__score is-' . $c . '"><i aria-hidden="true"></i>' . $n . '</span>';
+		};
+		$spark = '<svg class="nx-pih__spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" fill="currentColor"/></svg>';
+		$check = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+		$window = static function ( string $crumb, string $inner ): string {
+			return '<div class="nx-pih__win"><div class="nx-pih__bar"><span class="nx-pih__brand">The Predictive Index</span><span class="nx-pih__badge">Fictief voorbeeld</span></div>'
+				. '<div class="nx-pih__stripe" aria-hidden="true"></div><div class="nx-pih__screen"><p class="nx-pih__crumb" aria-hidden="true">' . $crumb . '</p>' . $inner . '</div></div>';
+		};
+		$jobtabs = static function ( int $on ): string {
+			$h = '<div class="nx-pih__jobtabs" aria-hidden="true">';
+			foreach ( [ 'Functiedoel', 'Functiegegevens', 'Kandidaten' ] as $i => $t ) {
+				$h .= '<span' . ( $i === $on ? ' class="is-on"' : '' ) . '>' . $t . '</span>';
+			}
+			return $h . '</div>';
+		};
+		$person = '<div class="nx-pih__person"><span class="nx-pih__avatar" aria-hidden="true">SV</span><div><p class="nx-pih__name">Sanne de Vries</p><p class="nx-pih__meta"><span><b>Referentieprofiel:</b> Aanvoerder</span><span><b>Functie:</b> ' . esc_html( $job ) . '</span></p></div></div>';
+
+		$steps = [
+			[
+				'kicker' => 'Stap 1',
+				'tab'    => 'Bepaal de functienorm',
+				'sub'    => 'Job Assessment',
+				'title'  => 'Begin bij de functie, niet bij het cv',
+				'text'   => 'Iedereen die bij de functie betrokken is, vult het Job Assessment in. Samen bepalen jullie welk gedrag en welk denkvermogen nodig zijn om in deze rol succesvol te zijn. Zo ontstaat één gedeeld beeld voordat de eerste sollicitant binnenkomt.',
+				'list'   => [ 'Een gedragsdoel op basis van de inbreng van meerdere betrokkenen', 'Ook te starten vanuit een benchmark of een goed presterende medewerker', 'Met één klik een conceptvacaturetekst op basis van het doel' ],
+				'mock'   => $window(
+					'Hiring Center › ' . esc_html( $job ),
+					'<p class="nx-pih__h">' . esc_html( $job ) . '</p>' . $jobtabs( 0 )
+					. '<div class="nx-pih__card"><div class="nx-pih__cardhead"><span class="nx-pih__ct">Gezamenlijk doel</span><span class="nx-pih__ok">' . $check . ' Actief</span></div>'
+					. '<p class="nx-pih__small">Gebaseerd op de inbreng van 3 betrokkenen</p>'
+					. '<p class="nx-pih__legend"><span class="nx-pih__key-zone"></span> Gedragsdoel voor deze functie</p>' . $bars( false ) . '</div>'
+					. '<div class="nx-pih__action"><span>Klaar met het functiedoel?</span><span class="nx-pih__btn">' . $spark . ' Conceptvacaturetekst maken</span></div>'
+				),
+			],
+			[
+				'kicker' => 'Stap 2',
+				'tab'    => 'Nodig kandidaten uit',
+				'sub'    => 'Gedrag en cognitie',
+				'title'  => 'Alle kandidaten in één overzicht',
+				'text'   => 'Kandidaten ontvangen één link en vullen het gedragsassessment en het cognitieve assessment online in. Daarna staan ze naast elkaar, met hun referentieprofiel en een geschiktheidsscore voor gedrag en voor cognitie.',
+				'list'   => [ 'Eén assessmentlink per functie, te delen in je vacature of per mail', 'Per kandidaat een score van 0 tot 10 voor gedrag en cognitie', 'In één oogopslag zien wie het dichtst bij het doel zit' ],
+				'mock'   => $window(
+					'Hiring Center › ' . esc_html( $job ),
+					'<div class="nx-pih__headrow"><p class="nx-pih__h">' . esc_html( $job ) . '</p><span class="nx-pih__btn nx-pih__btn--ghost">Assessmentlink kopiëren</span></div>' . $jobtabs( 2 )
+					. '<div class="nx-pih__table" role="table" aria-label="Fictief overzicht van kandidaten"><div class="nx-pih__tr nx-pih__th" role="row"><span role="columnheader">Kandidaat</span><span role="columnheader" class="nx-pih__col-prof">Referentieprofiel</span><span role="columnheader">Gedrag</span><span role="columnheader" class="nx-pih__col-mini"><span class="screen-reader-text">Patroon</span></span><span role="columnheader">Cognitief</span></div>'
+					. implode( '', array_map( static function ( $c ) use ( $mini, $score ) {
+						return '<div class="nx-pih__tr" role="row"><span role="cell" class="nx-pih__cand"><i aria-hidden="true">' . esc_html( $c[0] ) . '</i>' . esc_html( $c[1] ) . '</span><span role="cell" class="nx-pih__col-prof">' . esc_html( $c[2] ) . '</span><span role="cell">' . $score( $c[3] ) . '</span><span role="cell" class="nx-pih__col-mini">' . $mini( $c[5] ) . '</span><span role="cell">' . $score( $c[4] ) . '</span></div>';
+					}, [
+						[ 'SV', 'Sanne de Vries', 'Aanvoerder', 7, 7, [ 1.1, 1.3, -0.2, -1.1 ] ],
+						[ 'DB', 'Daan Bakker', 'Specialist', 5, 9, [ -0.4, -0.9, 0.6, 1.5 ] ],
+						[ 'NE', 'Noor El Amrani', 'Samenwerker', 6, 6, [ -1.2, 1.4, 0.4, 0.2 ] ],
+						[ 'EM', 'Eva Mulder', 'Controller', 3, 8, [ -0.8, -1.4, 1.2, 1.9 ] ],
+						[ 'BV', 'Bram Visser', 'Individualist', 7, 'Uitgenodigd', [ 1.6, -0.3, -1.4, -0.9 ] ],
+					] ) )
+					. '</div>'
+				),
+			],
+			[
+				'kicker' => 'Stap 3',
+				'tab'    => 'Bekijk de geschiktheid',
+				'sub'    => 'Per kandidaat',
+				'title'  => 'Zie waar iemand past, en waar niet',
+				'text'   => 'Per kandidaat leg je het natuurlijke gedrag naast het gedragsdoel van de functie. Je ziet direct de sterktes in deze rol en de punten die aandacht vragen. De interviewbouwer geeft vragen om juist die verschillen in het gesprek te bespreken.',
+				'list'   => [ 'Gedrag en cognitie naast het doel van de functie', 'Sterktes en aandachtspunten in begrijpelijke taal', 'Interviewvragen op maat van deze kandidaat' ],
+				'mock'   => $window(
+					'Hiring Center › ' . esc_html( $job ) . ' › Sanne de Vries',
+					$person
+					. '<div class="nx-pih__card"><div class="nx-pih__cardhead"><span class="nx-pih__ct">Geschiktheid gedragsdoel</span><span class="nx-pih__scorelabel">Geschiktheidsscore ' . $score( 7 ) . '</span></div>'
+					. '<p class="nx-pih__legend"><span class="nx-pih__key-dot"></span> Sanne <span class="nx-pih__key-zone"></span> Gedragsdoel</p>' . $bars( true ) . '</div>'
+					. '<div class="nx-pih__split"><div class="nx-pih__card nx-pih__card--tight"><p class="nx-pih__ct">Sterktes in deze rol</p><ul class="nx-pih__ticks-list"><li>' . $check . 'Neemt de leiding en hakt knopen door</li><li>' . $check . 'Brengt energie en enthousiasme in het team</li></ul></div>'
+					. '<div class="nx-pih__card nx-pih__card--tight"><p class="nx-pih__ct">Aandachtspunten</p><ul class="nx-pih__warn-list"><li><i aria-hidden="true">!</i>Kan details laten liggen als het tempo hoog is</li><li><i aria-hidden="true">!</i>Heeft weinig geduld met trage besluitvorming</li></ul></div></div>'
+					. '<div class="nx-pih__question"><span class="nx-pih__qlabel">Interviewvraag</span>Vertel over een keer dat je snel moest handelen, maar de details wel klopten. Hoe pakte je dat aan?</div>'
+				),
+			],
+			[
+				'kicker' => 'Stap 4',
+				'tab'    => 'Vraag het de AI-assistent',
+				'sub'    => 'Obi',
+				'title'  => 'Een AI-assistent die de functie én de kandidaat kent',
+				'text'   => 'In The Predictive Index® zit Obi, een AI-assistent die de resultaten van de kandidaat en het doel van de functie kent. Stel je vraag in gewone taal. Obi licht de geschiktheid toe, stelt interviewvragen op of schrijft een samenvatting voor het wervingsteam.',
+				'list'   => [ 'Vragen als: wat gaat deze kandidaat lastig vinden in deze baan?', 'Interviewvragen voor de grootste verschillen met het doel', 'Gesprekken zijn alleen voor jou zichtbaar; controleer de antwoorden altijd zelf' ],
+				'mock'   => $window(
+					'Hiring Center › ' . esc_html( $job ) . ' › Sanne de Vries',
+					'<div class="nx-pih__chat"><div class="nx-pih__chathead">' . $spark . '<b>Obi</b><span>AI-assistent</span></div>'
+					. '<div class="nx-pih__msgs"><p class="nx-pih__me">Wat gaat Sanne lastig vinden in deze functie?</p>'
+					. '<div class="nx-pih__ai">' . $spark . '<div><p>Sanne past op de meeste punten goed bij het doel. Twee dingen vragen aandacht:</p>'
+					. '<ul><li><b>Precisie.</b> De functie vraagt meer oog voor detail dan Sanne van nature laat zien. Bij veel tempo kan dat erbij inschieten.</li><li><b>Geduld.</b> Sanne wil snel door. Lange afstemming met andere afdelingen kan haar frustreren.</li></ul>'
+					. '<p>Wil je interviewvragen om deze punten te bespreken?</p></div></div></div>'
+					. '<div class="nx-pih__chips" aria-hidden="true"><span>Interviewvragen voor de grootste verschillen</span><span>Samenvatting voor het wervingsteam</span></div>'
+					. '<div class="nx-pih__input" aria-hidden="true"><span class="nx-pih__tag">Sanne</span><span class="nx-pih__tag">' . esc_html( $job ) . '</span><span class="nx-pih__placeholder">Stel een vraag…</span></div>'
+					. '<p class="nx-pih__disclaimer">AI kan fouten maken. Controleer de antwoorden.</p></div>'
+				),
+			],
+		];
+
+		$tabs   = '';
+		$panels = '';
+		foreach ( $steps as $i => $s ) {
+			$sel     = 0 === $i;
+			$tabs   .= sprintf(
+				'<button type="button" role="tab" class="nx-pih__tab" id="%1$s-tab-%2$d" aria-controls="%1$s-panel-%2$d" aria-selected="%3$s" tabindex="%4$s"><span class="nx-pih__num" aria-hidden="true">0%5$d</span><span class="nx-pih__tabtext"><span class="nx-pih__tabtitle">%6$s</span><span class="nx-pih__tabsub">%7$s</span></span></button>',
+				$uid, $i, $sel ? 'true' : 'false', $sel ? '0' : '-1', $i + 1, esc_html( $s['tab'] ), esc_html( $s['sub'] )
+			);
+			$list = '';
+			foreach ( $s['list'] as $li ) {
+				$list .= '<li>' . $check . esc_html( $li ) . '</li>';
+			}
+			$panels .= sprintf(
+				'<div role="tabpanel" class="nx-pih__panel" id="%1$s-panel-%2$d" aria-labelledby="%1$s-tab-%2$d" tabindex="0"%3$s><div class="nx-pih__copy"><p class="nx-pih__kicker">%4$s</p><h3>%5$s</h3><p>%6$s</p><ul class="nx-pih__points">%7$s</ul>%8$s</div><div class="nx-pih__visual">%9$s</div></div>',
+				$uid, $i, $sel ? '' : ' hidden', esc_html( $s['kicker'] ), esc_html( $s['title'] ), esc_html( $s['text'] ), $list,
+				3 === $i ? '<a class="nx-pih__cta" href="' . esc_url( home_url( '/pi-vragenlijst/' ) ) . '">Probeer het gedragsassessment zelf <span aria-hidden="true">→</span></a>' : '<button type="button" class="nx-pih__next" data-pih-next>Volgende stap <span aria-hidden="true">→</span></button>',
+				$s['mock']
+			);
+		}
+
+		return '<div class="nx-sim nx-pih" id="' . esc_attr( $uid ) . '" data-nx-sim>'
+			. '<div class="nx-pih__tablist" role="tablist" aria-label="Stappen van functie tot kandidaat">' . $tabs . '<span class="nx-pih__progress" aria-hidden="true"></span></div>'
+			. '<div class="nx-sim__content nx-pih__panels">' . $panels . '</div></div>';
+	}
+
+	/** Verantwoord gebruik: hoofd, hart en aktetas. */
+	public static function pi_whole( $atts ): string {
+		$items = [
+			[ 'Hoofd', 'Aangeboren drijfveren en denkvermogen.', 'Breng je in beeld met de assessments van The Predictive Index®.', '<path d="M9 21v-3.5A7 7 0 1 1 18 11c0 1.6.8 2.4 1.6 3.4.4.5.1 1.1-.5 1.1H18v2.5a2 2 0 0 1-2 2h-2v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' ],
+			[ 'Hart', 'Waarden, motivatie en interesses.', 'Ontdek je in het gesprek met de kandidaat.', '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>' ],
+			[ 'Aktetas', 'Kennis, vaardigheden en ervaring.', 'Lees je in het cv en de referenties.', '<rect x="3.5" y="7.5" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17" fill="none" stroke="currentColor" stroke-width="1.8"/>' ],
+		];
+		$h = '<div class="nx-whole">';
+		foreach ( $items as [ $t, $what, $how, $icon ] ) {
+			$h .= '<div class="nx-whole__item"><svg class="nx-whole__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . $icon . '</svg><h3>' . esc_html( $t ) . '</h3><p>' . esc_html( $what ) . '</p><p class="nx-whole__how">' . esc_html( $how ) . '</p></div>';
+		}
+		return $h . '</div>';
+	}
+
 
 	/** Normaalverdeling (SVG) met de zone van het cognitief doel en een lijn waar de persoon staat. */
 	private static function bell_curve( int $pct, int $zmin, int $zmax ): string {
