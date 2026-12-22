@@ -1,0 +1,117 @@
+{
+    "title": "Bedankt voor je bericht",
+    "slug": "bedankt",
+    "status": "publish",
+    "modified": "2026-12-21 15:11:29",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "3b92675",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-page-head",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "4804337",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "01e3b80",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Bericht ontvangen",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "79b25a0",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Bedankt voor je bericht",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "6e7ac81",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>We hebben je bericht goed ontvangen en nemen contact met je op. Je ontvangt ook een bevestiging per e-mail.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "7af52fc",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[nexr_thanks type=\"contact\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        },
+                        {
+                            "id": "9176ac6",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "9e8047b",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Lees de kennisbank",
+                                        "link": {
+                                            "url": "http://nexr.local/kennisbank/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--primary"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                },
+                                {
+                                    "id": "1895e8e",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Naar de homepage",
+                                        "link": {
+                                            "url": "http://nexr.local/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--ghost"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

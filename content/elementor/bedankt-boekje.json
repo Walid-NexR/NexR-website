@@ -1,0 +1,102 @@
+{
+    "title": "Je boekje is onderweg",
+    "slug": "bedankt-boekje",
+    "status": "publish",
+    "modified": "2026-12-21 15:11:29",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "a711bd1",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-page-head",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "04272a7",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "34799cf",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Aanvraag ontvangen",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "618c60c",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Je boekje is onderweg",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "1901611",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Check je mailbox: we hebben je een persoonlijke downloadlink gestuurd. Niets ontvangen? Kijk dan ook even in je map met ongewenste e-mail.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "53545d8",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[nexr_thanks type=\"booklet\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        },
+                        {
+                            "id": "a90f208",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "e23dc56",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Bekijk wat we doen",
+                                        "link": {
+                                            "url": "http://nexr.local/wat-we-doen/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--ghost"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

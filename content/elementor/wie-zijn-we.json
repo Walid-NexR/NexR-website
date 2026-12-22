@@ -1,0 +1,563 @@
+{
+    "title": "Wie zijn we",
+    "slug": "wie-zijn-we",
+    "status": "publish",
+    "modified": "2026-12-21 15:11:28",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "7f9606b",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-page-head nx-split",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "1827652",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "23bdadf",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Wie zijn we",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "a61d7b7",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Hi, wij zijn NexR<em>®</em>",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "bb0e6d0",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Wij geloven dat de wereld een beetje mooier wordt door sterke connecties. Adviseren, coachen en trainen doen we samen, bedrijfskundig en net even anders.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "2a66f22",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "ae402c8",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Maak kennis",
+                                        "link": {
+                                            "url": "http://nexr.local/contact/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--primary"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                },
+                                {
+                                    "id": "6d8bb71",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Partner worden",
+                                        "link": {
+                                            "url": "#partner-worden",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--ghost"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "df67980",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "3042dd0",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "id": 281,
+                                    "url": "http://nexr.local/wp-content/uploads/2026/12/nexr-pi-event-gesprek.jpg"
+                                },
+                                "image_size": "large",
+                                "_css_classes": "nx-img-rounded nx-img-wide nx-focus-top"
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "87da468",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "3517a87",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "29d5ef2",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Het team",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "e5c7c05",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "De mensen achter NexR",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "dd7fbbc",
+                    "elType": "widget",
+                    "settings": {
+                        "block": "people",
+                        "group": "team"
+                    },
+                    "elements": [],
+                    "widgetType": "nexr_block"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "c29830c",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "fb4803a",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "c19a86d",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Partners",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "c50b399",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Onze partners",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "6b71ddd",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Samen met onze partners vormen we de NexR-community: zelfstandige professionals die vanuit dezelfde bedoeling werken aan sterke teams en organisaties.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "37f7f9e",
+                    "elType": "widget",
+                    "settings": {
+                        "block": "people",
+                        "group": "partners"
+                    },
+                    "elements": [],
+                    "widgetType": "nexr_block"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "fd7af87",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-split nx-split--reverse",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "84c7ffa",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "a3e08a6",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "id": 7,
+                                    "url": "http://nexr.local/wp-content/uploads/2026/12/nexr-tafel-optimum.jpg"
+                                },
+                                "image_size": "large",
+                                "_css_classes": "nx-img-rounded nx-img-tall nx-reveal"
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "09cba4a",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col nx-reveal"
+                    },
+                    "elements": [
+                        {
+                            "id": "9409f49",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Waarom we bestaan",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "01c249b",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Een mooiere wereld door <em>sterke connecties</em>",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "052ef6a",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Sterke connecties zorgen ervoor dat jouw team en organisatie vandaag goed presteert én morgen relevant blijft. Dat betekent dat je de dingen van vandaag goed doet en morgen de goede dingen doet. Zo blijf je als team en organisatie succesvol, vandaag én morgen.</p><p>We werken altijd vanuit “wat er is”. Optimaal bestaat niet: er komt altijd iets nieuws waar je je op aanpast. Daarom helpen we je vandaag goed te presteren en morgen relevant te blijven.</p>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "70722f3",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>“Mensen, teams en organisaties in staat stellen om continu te presteren en te groeien.”</p>",
+                                "_css_classes": "nx-quote-big"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "d63c90a",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p><a href=\"http://nexr.local/wat-we-doen/\">Lees hoe we werken</a></p>",
+                                "_css_classes": "nx-textlink-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "30e44a2",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--pink nx-split",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "d3aabae",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "63a0fc3",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Zo werken wij",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "3ea8bd0",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Samen, bedrijfskundig en <em>net even anders</em>",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "810d18f",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Werken met NexR® doe je voor positieve impact op team- en organisatieontwikkeling.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "4ffbb63",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "8c31ebd",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Plan een kennismaking",
+                                        "link": {
+                                            "url": "http://nexr.local/contact/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--dark"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "c42390a",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col nx-reveal"
+                    },
+                    "elements": [
+                        {
+                            "id": "39f68ce",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<ul class=\"nx-checklist\"><li>We werken altijd vanuit “wat er al is” naar wat vandaag werkt en morgen nodig is.</li><li>We geloven in connectie en blijven daarom aangehaakt bij jouw organisatie.</li><li>We zijn rebels en doen het vaak net even anders dan anders.</li><li>We geven veel om kwaliteit: wat we doen is doordacht en inhoudelijk onderbouwd.</li><li>We doen alleen maatwerk: iedere organisatie, elk team en iedere medewerker verdient een eigen aanpak.</li></ul>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "085a9a1",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--dark nx-split nx-anchor-offset",
+                "html_tag": "section",
+                "_element_id": "partner-worden"
+            },
+            "elements": [
+                {
+                    "id": "d703821",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "7440c4f",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "NexR groeit!",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "6233c7d",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Partner worden?",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "1b7802b",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Geloof jij in NexR®, ben je kundig en wil jij met NexR® werken aan sterke teams en organisaties? Wij connecten graag met potentiële NexR®-partners.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "9669ab9",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Wat gebeurt er na je aanmelding?",
+                                "header_size": "h3",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "42db321",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<ol class=\"nx-checklist-ol\"><li>We lezen je aanmelding met aandacht.</li><li>Lijkt er een match, dan nemen we contact met je op voor een kennismakingsgesprek.</li><li>In dat gesprek verkennen we samen of en hoe we kunnen samenwerken.</li></ol><p>Je ontvangt direct een bevestiging per e-mail.</p>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "cda42d8",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-form-panel"
+                    },
+                    "elements": [
+                        {
+                            "id": "72f4ad9",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Meld je aan als partner",
+                                "header_size": "h3",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "fbd3ed4",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[nexr_form type=\"partner\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

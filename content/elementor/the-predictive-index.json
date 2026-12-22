@@ -1,0 +1,872 @@
+{
+    "title": "The Predictive Index",
+    "slug": "the-predictive-index",
+    "status": "publish",
+    "modified": "2026-12-21 15:11:27",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "7192929",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--dark nx-page-head nx-split nx-pi-hero",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "ce33297",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "cc893ac",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "The Predictive Index®",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "ecd5125",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Wat als jouw inzicht in talent en vermogen <em>tot 8 keer beter</em> is?",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "e30fe7b",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p class=\"nx-pi-q\">Hoe wordt jouw organisatie succesvoller? En hoe voorkom je verzuim en verloop?</p>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "ea5a421",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "60683ee",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Probeer de vragenlijst",
+                                        "link": {
+                                            "url": "http://nexr.local/pi-vragenlijst/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--primary"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                },
+                                {
+                                    "id": "9ccfb3a",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Bekijk een voorbeeld",
+                                        "link": {
+                                            "url": "#voorbeeld",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--light"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "401838d",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "ffe1bb6",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "id": 9,
+                                    "url": "http://nexr.local/wp-content/uploads/2026/12/nexr-pi-event-zaal.jpg"
+                                },
+                                "image_size": "large",
+                                "_css_classes": "nx-img-rounded nx-img-wide"
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "c1a63e5",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-pi-intro",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "e6efa7a",
+                    "elType": "widget",
+                    "settings": {
+                        "html": "<div class=\"nx-pi-intro__grid\"><div><p class=\"nx-eyebrow\">Voor wie nieuw is</p><h2>Wat is The Predictive Index?</h2><p class=\"nx-pi-intro__lead\">The Predictive Index® is een tool voor talentmanagement.</p><p class=\"nx-pi-intro__text\">Met de assessments krijg je data. Die helpt je bij beslissingen over werving en selectie, talentontwikkeling, leiderschap en teams.</p><p class=\"nx-pi-intro__research\">Internationaal wetenschappelijk onderzocht op:</p><ul class=\"nx-tags\"><li>Betrouwbaarheid</li><li>Validiteit</li><li>Toegankelijkheid</li><li>Eerlijkheid</li></ul></div><div class=\"nx-pi-intro__stats\"><p class=\"nx-pi-intro__stats-title\" aria-hidden=\"true\">The Predictive Index® in cijfers</p><dl class=\"nx-stats\" aria-label=\"The Predictive Index in cijfers\"><div class=\"nx-stat\"><dt class=\"nx-stat__label\">klanten</dt><dd class=\"nx-stat__num\"><span class=\"nx-stat__value\" data-count=\"10000\" data-suffix=\"+\" aria-hidden=\"true\">10.000+</span><span class=\"screen-reader-text\">10.000+</span></dd></div><div class=\"nx-stat\"><dt class=\"nx-stat__label\">assessments</dt><dd class=\"nx-stat__num\"><span class=\"nx-stat__value\" data-count=\"2500000\" data-suffix=\"+\" aria-hidden=\"true\">2.500.000+</span><span class=\"screen-reader-text\">2.500.000+</span></dd></div></dl></div></div><div class=\"nx-pi-intro__results\"><h3>Wat The Predictive Index® je oplevert</h3><ul class=\"nx-features\"><li class=\"nx-feature\"><span class=\"nx-feature__num\" aria-hidden=\"true\">01</span><h3>Minder verzuim en verloop</h3><p>Krijg eerder zicht op wat mensen nodig hebben om goed te werken en zich te ontwikkelen.</p></li><li class=\"nx-feature\"><span class=\"nx-feature__num\" aria-hidden=\"true\">02</span><h3>Werving en selectie</h3><p>Vergelijk wat een functie vraagt met wat een kandidaat meebrengt.</p></li><li class=\"nx-feature\"><span class=\"nx-feature__num\" aria-hidden=\"true\">03</span><h3>Talentontwikkeling</h3><p>Begrijp talenten en maak gerichte ontwikkeling makkelijker.</p></li><li class=\"nx-feature\"><span class=\"nx-feature__num\" aria-hidden=\"true\">04</span><h3>Teamontwikkeling</h3><p>Zie hoe mensen samenwerken en waar een team elkaar kan versterken.</p></li></ul></div>"
+                    },
+                    "elements": [],
+                    "widgetType": "html"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "ae9726e",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section",
+                "html_tag": "section",
+                "_element_id": "voorbeeld"
+            },
+            "elements": [
+                {
+                    "id": "830742e",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "a6ef70f",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Zo ziet een resultaat eruit",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "5f2be04",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Klik zelf door een voorbeeld",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "c12959c",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Zo ziet een resultaat van The Predictive Index® eruit. Kies een onderdeel. Drie onderdelen zijn open. De andere laten we je graag zien in een kennismaking.</p>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "497c786",
+                    "elType": "widget",
+                    "settings": {
+                        "shortcode": "[nexr_pi_sim cta=\"http://nexr.local/contact/\"]"
+                    },
+                    "elements": [],
+                    "widgetType": "shortcode"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "9a9bc7f",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "bd1aab9",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "0fcbd3c",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "HR assessment",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "d4a7a37",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Drie assessments, elk met een eigen doel",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "3faa9e0",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-grid-3"
+                    },
+                    "elements": [
+                        {
+                            "id": "a8d7ee1",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "1b8d96b",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Gedragsassessment",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "eb378d5",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Meet de eigenschappen van een medewerker. Dit geeft inzicht in kwaliteiten en valkuilen. Dat helpt bij zelfbewustzijn, goede communicatie en weerbaarheid.</p>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        },
+                        {
+                            "id": "f143b00",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "b626357",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Cognitief Assessment",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "9c60249",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Meet hoe snel en juist iemand informatie verwerkt. Dat is belangrijk bij het oplossen van problemen en het nemen van doordachte beslissingen.</p>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        },
+                        {
+                            "id": "9d76c08",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "0f43af2",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Job Assessment",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "170b21d",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Laat zien welk gedrag en vermogen nodig zijn voor succes in een functie. Zo leg je kandidaat en functie naast elkaar.</p>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "2ddf64c",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-split",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "607dcd3",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col nx-reveal"
+                    },
+                    "elements": [
+                        {
+                            "id": "b2eb08f",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "NexR en The Predictive Index®",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "ddce7a2",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Meer dan een licentie",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "ef01775",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>The Predictive Index® is één van de bewezen methoden die wij voor onze klanten inzetten. NexR is Elite Associate partner van Humanostics en levert The Predictive Index®. We trainen jouw mensen in het gebruik en helpen je de inzichten te vertalen naar betere gesprekken, sterkere teams en scherpere keuzes.</p><p>We combineren The Predictive Index® met het NexR-model. Zo kijken we niet alleen naar individuen, maar ook naar hoe mensen, structuur, strategie en bedoeling met elkaar samenhangen.</p>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "97075f1",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "id": 14,
+                                    "url": "http://nexr.local/wp-content/uploads/2026/12/pi-elite-associate-partner.png"
+                                },
+                                "image_size": "medium",
+                                "_css_classes": "nx-logo-img"
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "cd246ca",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "ae1e00e",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Zo begin je",
+                                "header_size": "h3",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "040f3d5",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-steps nx-col"
+                            },
+                            "elements": [
+                                {
+                                    "id": "872dde8",
+                                    "elType": "container",
+                                    "settings": {
+                                        "content_width": "full",
+                                        "css_classes": "nx-card-box nx-reveal"
+                                    },
+                                    "elements": [
+                                        {
+                                            "id": "16dde82",
+                                            "elType": "widget",
+                                            "settings": {
+                                                "title": "Vul de vragenlijst in",
+                                                "header_size": "h3",
+                                                "_css_classes": ""
+                                            },
+                                            "elements": [],
+                                            "widgetType": "heading"
+                                        },
+                                        {
+                                            "id": "26626d6",
+                                            "elType": "widget",
+                                            "settings": {
+                                                "editor": "<p>Laat je gegevens achter en ga direct door naar de gedragsvragenlijst van The Predictive Index®.</p>",
+                                                "_css_classes": ""
+                                            },
+                                            "elements": [],
+                                            "widgetType": "text-editor"
+                                        }
+                                    ],
+                                    "isInner": false
+                                },
+                                {
+                                    "id": "ac0fc7d",
+                                    "elType": "container",
+                                    "settings": {
+                                        "content_width": "full",
+                                        "css_classes": "nx-card-box nx-reveal"
+                                    },
+                                    "elements": [
+                                        {
+                                            "id": "0ac5ad9",
+                                            "elType": "widget",
+                                            "settings": {
+                                                "title": "Bespreek de uitkomst",
+                                                "header_size": "h3",
+                                                "_css_classes": ""
+                                            },
+                                            "elements": [],
+                                            "widgetType": "heading"
+                                        },
+                                        {
+                                            "id": "a23949d",
+                                            "elType": "widget",
+                                            "settings": {
+                                                "editor": "<p>We nemen contact met je op en lichten je profiel toe.</p>",
+                                                "_css_classes": ""
+                                            },
+                                            "elements": [],
+                                            "widgetType": "text-editor"
+                                        }
+                                    ],
+                                    "isInner": false
+                                },
+                                {
+                                    "id": "b5181fb",
+                                    "elType": "container",
+                                    "settings": {
+                                        "content_width": "full",
+                                        "css_classes": "nx-card-box nx-reveal"
+                                    },
+                                    "elements": [
+                                        {
+                                            "id": "c226d45",
+                                            "elType": "widget",
+                                            "settings": {
+                                                "title": "Ontdek de mogelijkheden",
+                                                "header_size": "h3",
+                                                "_css_classes": ""
+                                            },
+                                            "elements": [],
+                                            "widgetType": "heading"
+                                        },
+                                        {
+                                            "id": "ee749e5",
+                                            "elType": "widget",
+                                            "settings": {
+                                                "editor": "<p>Samen kijken we wat The Predictive Index® voor jouw team of organisatie kan betekenen.</p>",
+                                                "_css_classes": ""
+                                            },
+                                            "elements": [],
+                                            "widgetType": "text-editor"
+                                        }
+                                    ],
+                                    "isInner": false
+                                }
+                            ],
+                            "isInner": false
+                        },
+                        {
+                            "id": "f53b312",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "3b89c6e",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Probeer de vragenlijst",
+                                        "link": {
+                                            "url": "http://nexr.local/pi-vragenlijst/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--primary"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "4eb2b33",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "0881978",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "e0fdfba",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Ervaringen",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "de5414e",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Zo gebruiken organisaties The Predictive Index®",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "dac3f50",
+                    "elType": "widget",
+                    "settings": {
+                        "shortcode": "[nexr_testimonials merknaam=\"1\" ids=\"51,52,53\"]"
+                    },
+                    "elements": [],
+                    "widgetType": "shortcode"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "3d66f27",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "b8a1719",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "a91aad1",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Veelgestelde vragen",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "7aa0730",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Vragen over The Predictive Index®",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "e186e80",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[nexr_faq_item vraag=\"Wat is The Predictive Index?\"]The Predictive Index® is een tool voor talentmanagement. De assessments geven inzicht in gedrag, drijfveren en cognitief vermogen. Je werkt online, in je eigen omgeving.[/nexr_faq_item][nexr_faq_item vraag=\"Welke assessments zijn er?\"]Er zijn drie assessments: het Gedragsassessment (eigenschappen, kwaliteiten en valkuilen), het Cognitief Assessment (hoe snel en juist iemand informatie verwerkt) en het Job Assessment (welk gedrag en vermogen een functie vraagt).[/nexr_faq_item][nexr_faq_item vraag=\"Waarvoor kan ik The Predictive Index gebruiken?\"]Organisaties gebruiken The Predictive Index® bij werving en selectie, coaching en talentontwikkeling, het samenstellen en ontwikkelen van teams en het afstemmen van teams op de strategie.[/nexr_faq_item][nexr_faq_item vraag=\"Wat is de rol van NexR?\"]NexR is Elite Associate partner van Humanostics en levert The Predictive Index®. We trainen je mensen in het gebruik en helpen je de inzichten te vertalen naar gesprekken, teams en keuzes, in samenhang met het NexR Optimum.[/nexr_faq_item][nexr_faq_item vraag=\"Hoe probeer ik de vragenlijst?\"]Vul je gegevens in op de pagina met de vragenlijst. Daarna ga je direct door naar de vragenlijst. NexR neemt na afloop contact met je op om de uitkomst toe te lichten.[/nexr_faq_item][nexr_faq_item vraag=\"Wat gebeurt er met mijn gegevens?\"]De gegevens die je bij NexR invult, gebruiken we alleen om de uitkomst met je te bespreken. De vragenlijst zelf vul je in op de website van The Predictive Index. Meer lees je in onze privacyverklaring.[/nexr_faq_item]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        },
+                        {
+                            "id": "2a9d9ac",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "id": 15,
+                                    "url": "http://nexr.local/wp-content/uploads/2026/12/pi-used-here.png"
+                                },
+                                "image_size": "medium",
+                                "_css_classes": "nx-logo-img"
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        },
+                        {
+                            "id": "8090bf0",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>The Predictive Index® is a registered trademark of Predictive Index, LLC and is used here with permission.</p>",
+                                "_css_classes": "nx-tm-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "4dff26b",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--pink nx-split",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "9c668a3",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "6fdaae1",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Gratis download",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "440280a",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "The Predictive Index® in het kort",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "f1ea749",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Alles over de assessments en de toepassingen op een rij, met ervaringen van gebruikers. Je ontvangt een persoonlijke downloadlink per e-mail.</p>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "b99667e",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-form-panel"
+                    },
+                    "elements": [
+                        {
+                            "id": "11a4cb5",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[nexr_form type=\"booklet\" booklet=\"34\" compact=\"1\" id=\"pi\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "20e1494",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--dark nx-center",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "b18d26e",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow nx-center"
+                    },
+                    "elements": [
+                        {
+                            "id": "49bc26f",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Benieuwd wat The Predictive Index® voor jou kan doen?",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "a8d2781",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Plan een kennismaking. We laten je het volledige resultaat zien en denken vrijblijvend met je mee.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "35257d0",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "654ba24",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Plan een kennismaking",
+                                        "link": {
+                                            "url": "http://nexr.local/contact/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--primary"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

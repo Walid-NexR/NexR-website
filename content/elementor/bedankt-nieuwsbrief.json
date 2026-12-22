@@ -1,0 +1,102 @@
+{
+    "title": "Check je mailbox",
+    "slug": "bedankt-nieuwsbrief",
+    "status": "publish",
+    "modified": "2026-12-21 15:11:30",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "daeb986",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-page-head",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "ccb473f",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "e6b8900",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Nog één stap",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "589b1df",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Check je mailbox",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "e48f5b5",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>We hebben je een e-mail gestuurd. Klik op de link in die e-mail om je inschrijving te bevestigen. Zonder bevestiging ontvang je niets.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "9fd7b2f",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[nexr_thanks type=\"newsletter\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        },
+                        {
+                            "id": "64b6d8b",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "5136629",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Naar de kennisbank",
+                                        "link": {
+                                            "url": "http://nexr.local/kennisbank/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--ghost"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

@@ -1,0 +1,88 @@
+{
+    "title": "Klantenportaal",
+    "slug": "klantenportaal",
+    "status": "publish",
+    "modified": "2026-12-21 15:11:31",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "77bbe01",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-page-head",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "6bd0b7c",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "d12bdc8",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Klantenportaal",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "a65c39f",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Alles van je traject <em>op één plek</em>",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "a2b7a77",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Rapporten, boekjes, verslagen en je planning. Meld je hier ook aan voor trainingen en bestel stickers en merch.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "e46a073",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--tight",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "14d8fdb",
+                    "elType": "widget",
+                    "settings": {
+                        "shortcode": "[nexr_portal]"
+                    },
+                    "elements": [],
+                    "widgetType": "shortcode"
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

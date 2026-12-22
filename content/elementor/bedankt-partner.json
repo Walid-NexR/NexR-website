@@ -1,0 +1,102 @@
+{
+    "title": "Bedankt voor je aanmelding",
+    "slug": "bedankt-partner",
+    "status": "publish",
+    "modified": "2026-12-21 15:11:30",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "402a25e",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-page-head",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "920f97e",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "84967fe",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Aanmelding ontvangen",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "77127fa",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Bedankt voor je aanmelding",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "4792abb",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>We lezen je aanmelding met aandacht. Lijkt er een match, dan nemen we contact met je op voor een kennismakingsgesprek. Je ontvangt een bevestiging per e-mail.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "9d9d6cc",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[nexr_thanks type=\"partner\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        },
+                        {
+                            "id": "1db91f4",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "34fb9a7",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Lees meer over NexR",
+                                        "link": {
+                                            "url": "http://nexr.local/wie-zijn-we/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--ghost"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

@@ -35,6 +35,9 @@ class Nexr_Seo {
 	/* --- Metabox ---------------------------------------------------------- */
 
 	public static function meta_box(): void {
+		if ( self::seo_plugin_active() ) {
+			return; // Titel, beschrijving en indexeren regelt dan de SEO-plugin (bijv. Yoast).
+		}
 		foreach ( [ 'post', 'page' ] as $pt ) {
 			add_meta_box( 'nexr_seo', 'SEO', [ __CLASS__, 'render_box' ], $pt, 'normal', 'low' );
 		}

@@ -1,0 +1,982 @@
+{
+    "title": "Home",
+    "slug": "home",
+    "status": "publish",
+    "modified": "2026-12-21 15:11:27",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "245d3ab",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--dark nx-hero nx-split",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "8609745",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "bfe270e",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Van inzicht, <em>naar impact</em>",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "32ffbd0",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p class=\"nx-hero-sub\">Wij zijn de ontwikkelpartner voor ambitieuze organisaties.</p>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "71cf83c",
+                            "elType": "widget",
+                            "settings": {
+                                "html": "<div class=\"nx-logos-wrap\"><p class=\"nx-logos__label\" id=\"nx-logos-label\">Deze organisaties gingen je voor</p><div class=\"nx-logos\" role=\"region\" aria-labelledby=\"nx-logos-label\" tabindex=\"0\" style=\"--nx-logos-duration:174s\"><div class=\"nx-logos__track\"><ul class=\"nx-logos__list\" role=\"list\"><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-installect.png\" width=\"200\" height=\"200\" alt=\"Logo van Installect\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-hubs.png\" width=\"170\" height=\"170\" alt=\"Logo van Hubs\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-acer.png\" width=\"250\" height=\"100\" alt=\"Logo van Acer\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-carthago-ict.png\" width=\"300\" height=\"166\" alt=\"Logo van Carthago ICT\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-alpina.png\" width=\"205\" height=\"227\" alt=\"Logo van Alpina Group\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-ambiq-300x180.png\" width=\"300\" height=\"180\" alt=\"Logo van Ambiq\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-ami-kappers-300x158.png\" width=\"300\" height=\"158\" alt=\"Logo van Ami Kappers\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-beweging-3-0-300x107.png\" width=\"300\" height=\"107\" alt=\"Logo van Beweging 3.0\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-big-bazar-300x180.jpg\" width=\"300\" height=\"180\" alt=\"Logo van Big Bazar\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-blokker-300x61.png\" width=\"300\" height=\"61\" alt=\"Logo van Blokker\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-bravo-beveiliging.png\" width=\"292\" height=\"173\" alt=\"Logo van Bravo Beveiliging\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-bryder-300x110.png\" width=\"300\" height=\"110\" alt=\"Logo van Bryder\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-cirqll-300x129.png\" width=\"300\" height=\"129\" alt=\"Logo van Cirqll\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-diezit.png\" width=\"225\" height=\"225\" alt=\"Logo van Diezit\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-differit.png\" width=\"235\" height=\"130\" alt=\"Logo van Differit\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-dole-300x161.png\" width=\"300\" height=\"161\" alt=\"Logo van Dole\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-drukwerkdeal-300x64.png\" width=\"300\" height=\"64\" alt=\"Logo van Drukwerkdeal.nl\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-dumocom.jpg\" width=\"277\" height=\"182\" alt=\"Logo van Dumocom\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-engie-300x101.png\" width=\"300\" height=\"101\" alt=\"Logo van ENGIE\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-ggd-noord-en-oost-gelderland-300x123.png\" width=\"300\" height=\"123\" alt=\"Logo van GGD Noord- en Oost-Gelderland\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-heerze-nieland-300x74.jpg\" width=\"300\" height=\"74\" alt=\"Logo van Heerze + Nieland\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-hendriksen-300x196.png\" width=\"300\" height=\"196\" alt=\"Logo van Hendriksen Accountants en Adviseurs\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-ikt.png\" width=\"281\" height=\"179\" alt=\"Logo van IKT\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-ignite-group-300x156.png\" width=\"300\" height=\"156\" alt=\"Logo van Ignite Group\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-infotopics-300x120.png\" width=\"300\" height=\"120\" alt=\"Logo van Infotopics\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-lanserstrio-300x54.png\" width=\"300\" height=\"54\" alt=\"Logo van Lansers Trio\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-quadrum-300x235.png\" width=\"300\" height=\"235\" alt=\"Logo van Quadrum\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-mad.png\" width=\"180\" height=\"180\" alt=\"Logo van MAD Media Art Design\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-mlys.png\" width=\"79\" height=\"25\" alt=\"Logo van MLYS\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-mirage-retail-group.png\" width=\"268\" height=\"188\" alt=\"Logo van Mirage Retail Group\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-nx-filtration-300x43.png\" width=\"300\" height=\"43\" alt=\"Logo van NX Filtration\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-nijhuis-bouw-300x158.png\" width=\"300\" height=\"158\" alt=\"Logo van Nijhuis Bouw\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-organon-300x108.png\" width=\"300\" height=\"108\" alt=\"Logo van Organon\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-roc-nijmegen.png\" width=\"276\" height=\"138\" alt=\"Logo van ROC Nijmegen\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-soweco-300x125.png\" width=\"300\" height=\"125\" alt=\"Logo van SOWECO\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-stichting-carmelcollege.png\" width=\"225\" height=\"225\" alt=\"Logo van Stichting Carmelcollege\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-swung.png\" width=\"215\" height=\"234\" alt=\"Logo van Swung\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-trimm-300x156.png\" width=\"300\" height=\"156\" alt=\"Logo van TRIMM\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-toelevering-online-300x59.png\" width=\"300\" height=\"59\" alt=\"Logo van Toelevering Online\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-veolia-300x101.jpg\" width=\"300\" height=\"101\" alt=\"Logo van Veolia\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-addcomm-group-300x105.png\" width=\"300\" height=\"105\" alt=\"Logo van AddComm Group\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-nlc-300x169.png\" width=\"300\" height=\"169\" alt=\"Logo van NLC\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-djopzz.png\" width=\"200\" height=\"200\" alt=\"Logo van Djopzz\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-engineero.png\" width=\"223\" height=\"138\" alt=\"Logo van Engineero\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-ds-it.png\" width=\"200\" height=\"200\" alt=\"Logo van DS-IT\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-felloo-300x124.png\" width=\"300\" height=\"124\" alt=\"Logo van Felloo\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-forque.png\" width=\"200\" height=\"200\" alt=\"Logo van Forque\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-geurtsen.png\" width=\"180\" height=\"89\" alt=\"Logo van Geurtsen\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-leger-des-heils-300x300.png\" width=\"300\" height=\"300\" alt=\"Logo van Leger des Heils\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-gemeente-staphorst.png\" width=\"290\" height=\"174\" alt=\"Logo van Gemeente Staphorst\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-saxion-300x129.png\" width=\"300\" height=\"129\" alt=\"Logo van Saxion\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-tmz.png\" width=\"225\" height=\"225\" alt=\"Logo van TMZ\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-van-der-valk-international-300x75.png\" width=\"300\" height=\"75\" alt=\"Logo van Van der Valk International\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-viacomcbs-300x225.png\" width=\"300\" height=\"225\" alt=\"Logo van ViacomCBS\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-welstee.png\" width=\"150\" height=\"137\" alt=\"Logo van Welstee\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-eijsink-300x168.png\" width=\"300\" height=\"168\" alt=\"Logo van Eijsink\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-elektramat-300x97.png\" width=\"300\" height=\"97\" alt=\"Logo van Elektramat\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-synsel-techniek-300x157.jpg\" width=\"300\" height=\"157\" alt=\"Logo van Synsel Techniek\" decoding=\"async\" fetchpriority=\"low\"></li></ul><ul class=\"nx-logos__list\" aria-hidden=\"true\"><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-installect.png\" width=\"200\" height=\"200\" alt=\"\" data-alt=\"Logo van Installect\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-hubs.png\" width=\"170\" height=\"170\" alt=\"\" data-alt=\"Logo van Hubs\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-acer.png\" width=\"250\" height=\"100\" alt=\"\" data-alt=\"Logo van Acer\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-carthago-ict.png\" width=\"300\" height=\"166\" alt=\"\" data-alt=\"Logo van Carthago ICT\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-alpina.png\" width=\"205\" height=\"227\" alt=\"\" data-alt=\"Logo van Alpina Group\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-ambiq-300x180.png\" width=\"300\" height=\"180\" alt=\"\" data-alt=\"Logo van Ambiq\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-ami-kappers-300x158.png\" width=\"300\" height=\"158\" alt=\"\" data-alt=\"Logo van Ami Kappers\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-beweging-3-0-300x107.png\" width=\"300\" height=\"107\" alt=\"\" data-alt=\"Logo van Beweging 3.0\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-big-bazar-300x180.jpg\" width=\"300\" height=\"180\" alt=\"\" data-alt=\"Logo van Big Bazar\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-blokker-300x61.png\" width=\"300\" height=\"61\" alt=\"\" data-alt=\"Logo van Blokker\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-bravo-beveiliging.png\" width=\"292\" height=\"173\" alt=\"\" data-alt=\"Logo van Bravo Beveiliging\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-bryder-300x110.png\" width=\"300\" height=\"110\" alt=\"\" data-alt=\"Logo van Bryder\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-cirqll-300x129.png\" width=\"300\" height=\"129\" alt=\"\" data-alt=\"Logo van Cirqll\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-diezit.png\" width=\"225\" height=\"225\" alt=\"\" data-alt=\"Logo van Diezit\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-differit.png\" width=\"235\" height=\"130\" alt=\"\" data-alt=\"Logo van Differit\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-dole-300x161.png\" width=\"300\" height=\"161\" alt=\"\" data-alt=\"Logo van Dole\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-drukwerkdeal-300x64.png\" width=\"300\" height=\"64\" alt=\"\" data-alt=\"Logo van Drukwerkdeal.nl\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-dumocom.jpg\" width=\"277\" height=\"182\" alt=\"\" data-alt=\"Logo van Dumocom\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-engie-300x101.png\" width=\"300\" height=\"101\" alt=\"\" data-alt=\"Logo van ENGIE\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-ggd-noord-en-oost-gelderland-300x123.png\" width=\"300\" height=\"123\" alt=\"\" data-alt=\"Logo van GGD Noord- en Oost-Gelderland\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-heerze-nieland-300x74.jpg\" width=\"300\" height=\"74\" alt=\"\" data-alt=\"Logo van Heerze + Nieland\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-hendriksen-300x196.png\" width=\"300\" height=\"196\" alt=\"\" data-alt=\"Logo van Hendriksen Accountants en Adviseurs\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-ikt.png\" width=\"281\" height=\"179\" alt=\"\" data-alt=\"Logo van IKT\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-ignite-group-300x156.png\" width=\"300\" height=\"156\" alt=\"\" data-alt=\"Logo van Ignite Group\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-infotopics-300x120.png\" width=\"300\" height=\"120\" alt=\"\" data-alt=\"Logo van Infotopics\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-lanserstrio-300x54.png\" width=\"300\" height=\"54\" alt=\"\" data-alt=\"Logo van Lansers Trio\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-quadrum-300x235.png\" width=\"300\" height=\"235\" alt=\"\" data-alt=\"Logo van Quadrum\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-mad.png\" width=\"180\" height=\"180\" alt=\"\" data-alt=\"Logo van MAD Media Art Design\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-mlys.png\" width=\"79\" height=\"25\" alt=\"\" data-alt=\"Logo van MLYS\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-mirage-retail-group.png\" width=\"268\" height=\"188\" alt=\"\" data-alt=\"Logo van Mirage Retail Group\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-nx-filtration-300x43.png\" width=\"300\" height=\"43\" alt=\"\" data-alt=\"Logo van NX Filtration\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-nijhuis-bouw-300x158.png\" width=\"300\" height=\"158\" alt=\"\" data-alt=\"Logo van Nijhuis Bouw\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-organon-300x108.png\" width=\"300\" height=\"108\" alt=\"\" data-alt=\"Logo van Organon\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-roc-nijmegen.png\" width=\"276\" height=\"138\" alt=\"\" data-alt=\"Logo van ROC Nijmegen\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-soweco-300x125.png\" width=\"300\" height=\"125\" alt=\"\" data-alt=\"Logo van SOWECO\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-stichting-carmelcollege.png\" width=\"225\" height=\"225\" alt=\"\" data-alt=\"Logo van Stichting Carmelcollege\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-swung.png\" width=\"215\" height=\"234\" alt=\"\" data-alt=\"Logo van Swung\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-trimm-300x156.png\" width=\"300\" height=\"156\" alt=\"\" data-alt=\"Logo van TRIMM\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-toelevering-online-300x59.png\" width=\"300\" height=\"59\" alt=\"\" data-alt=\"Logo van Toelevering Online\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-veolia-300x101.jpg\" width=\"300\" height=\"101\" alt=\"\" data-alt=\"Logo van Veolia\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-addcomm-group-300x105.png\" width=\"300\" height=\"105\" alt=\"\" data-alt=\"Logo van AddComm Group\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-nlc-300x169.png\" width=\"300\" height=\"169\" alt=\"\" data-alt=\"Logo van NLC\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-djopzz.png\" width=\"200\" height=\"200\" alt=\"\" data-alt=\"Logo van Djopzz\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-engineero.png\" width=\"223\" height=\"138\" alt=\"\" data-alt=\"Logo van Engineero\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-ds-it.png\" width=\"200\" height=\"200\" alt=\"\" data-alt=\"Logo van DS-IT\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-felloo-300x124.png\" width=\"300\" height=\"124\" alt=\"\" data-alt=\"Logo van Felloo\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-forque.png\" width=\"200\" height=\"200\" alt=\"\" data-alt=\"Logo van Forque\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-geurtsen.png\" width=\"180\" height=\"89\" alt=\"\" data-alt=\"Logo van Geurtsen\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-leger-des-heils-300x300.png\" width=\"300\" height=\"300\" alt=\"\" data-alt=\"Logo van Leger des Heils\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-gemeente-staphorst.png\" width=\"290\" height=\"174\" alt=\"\" data-alt=\"Logo van Gemeente Staphorst\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-saxion-300x129.png\" width=\"300\" height=\"129\" alt=\"\" data-alt=\"Logo van Saxion\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-tmz.png\" width=\"225\" height=\"225\" alt=\"\" data-alt=\"Logo van TMZ\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-van-der-valk-international-300x75.png\" width=\"300\" height=\"75\" alt=\"\" data-alt=\"Logo van Van der Valk International\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-viacomcbs-300x225.png\" width=\"300\" height=\"225\" alt=\"\" data-alt=\"Logo van ViacomCBS\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-welstee.png\" width=\"150\" height=\"137\" alt=\"\" data-alt=\"Logo van Welstee\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-eijsink-300x168.png\" width=\"300\" height=\"168\" alt=\"\" data-alt=\"Logo van Eijsink\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-elektramat-300x97.png\" width=\"300\" height=\"97\" alt=\"\" data-alt=\"Logo van Elektramat\" decoding=\"async\" fetchpriority=\"low\"></li><li class=\"nx-logos__item\"><img src=\"http://nexr.local/wp-content/uploads/2026/12/klant-synsel-techniek-300x157.jpg\" width=\"300\" height=\"157\" alt=\"\" data-alt=\"Logo van Synsel Techniek\" decoding=\"async\" fetchpriority=\"low\"></li></ul></div></div></div>"
+                            },
+                            "elements": [],
+                            "widgetType": "html"
+                        },
+                        {
+                            "id": "4fd2b81",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "569ac4a",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Ontdek de NexR aanpak",
+                                        "link": {
+                                            "url": "http://nexr.local/wat-we-doen/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--primary"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                },
+                                {
+                                    "id": "6b6174a",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Download het gratis boekje",
+                                        "link": {
+                                            "url": "http://nexr.local/downloads/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--dark"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        },
+                        {
+                            "id": "2c01baf",
+                            "elType": "widget",
+                            "settings": {
+                                "html": "<div class=\"nx-hero-icons\" aria-hidden=\"true\"><svg class=\"nx-oicon nx-oicon--structuur \" viewBox=\"0 0 274 274\" aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\"><path d=\"M16.15 257.06h241.88V15.18H16.15v241.88Zm194.93-46.95H63.11V62.13h147.97v147.98Z\"/></svg><svg class=\"nx-oicon nx-oicon--strategie \" viewBox=\"330 -10 290 296\" aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\"><polygon points=\"468.51 0 435.32 33.2 517.55 115.43 340.14 115.43 340.14 162.38 516.52 162.38 435.32 243.59 468.51 276.79 606.91 138.39 468.51 0\"/></svg><svg class=\"nx-oicon nx-oicon--mens \" viewBox=\"-8 336 272 286\" aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\"><path d=\"M185.65 346.19c-16.68 0-32.78 4.48-46.82 12.84-14.12-8.5-30.34-13.04-47.17-13.04C41.12 345.99 0 387.11 0 437.65c0 21.79 7.78 42.91 21.9 59.45.3.36.61.72.89 1.03 2.42 2.76 5.03 5.4 7.78 7.85l108.26 108.26 109.88-109.88c1.27-1.2 2.52-2.45 3.73-3.74 1.09-1.17 2.15-2.35 3.17-3.57 13.99-16.52 21.69-37.54 21.69-59.2 0-50.54-41.11-91.65-91.65-91.65m34.12 120.53c-.5.6-1.02 1.18-1.54 1.73-.64.68-1.3 1.34-1.98 1.98l-77.42 77.41-75.56-75.56-1.1-1.04c-1.45-1.27-2.83-2.65-4.14-4.14l-.39-.46c-6.89-8.07-10.68-18.37-10.68-29 0-24.65 20.05-44.71 44.7-44.71 11.56 0 22.53 4.4 30.88 12.38l16.15 15.43 16.21-15.36c8.34-7.9 19.25-12.25 30.75-12.25 24.65 0 44.7 20.05 44.7 44.7 0 10.57-3.76 20.82-10.58 28.88\"/></svg><svg class=\"nx-oicon nx-oicon--bedoeling \" viewBox=\"330 341 282 282\" aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\"><path d=\"M471.37 351.76c-71.97 0-130.53 58.55-130.53 130.53s58.56 130.53 130.53 130.53 130.53-58.56 130.53-130.53-58.56-130.53-130.53-130.53m0 214.11c-46.09 0-83.58-37.5-83.58-83.58s37.49-83.58 83.58-83.58 83.58 37.49 83.58 83.58-37.49 83.58-83.58 83.58\"/></svg></div>"
+                            },
+                            "elements": [],
+                            "widgetType": "html"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "762250e",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "fe21ae6",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "id": 8,
+                                    "url": "http://nexr.local/wp-content/uploads/2026/12/nexr-henk-presenteert.jpg"
+                                },
+                                "image_size": "large",
+                                "_css_classes": "nx-img-rounded nx-img-tall nx-img-accent nx-focus-top"
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "4edea30",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-split nx-why",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "28fcd60",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "e24eece",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Herken je dit?",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "28e59b1",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Waarom zou je met NexR werken?",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "13b9b8b",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Wij zijn er voor ambitieuze organisaties die om hulp durven vragen. Herken je een van deze vragen? Dan helpen we je verder.</p>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "b177090",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "8f36619",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Durf te connecten",
+                                        "link": {
+                                            "url": "http://nexr.local/contact/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--primary"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "0093363",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "5477005",
+                            "elType": "widget",
+                            "settings": {
+                                "html": "<ul class=\"nx-pains\" role=\"list\"><li>“We zijn vooral bezig met het oplossen van acute problemen.”</li><li>“Mijn team ervaart structureel een hoge werkdruk. Hoe pakken we dat aan?”</li><li>“We willen groeien, maar waar beginnen we?”</li><li>“Hoe behouden we ons beste talent?”</li><li>“Hoe zorgen we dat medewerkers open uitspreken wat er speelt?”</li></ul>"
+                            },
+                            "elements": [],
+                            "widgetType": "html"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "d040bc0",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--tight-top",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "0ede10c",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "f015905",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Wat we doen",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "8d4c3a7",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Waar we je mee helpen",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "2a1446c",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-grid-4"
+                    },
+                    "elements": [
+                        {
+                            "id": "a4e1113",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "a3b73dc",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Perspectief",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "9437212",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Advies op maat. We brengen je organisatie scherp in kaart, zeggen eerlijk wat we zien en geven je een concrete route vooruit.</p>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                },
+                                {
+                                    "id": "ab90ca9",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p><a href=\"http://nexr.local/wat-we-doen/#aanbod\">Lees meer over het Perspectief</a></p>",
+                                        "_css_classes": "nx-textlink-w"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        },
+                        {
+                            "id": "2c817c9",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "4fd93a9",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Programma",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "1f1f23a",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Een maatwerkcombinatie van training, coaching en consultancy die één of meer elementen naar een hoger niveau brengt. Zo ontstaat een krachtiger, samenhangend geheel.</p>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                },
+                                {
+                                    "id": "9d806a6",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p><a href=\"http://nexr.local/wat-we-doen/#aanbod\">Lees meer over het Programma</a></p>",
+                                        "_css_classes": "nx-textlink-w"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        },
+                        {
+                            "id": "d20856a",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "0cdc867",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Partnership",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "055d5b1",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Je benut ons als kritische en kundige partner. We blijven je op de voet volgen en geven gevraagd én ongevraagd feedback.</p>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                },
+                                {
+                                    "id": "caeeb87",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p><a href=\"http://nexr.local/wat-we-doen/#aanbod\">Lees meer over het Partnership</a></p>",
+                                        "_css_classes": "nx-textlink-w"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        },
+                        {
+                            "id": "cd21b4b",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "b162952",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "The Predictive Index®",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "525c0b2",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Inzicht &amp; training van gedrag. Niet gokken, maar echt weten wat jouw mensen drijft, zodat je de hele HR-cyclus data-gedreven inricht.</p>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                },
+                                {
+                                    "id": "66b7ca5",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p><a href=\"http://nexr.local/the-predictive-index/\">Ontdek The Predictive Index</a></p>",
+                                        "_css_classes": "nx-textlink-w"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "65192e9",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "609ff36",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "372ccaa",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Klantervaringen",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "87b52fc",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Wat klanten over ons zeggen",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "db0af60",
+                    "elType": "widget",
+                    "settings": {
+                        "shortcode": "[nexr_testimonials ids=\"44,45,46\"]"
+                    },
+                    "elements": [],
+                    "widgetType": "shortcode"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "f2dae9c",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "f11c771",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "27eda63",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Hoe we werken",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "1ffa6ba",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Vier elementen in samenhang",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "84de453",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>We gaan samen op zoek naar de juiste combinatie van vier cruciale elementen voor een duurzaam succesvolle organisatie: bedoeling, strategie, structuur en de mens. Het gaat altijd om het geheel.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "9887236",
+                    "elType": "widget",
+                    "settings": {
+                        "shortcode": "[nexr_optimum links=\"0\"]"
+                    },
+                    "elements": [],
+                    "widgetType": "shortcode"
+                },
+                {
+                    "id": "bf03794",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-btns"
+                    },
+                    "elements": [
+                        {
+                            "id": "5aa26ac",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "Bekijk wat we doen",
+                                "link": {
+                                    "url": "http://nexr.local/wat-we-doen/",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "_css_classes": "nx-ebtn nx-ebtn--dark"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "615259d",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-split",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "ea1d5eb",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col nx-reveal"
+                    },
+                    "elements": [
+                        {
+                            "id": "40be4dc",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "The Predictive Index®",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "ffa92e7",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Betere beslissingen over mensen, op basis van data",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "4c4db50",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>The Predictive Index (PI) geeft inzicht in gedrag, drijfveren en cognitief vermogen binnen je team. Dat helpt bij werving en selectie, talentontwikkeling en teamontwikkeling. NexR is Elite Associate partner van Humanostics en levert The Predictive Index aan haar klanten.</p>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "04671e1",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "fdcac94",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Ontdek The Predictive Index",
+                                        "link": {
+                                            "url": "http://nexr.local/the-predictive-index/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--primary"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                },
+                                {
+                                    "id": "c403033",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Probeer gratis de PI-vragenlijst",
+                                        "link": {
+                                            "url": "http://nexr.local/pi-vragenlijst/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--ghost"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "3a6c5ec",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "b27c44c",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "id": 9,
+                                    "url": "http://nexr.local/wp-content/uploads/2026/12/nexr-pi-event-zaal.jpg"
+                                },
+                                "image_size": "large",
+                                "_css_classes": "nx-img-rounded nx-img-wide nx-reveal"
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "e195987",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--pink nx-split",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "b82bf29",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "5aa194a",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Gratis boekje",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "de83200",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Durf te connecten: het NexR-boekje",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "1d66409",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Lees in je eigen tempo over het NexR-model, onze aanpak en ervaringen van klanten. Laat je e-mailadres achter en je ontvangt direct een persoonlijke downloadlink.</p>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "c7c081c",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-form-panel"
+                    },
+                    "elements": [
+                        {
+                            "id": "e4d239c",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[nexr_form type=\"booklet\" booklet=\"33\" compact=\"1\" id=\"home\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "162055e",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "5ac3d42",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "bb9e264",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Kennisbank",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "68100d4",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Lees verder over teams en organisaties",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "e5abfe5",
+                    "elType": "widget",
+                    "settings": {
+                        "block": "posts",
+                        "count": 3
+                    },
+                    "elements": [],
+                    "widgetType": "nexr_block"
+                },
+                {
+                    "id": "d67b837",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-btns"
+                    },
+                    "elements": [
+                        {
+                            "id": "8141cf0",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "Naar de kennisbank",
+                                "link": {
+                                    "url": "http://nexr.local/kennisbank/",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "_css_classes": "nx-ebtn nx-ebtn--ghost"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "6fcf60b",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--dark nx-center",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "1860a2f",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow nx-center"
+                    },
+                    "elements": [
+                        {
+                            "id": "65351c5",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Durf te connecten",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "44a58ec",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Zullen we kennismaken?",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "6dbaa0b",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Vertel ons waar je team of organisatie nu staat. We denken graag vrijblijvend met je mee.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "f9a5743",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "789de77",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Neem contact op",
+                                        "link": {
+                                            "url": "http://nexr.local/contact/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--primary"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                },
+                                {
+                                    "id": "268d6c6",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Bel 085 130 79 56",
+                                        "link": {
+                                            "url": "tel:0851307956",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--light"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

@@ -1,0 +1,997 @@
+{
+    "title": "Wat we doen",
+    "slug": "wat-we-doen",
+    "status": "publish",
+    "modified": "2026-12-21 15:11:27",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "a6d772f",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-page-head nx-split",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "382854c",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "757c689",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Wat we doen",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "1f16fea",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Adviseren, coachen en trainen",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "1124fdc",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Samen, bedrijfskundig en net even anders. NexR ondersteunt je met raad en daad om vandaag te presteren en morgen relevant te blijven.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "fef292c",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "3dd919c",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Plan een kennismaking",
+                                        "link": {
+                                            "url": "http://nexr.local/contact/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--primary"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                },
+                                {
+                                    "id": "ec47f96",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Download het boekje",
+                                        "link": {
+                                            "url": "http://nexr.local/downloads/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--ghost"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "332a6be",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "b463de5",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "id": 10,
+                                    "url": "http://nexr.local/wp-content/uploads/2026/12/nexr-sessie-2.jpg"
+                                },
+                                "image_size": "large",
+                                "_css_classes": "nx-img-rounded nx-img-wide"
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "4b45aec",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "5de436c",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "689cf59",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Het NexR-model",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "1a4c8bc",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Jouw organisatie onder de loep",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "a57bbf7",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>We bekijken je organisatie van alle kanten. Bij onderdelen die wankelen, kijken we wat er nodig is om ze te verstevigen en meer in balans te brengen met het geheel. Soms staat een onderdeel juist té stevig: wat vandaag je sterkste kant is, kan morgen je grootste obstakel zijn.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "57e9bbd",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-grid-2"
+                    },
+                    "elements": [
+                        {
+                            "id": "e4da456",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "9969e9e",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "html": "<div class=\"nx-card-icon\"><svg class=\"nx-oicon nx-oicon--bedoeling \" viewBox=\"330 341 282 282\" aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\"><path d=\"M471.37 351.76c-71.97 0-130.53 58.55-130.53 130.53s58.56 130.53 130.53 130.53 130.53-58.56 130.53-130.53-58.56-130.53-130.53-130.53m0 214.11c-46.09 0-83.58-37.5-83.58-83.58s37.49-83.58 83.58-83.58 83.58 37.49 83.58 83.58-37.49 83.58-83.58 83.58\"/></svg></div>"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "html"
+                                },
+                                {
+                                    "id": "790be16",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Bedoeling",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "7e0ae79",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Waarom wil je er zijn als organisatie? Wat is je meerwaarde voor de samenleving, en wat maakt dat medewerkers er elke dag helemaal voor gaan?</p><p><strong>NexR helpt je de bedoeling van je organisatie op tafel te krijgen en zo te verwoorden dat het een krachtige bron is en blijft voor motivatie en inspiratie.</strong></p>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        },
+                        {
+                            "id": "a2e6365",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "bb4e97f",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "html": "<div class=\"nx-card-icon\"><svg class=\"nx-oicon nx-oicon--strategie \" viewBox=\"330 -10 290 296\" aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\"><polygon points=\"468.51 0 435.32 33.2 517.55 115.43 340.14 115.43 340.14 162.38 516.52 162.38 435.32 243.59 468.51 276.79 606.91 138.39 468.51 0\"/></svg></div>"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "html"
+                                },
+                                {
+                                    "id": "44d9b84",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Strategie",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "ae755e3",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Hoe positioneer je je organisatie richting de buitenwereld? Hoe wil je je doelen bereiken, en welke aanpak en welk tijdpad kies je?</p><p><strong>NexR helpt je om doelen, acties en resultaten logisch en stevig met elkaar te verbinden, met reële én aansprekende subdoelen.</strong></p>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        },
+                        {
+                            "id": "8b493de",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "cc621bf",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "html": "<div class=\"nx-card-icon\"><svg class=\"nx-oicon nx-oicon--structuur \" viewBox=\"0 0 274 274\" aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\"><path d=\"M16.15 257.06h241.88V15.18H16.15v241.88Zm194.93-46.95H63.11V62.13h147.97v147.98Z\"/></svg></div>"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "html"
+                                },
+                                {
+                                    "id": "58f50ed",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Structuur",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "e1b9276",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Hoe orden je functies, taken en processen? Hoe hangen alle vitale onderdelen samen, en hoe zorgen ze voor een duurzaam leerklimaat?</p><p><strong>NexR helpt je één samenhangend geheel te maken van taken en processen, afgestemd op de mens, de strategie en de bedoeling.</strong></p>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        },
+                        {
+                            "id": "da328bf",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "75e18a1",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "html": "<div class=\"nx-card-icon\"><svg class=\"nx-oicon nx-oicon--mens \" viewBox=\"-8 336 272 286\" aria-hidden=\"true\" focusable=\"false\" fill=\"currentColor\"><path d=\"M185.65 346.19c-16.68 0-32.78 4.48-46.82 12.84-14.12-8.5-30.34-13.04-47.17-13.04C41.12 345.99 0 387.11 0 437.65c0 21.79 7.78 42.91 21.9 59.45.3.36.61.72.89 1.03 2.42 2.76 5.03 5.4 7.78 7.85l108.26 108.26 109.88-109.88c1.27-1.2 2.52-2.45 3.73-3.74 1.09-1.17 2.15-2.35 3.17-3.57 13.99-16.52 21.69-37.54 21.69-59.2 0-50.54-41.11-91.65-91.65-91.65m34.12 120.53c-.5.6-1.02 1.18-1.54 1.73-.64.68-1.3 1.34-1.98 1.98l-77.42 77.41-75.56-75.56-1.1-1.04c-1.45-1.27-2.83-2.65-4.14-4.14l-.39-.46c-6.89-8.07-10.68-18.37-10.68-29 0-24.65 20.05-44.71 44.7-44.71 11.56 0 22.53 4.4 30.88 12.38l16.15 15.43 16.21-15.36c8.34-7.9 19.25-12.25 30.75-12.25 24.65 0 44.7 20.05 44.7 44.7 0 10.57-3.76 20.82-10.58 28.88\"/></svg></div>"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "html"
+                                },
+                                {
+                                    "id": "6f5f487",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Mens & Leiderschap",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "638cb80",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p>Welk type leiderschap kenmerkt jouw organisatie? Hoe verlopen besluitvorming, communicatie en samenwerking, en hoe stimuleer je werkplezier en ontwikkeling?</p><p><strong>NexR helpt je het potentieel van je medewerkers in kaart te brengen en te benutten, zodat medewerkers én organisatie blijven groeien.</strong></p>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "d8b692f",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft",
+                "html_tag": "section",
+                "_element_id": "aanbod"
+            },
+            "elements": [
+                {
+                    "id": "fbc12d5",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "babb9e1",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Ons aanbod",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "7688ab0",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Vier dingen waar we goed in zijn",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "39d46c5",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Elk traject is maatwerk. We sluiten aan op wat er al is: geen moeilijk gedoe, to-the-point en bruikbaar.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "5cd6ad7",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-grid-2"
+                    },
+                    "elements": [
+                        {
+                            "id": "1eb5466",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal nx-card-box--accent"
+                            },
+                            "elements": [
+                                {
+                                    "id": "c679750",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Perspectief",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "8648a4f",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p><strong>Advies: scherp zien waar je staat.</strong> We kijken van alle kanten naar je organisatie en zeggen eerlijk wat we zien: wat werkt, wat schuurt en wat morgen je obstakel kan worden. Je krijgt een concrete route: welke stap eerst komt, en waarom.</p><ul class=\"nx-checklist\"><li>Afhankelijk van de omvang: online vragenlijsten, observaties en (groeps)interviews</li><li>Terugkoppeling van huidige kwaliteiten en kansen</li><li>Een concreet plan met activiteiten en fasering</li></ul>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                },
+                                {
+                                    "id": "0d0f0fa",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p><a href=\"http://nexr.local/contact/\">Vraag naar de mogelijkheden</a></p>",
+                                        "_css_classes": "nx-textlink-w"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        },
+                        {
+                            "id": "ee76b02",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "56def26",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Programma",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "c74082f",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p><strong>Training, coaching en advies op maat.</strong> Trainings-, coaching- en consultancy-activiteiten die één of meer elementen naar een hoger niveau brengen, altijd in samenhang met de andere drie.</p><ul class=\"nx-checklist\"><li>Trainingen: extern, in-company en op maat</li><li>Coaching: individueel en in teams</li><li>Advies: praktisch, realistisch en toepasbaar</li></ul>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                },
+                                {
+                                    "id": "06049d1",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p><a href=\"http://nexr.local/contact/\">Vraag naar de mogelijkheden</a></p>",
+                                        "_css_classes": "nx-textlink-w"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        },
+                        {
+                            "id": "be2e1ec",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "d2dfd9e",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Partnership",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "539654e",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p><strong>Je kritische en kundige partner.</strong> Een plan is pas waardevol als het gebeurt. We blijven je op de voet volgen, coachen je team en leidinggevenden en geven gevraagd én ongevraagd feedback. Zo blijf je inspelen op veranderingen en blijf je morgen relevant.</p><ul class=\"nx-checklist\"><li>Individuele coaching en teamcoaching</li><li>Teamdagen en intervisie</li><li>Structurele feedback op bedoeling, strategie, structuur en mens</li></ul>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                },
+                                {
+                                    "id": "803f446",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p><a href=\"http://nexr.local/contact/\">Vraag naar de mogelijkheden</a></p>",
+                                        "_css_classes": "nx-textlink-w"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        },
+                        {
+                            "id": "5b6806b",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "5d983be",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "The Predictive Index®",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "bd7e9b3",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p><strong>Inzicht &amp; training van gedrag.</strong> Niet gokken, maar echt weten. The Predictive Index is een wetenschappelijk onderbouwde, betrouwbare én gebruikersvriendelijke methode voor assessments van drijfveren en cognitief vermogen. Als Elite Associate partner van Humanostics leveren we The Predictive Index® én trainen we jouw mensen erin, zodat je de hele HR-cyclus data-gedreven inricht.</p><ul class=\"nx-checklist\"><li>Training in het gebruik van The Predictive Index</li><li>Hulp bij werving en selectie, talent- en teamontwikkeling</li><li>Begeleiding tot je er zelfstandig mee werkt</li></ul>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                },
+                                {
+                                    "id": "414ae4d",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<p><a href=\"http://nexr.local/the-predictive-index/\">Meer over The Predictive Index</a></p>",
+                                        "_css_classes": "nx-textlink-w"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "ef8bcc5",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-split",
+                "html_tag": "section",
+                "_element_id": "programmas"
+            },
+            "elements": [
+                {
+                    "id": "356e722",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col nx-reveal"
+                    },
+                    "elements": [
+                        {
+                            "id": "729e4aa",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Programma’s",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "b10745e",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Waar we je mee helpen",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "d22dae1",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>We geven advies, coachen en trainen (management)teams naar:</p><ul class=\"nx-checklist\"><li><strong>Een passende organisatiestructuur</strong>: (her)structureren van taken, leren, besturen en HRM.</li><li><strong>Een kansrijke en gedragen strategie</strong>: doelen, acties en resultaten continu met elkaar verbinden.</li><li><strong>Bewust leiderschap, samenwerken en besluiten nemen</strong>: zelfinzicht, bewust gedrag en daadkrachtige besluitvorming.</li><li><strong>Een impactvolle bedoeling</strong>: de dieperliggende betekenis van je organisatie (her)formuleren.</li></ul>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "b262deb",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "0585600",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-card-box nx-reveal"
+                            },
+                            "elements": [
+                                {
+                                    "id": "0abbd4e",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "title": "Coaching en training",
+                                        "header_size": "h3",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "heading"
+                                },
+                                {
+                                    "id": "315bbe0",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "editor": "<ul class=\"nx-checklist\"><li>Individuele coaching, zoals leiderschapscoaching en systemische coaching</li><li>Teamcoaching en teamdagen die samenwerking versterken</li><li>Trainingen in bewust leiderschap, coachend leidinggeven en besluitvorming</li><li>Training en begeleiding in het gebruik van The Predictive Index</li></ul>",
+                                        "_css_classes": ""
+                                    },
+                                    "elements": [],
+                                    "widgetType": "text-editor"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "226d4b6",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--dark nx-split",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "2afcc6f",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "ab6b708",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Diagnose en intake",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "dfc2508",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Begin met een goed gesprek",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "22dbd75",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Weet je nog niet precies waar je moet beginnen? In een vrijblijvend kennismakingsgesprek verkennen we samen waar je organisatie staat en of een Perspectief de logische eerste stap is.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "cc83c52",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "2ab677e",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Plan een kennismaking",
+                                        "link": {
+                                            "url": "http://nexr.local/contact/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--primary"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                },
+                                {
+                                    "id": "d884267",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Lees eerst het boekje",
+                                        "link": {
+                                            "url": "http://nexr.local/downloads/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--light"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "d48beda",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "496cba0",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "id": 356,
+                                    "url": "http://nexr.local/wp-content/uploads/2026/12/nexr-kennismaking-gesprek.jpg"
+                                },
+                                "image_size": "large",
+                                "_css_classes": "nx-img-rounded nx-img-wide nx-focus-top nx-reveal"
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "a50f75e",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "f83fc22",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "f5f5c2e",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Klantervaringen",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "9a79ac4",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Wat klanten zeggen",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "56c62e4",
+                    "elType": "widget",
+                    "settings": {
+                        "shortcode": "[nexr_testimonials ids=\"47,48,49,50\"]"
+                    },
+                    "elements": [],
+                    "widgetType": "shortcode"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "95bc53b",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "361d3b9",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "b6e8e1e",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Verder lezen",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "20f1ff7",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Uit de kennisbank",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "e635bdb",
+                    "elType": "widget",
+                    "settings": {
+                        "block": "posts",
+                        "count": 3
+                    },
+                    "elements": [],
+                    "widgetType": "nexr_block"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "5f668b2",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--dark nx-center",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "4aa01a8",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow nx-center"
+                    },
+                    "elements": [
+                        {
+                            "id": "d59ed6a",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Zullen we kennismaken?",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "3dc36f9",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Vertel ons waar je team of organisatie staat. We denken graag vrijblijvend met je mee.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "5e2be26",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "ee3c2b9",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Neem contact op",
+                                        "link": {
+                                            "url": "http://nexr.local/contact/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--primary"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

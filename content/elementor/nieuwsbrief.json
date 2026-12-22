@@ -1,0 +1,102 @@
+{
+    "title": "Nieuwsbrief",
+    "slug": "nieuwsbrief",
+    "status": "publish",
+    "modified": "2026-12-21 15:11:30",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "08bb3fc",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-page-head",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "23f12e6",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "d8d0102",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Nieuwsbrief",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "ca4c7df",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Nieuwsbrief van NexR",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "b709810",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Hieronder zie je de status van je inschrijving.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "5f49d65",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[nexr_thanks type=\"newsletter_confirmed\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        },
+                        {
+                            "id": "f67a7d1",
+                            "elType": "container",
+                            "settings": {
+                                "content_width": "full",
+                                "css_classes": "nx-btns"
+                            },
+                            "elements": [
+                                {
+                                    "id": "f83ed8a",
+                                    "elType": "widget",
+                                    "settings": {
+                                        "text": "Naar de homepage",
+                                        "link": {
+                                            "url": "http://nexr.local/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_css_classes": "nx-ebtn nx-ebtn--ghost"
+                                    },
+                                    "elements": [],
+                                    "widgetType": "button"
+                                }
+                            ],
+                            "isInner": false
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

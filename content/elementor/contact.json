@@ -1,0 +1,152 @@
+{
+    "title": "Contact",
+    "slug": "contact",
+    "status": "publish",
+    "modified": "2026-12-21 15:11:28",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "c6595d4",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-page-head",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "be8e989",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "36ab732",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Contact",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "18990b6",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Zullen we kennismaken?",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "9134434",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Vertel ons kort waar je team of organisatie staat of waar je vraag over gaat. We nemen contact met je op, op de manier die jij kiest.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "65ff5d9",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-split nx-section--tight",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "7957efb",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-form-panel"
+                    },
+                    "elements": [
+                        {
+                            "id": "758cdf3",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[nexr_form type=\"contact\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "1a3a228",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "cf736f2",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Liever direct contact?",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "25fdf53",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p><strong>NexR</strong><br>Hulsmaatstraat 60<br>7523 WG Enschede</p><p>E-mail: <a href=\"mailto:info@nexr.nl\">info@nexr.nl</a><br>Telefoon: <a href=\"tel:0851307956\">085 130 79 56</a></p>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "8d8dd2e",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Ook interessant",
+                                "header_size": "h3",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "f28920b",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<ul class=\"nx-checklist\"><li><a href=\"http://nexr.local/pi-vragenlijst/\">Probeer de PI-vragenlijst</a></li><li><a href=\"http://nexr.local/downloads/\">Download het gratis boekje</a></li><li><a href=\"http://nexr.local/wie-zijn-we/#partner-worden\">Word partner van NexR</a></li></ul>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

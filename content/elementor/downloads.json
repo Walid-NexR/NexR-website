@@ -1,0 +1,163 @@
+{
+    "title": "Downloads",
+    "slug": "downloads",
+    "status": "publish",
+    "modified": "2026-12-21 15:11:28",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "ebe9de5",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-page-head",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "fe76d6b",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "ecdde38",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Gratis downloads",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "f1f8ee2",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Lees verder in je eigen tempo",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "7db31b0",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Vraag een boekje aan en je ontvangt per e-mail een persoonlijke downloadlink. We vragen alleen je e-mailadres; je voornaam is optioneel.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "e1e6d64",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--tight",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "2ddbf4d",
+                    "elType": "widget",
+                    "settings": {
+                        "block": "booklets"
+                    },
+                    "elements": [],
+                    "widgetType": "nexr_block"
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "c85ece1",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-split",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "f9d620c",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "8004bc3",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Aanvragen",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "b2c271d",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Ontvang je boekje",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "5e83ede",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<ul class=\"nx-checklist\"><li>Je ontvangt een persoonlijke link die enkele dagen geldig is.</li><li>De nieuwsbrief is een aparte keuze en staat standaard uit.</li><li>Je aanvraag bewaren we tijdelijk en daarna wordt hij automatisch verwijderd.</li></ul>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "f81848d",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-form-panel"
+                    },
+                    "elements": [
+                        {
+                            "id": "8d7c649",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[nexr_form type=\"booklet\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

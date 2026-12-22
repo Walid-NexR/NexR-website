@@ -1,0 +1,97 @@
+{
+    "title": "Probeer de PI-vragenlijst",
+    "slug": "pi-vragenlijst",
+    "status": "publish",
+    "modified": "2026-12-21 15:11:29",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "947a4e1",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-page-head nx-split",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "bdc1ff3",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-col"
+                    },
+                    "elements": [
+                        {
+                            "id": "e2fe7d0",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "The Predictive Index®",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "12e200f",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Probeer de PI-vragenlijst",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "504aca8",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Ervaar zelf hoe The Predictive Index werkt. Vul je gegevens in en je gaat direct door naar de gedragsvragenlijst. Daarna nemen we contact met je op om de uitkomst toe te lichten.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "211b00e",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<ul class=\"nx-checklist\"><li>Je vult de vragenlijst online in.</li><li>De uitkomst bespreken we persoonlijk met je.</li><li>Vrijblijvend: je zit nergens aan vast.</li></ul>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "5523c67",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-form-panel"
+                    },
+                    "elements": [
+                        {
+                            "id": "9dcc8ee",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[nexr_form type=\"assessment\"]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}
