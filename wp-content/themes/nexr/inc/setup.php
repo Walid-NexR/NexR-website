@@ -31,6 +31,25 @@ add_action( 'after_setup_theme', static function () {
 	add_image_size( 'nexr-hero', 1920, 1080, false );
 } );
 
+/*
+ * Staande foto's niet in het midden bijsnijden maar hoger: bij liggende uitsneden
+ * (kaarten, uitgelichte afbeelding) vallen gezichten anders weg.
+ */
+add_filter( 'image_resize_dimensions', static function ( $out, $orig_w, $orig_h, $dest_w, $dest_h, $crop ) {
+	if ( true !== $crop || $orig_h <= $orig_w || ! $dest_w || ! $dest_h || $dest_w > $orig_w || $dest_h > $orig_h ) {
+		return $out;
+	}
+	$ratio  = max( $dest_w / $orig_w, $dest_h / $orig_h );
+	$crop_w = (int) round( $dest_w / $ratio );
+	$crop_h = (int) round( $dest_h / $ratio );
+	if ( $crop_h >= $orig_h ) {
+		return $out;
+	}
+	$src_x = (int) floor( ( $orig_w - $crop_w ) / 2 );
+	$src_y = (int) floor( ( $orig_h - $crop_h ) * 0.2 );
+	return [ 0, 0, $src_x, $src_y, (int) $dest_w, (int) $dest_h, $crop_w, $crop_h ];
+}, 10, 6 );
+
 $GLOBALS['content_width'] = 760;
 
 /* Stijlen en scripts ------------------------------------------------------- */
