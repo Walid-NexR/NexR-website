@@ -351,7 +351,8 @@ class Nexr_Admin_Portal {
 		<div class="nx-admin__actions">
 			<?php
 			$actions = [
-				[ 'edit_posts', 'post-new.php', 'welcome-write-blog', 'Artikel toevoegen', 'Nieuw kennisbankartikel als concept' ],
+				[ 'edit_posts', 'admin.php?page=nexr-blog', 'welcome-write-blog', 'Blog schrijven', 'In vijf stappen, met foto en Google-check' ],
+				[ 'edit_pages', 'admin.php?page=nexr-agenda', 'calendar-alt', 'Agenda', 'Afspraak inplannen voor een klant' ],
 				[ Nexr_Post_Types::CAP, 'edit.php?post_type=nexr_submission', 'email-alt2', 'Aanvragen bekijken', 'Contact, boekjes, partners en meer' ],
 				[ 'edit_pages', 'edit.php?post_type=nexr_booklet', 'book-alt', 'Boekje beheren', 'Titel, bestand en status' ],
 				[ 'edit_pages', 'edit.php?post_type=page', 'admin-page', 'Pagina aanpassen', 'Openen in Elementor' ],

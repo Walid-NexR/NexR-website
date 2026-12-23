@@ -38,6 +38,7 @@ require_once NEXR_CORE_DIR . 'includes/class-email-templates.php';
 require_once NEXR_CORE_DIR . 'includes/class-audit-log.php';
 require_once NEXR_CORE_DIR . 'includes/class-admin-extra.php';
 require_once NEXR_CORE_DIR . 'includes/class-webp.php';
+require_once NEXR_CORE_DIR . 'includes/class-admin-tools.php';
 
 add_action( 'plugins_loaded', static function () {
 	Nexr_Settings::init();
@@ -57,6 +58,7 @@ add_action( 'plugins_loaded', static function () {
 	Nexr_Audit_Log::init();
 	Nexr_Admin_Extra::init();
 	Nexr_Webp::init();
+	Nexr_Admin_Tools::init();
 
 	// Elementor-widget alleen laden als Elementor actief is.
 	add_action( 'elementor/widgets/register', static function ( $widgets_manager ) {

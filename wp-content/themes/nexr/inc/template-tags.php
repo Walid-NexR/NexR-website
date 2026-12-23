@@ -52,7 +52,6 @@ function nexr_post_meta(): void {
 	$cats = get_the_category();
 	echo '<ul class="nx-post-meta" role="list">';
 	printf( '<li><span class="screen-reader-text">Geschreven door </span>%s</li>', esc_html( get_the_author() ) );
-	printf( '<li><time datetime="%s">%s</time></li>', esc_attr( get_the_date( 'c' ) ), esc_html( get_the_date() ) );
 	printf( '<li>%s %d min lezen</li>', nexr_icon( 'clock' ), (int) nexr_reading_time() );
 	if ( $cats ) {
 		printf( '<li><a href="%s">%s</a></li>', esc_url( get_category_link( $cats[0] ) ), esc_html( $cats[0]->name ) );

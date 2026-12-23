@@ -240,7 +240,7 @@ class Nexr_Shortcodes {
 			}
 			$out .= sprintf( '<h3 class="nx-card__title"><a href="%s">%s</a></h3>', esc_url( get_permalink() ), esc_html( get_the_title() ) );
 			$out .= '<p class="nx-card__text">' . esc_html( wp_trim_words( get_the_excerpt(), 22 ) ) . '</p>';
-			$out .= sprintf( '<p class="nx-card__meta"><time datetime="%s">%s</time></p>', esc_attr( get_the_date( 'c' ) ), esc_html( get_the_date() ) );
+			$out .= '<p class="nx-card__meta">' . (int) ( function_exists( 'nexr_reading_time' ) ? nexr_reading_time() : 1 ) . ' min lezen</p>';
 			$out .= '</div></li>';
 		}
 		wp_reset_postdata();

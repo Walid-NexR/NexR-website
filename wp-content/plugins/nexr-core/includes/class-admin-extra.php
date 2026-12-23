@@ -407,7 +407,7 @@ class Nexr_Admin_Extra {
 			echo '</ul>';
 		}
 		if ( current_user_can( 'edit_pages' ) ) {
-			echo '<p class="nx-admin__foot"><a class="button button-primary" href="' . esc_url( admin_url( 'post-new.php?post_type=nexr_portal_item&nexr_for=' . $uid ) ) . '">Materiaal delen met deze klant</a></p>';
+			echo '<p class="nx-admin__foot"><a class="button button-primary" href="' . esc_url( admin_url( 'post-new.php?post_type=nexr_portal_item&nexr_for=' . $uid ) ) . '">Materiaal delen met deze klant</a> <a class="button" href="' . esc_url( admin_url( 'admin.php?page=nexr-agenda&klant=' . $uid ) ) . '#nx-ag-form">Afspraak plannen</a></p>';
 		}
 		echo '</section>';
 
