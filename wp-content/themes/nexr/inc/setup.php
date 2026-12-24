@@ -50,6 +50,31 @@ add_filter( 'image_resize_dimensions', static function ( $out, $orig_w, $orig_h,
 	return [ 0, 0, $src_x, $src_y, (int) $dest_w, (int) $dest_h, $crop_w, $crop_h ];
 }, 10, 6 );
 
+/*
+ * Tabblad-icoon: de vier NexR-iconen (cirkel in magenta). Een site-icoon dat in
+ * WordPress (Weergave › Customizer › Site-identiteit) is gekozen, gaat voor.
+ */
+$nexr_favicon = static function () {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$base  = get_template_directory_uri() . '/assets/img/';
+	$dir   = get_template_directory() . '/assets/img/';
+	$links = [
+		'favicon.svg'     => '<link rel="icon" href="%s" type="image/svg+xml">',
+		'favicon-32.png'  => '<link rel="icon" href="%s" sizes="32x32" type="image/png">',
+		'favicon-180.png' => '<link rel="apple-touch-icon" href="%s">',
+	];
+	foreach ( $links as $file => $tag ) {
+		if ( file_exists( $dir . $file ) ) {
+			printf( $tag . "\n", esc_url( $base . $file ) );
+		}
+	}
+};
+add_action( 'wp_head', $nexr_favicon, 5 );
+add_action( 'admin_head', $nexr_favicon, 5 );
+add_action( 'login_head', $nexr_favicon, 5 );
+
 $GLOBALS['content_width'] = 760;
 
 /* Stijlen en scripts ------------------------------------------------------- */
