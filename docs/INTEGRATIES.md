@@ -24,6 +24,23 @@ Met `NEXR_WEBHOOK_SECRET` krijgt elk bericht de header `X-NexR-Signature: sha256
 
 Op een lokale omgeving (LocalWP) en in testmodus (Aanvragen › Instellingen › E-mail: alleen loggen) worden **geen** webhooks verstuurd. Alleen als je bewust `define( 'NEXR_WEBHOOK_ALLOW_LOCAL', true );` zet, gebeurt dat wel.
 
+### Melding in Microsoft Teams bij een nieuwe aanvraag
+
+Hiervoor is geen Power Automate Premium nodig: de Teams-app **Workflows** heeft een eigen webhook-trigger.
+
+1. Open in Teams het kanaal waar de meldingen moeten komen, kies **⋯ › Workflows** en daarna de sjabloon **"Bericht in een kanaal plaatsen wanneer een webhookaanvraag wordt ontvangen"**.
+2. Rond de wizard af en kopieer het webadres dat Teams aan het eind toont. Zet dat webadres nergens anders neer dan in `wp-config.php`.
+3. Zet in `wp-config.php`:
+
+```php
+define( 'NEXR_WEBHOOK_URL', 'https://...' );   // het webadres uit stap 2
+define( 'NEXR_WEBHOOK_FORMAT', 'teams' );
+```
+
+Met `NEXR_WEBHOOK_FORMAT` op `teams` stuurt de site bij elke nieuwe aanvraag een kaart naar het kanaal. Op die kaart staan de soort aanvraag, de naam, de organisatie en een knop "Bekijk in WordPress". E-mailadres, telefoonnummer en bericht gaan bewust niet mee; die blijven in WordPress. De andere gebeurtenissen (nieuwsbrief, statuswijziging) gaan in dit formaat niet naar Teams.
+
+Op de testomgeving staat e-mail in testmodus. Daar komt pas een melding als je ook `define( 'NEXR_WEBHOOK_ALLOW_LOCAL', true );` zet.
+
 ## 2. Per systeem
 
 | Systeem | Aanbevolen route | Wat er nog nodig is |

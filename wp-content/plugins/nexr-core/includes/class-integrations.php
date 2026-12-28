@@ -44,12 +44,19 @@ class Nexr_Integrations {
 		if ( ! $url || ( ( nexr_is_local() || Nexr_Mailer::is_test_mode() ) && ! ( defined( 'NEXR_WEBHOOK_ALLOW_LOCAL' ) && NEXR_WEBHOOK_ALLOW_LOCAL ) ) ) {
 			return;
 		}
-		$body = wp_json_encode( [
-			'event'         => $event,
-			'submission_id' => $id,
-			'site'          => home_url( '/' ),
-			'time'          => gmdate( 'c' ),
-		] + $payload );
+		if ( self::is_teams_format() ) {
+			if ( 'submission_created' !== $event ) {
+				return; // Teams krijgt alleen een melding bij een nieuwe aanvraag.
+			}
+			$body = wp_json_encode( self::teams_card( $id, (string) ( $payload['type'] ?? '' ), (array) ( $payload['fields'] ?? [] ) ) );
+		} else {
+			$body = wp_json_encode( [
+				'event'         => $event,
+				'submission_id' => $id,
+				'site'          => home_url( '/' ),
+				'time'          => gmdate( 'c' ),
+			] + $payload );
+		}
 		$headers = [ 'Content-Type' => 'application/json' ];
 		if ( defined( 'NEXR_WEBHOOK_SECRET' ) && NEXR_WEBHOOK_SECRET ) {
 			$headers['X-NexR-Signature'] = 'sha256=' . hash_hmac( 'sha256', (string) $body, (string) NEXR_WEBHOOK_SECRET );
@@ -60,6 +67,54 @@ class Nexr_Integrations {
 			'timeout'  => 5,
 			'blocking' => false,
 		] );
+	}
+
+	/**
+	 * Teams-formaat: define( 'NEXR_WEBHOOK_FORMAT', 'teams' ); in wp-config.php.
+	 * Dan is het bericht een Adaptive Card die de Teams-workflow
+	 * "Bericht in een kanaal plaatsen wanneer een webhookaanvraag wordt ontvangen" direct toont.
+	 */
+	public static function is_teams_format(): bool {
+		return defined( 'NEXR_WEBHOOK_FORMAT' ) && 'teams' === NEXR_WEBHOOK_FORMAT;
+	}
+
+	/**
+	 * Korte melding: soort aanvraag, naam en organisatie, plus een knop naar de aanvraag in het beheer.
+	 * Bewust zonder e-mailadres, telefoonnummer of bericht; die staan alleen in WordPress.
+	 */
+	public static function teams_card( int $id, string $type, array $fields ): array {
+		$defs  = class_exists( 'Nexr_Forms' ) ? Nexr_Forms::definitions() : [];
+		$label = (string) ( $defs[ $type ]['label'] ?? $type );
+		$name  = trim( (string) ( $fields['naam'] ?? trim( ( $fields['voornaam'] ?? '' ) . ' ' . ( $fields['achternaam'] ?? '' ) ) ) );
+		$org   = trim( (string) ( $fields['organisatie'] ?? ( $fields['bedrijf'] ?? '' ) ) );
+		$facts = [ [ 'title' => 'Soort', 'value' => $label ] ];
+		if ( '' !== $name ) {
+			$facts[] = [ 'title' => 'Naam', 'value' => $name ];
+		}
+		if ( '' !== $org ) {
+			$facts[] = [ 'title' => 'Organisatie', 'value' => $org ];
+		}
+		$facts[] = [ 'title' => 'Website', 'value' => wp_parse_url( home_url(), PHP_URL_HOST ) ];
+		return [
+			'type'        => 'message',
+			'attachments' => [ [
+				'contentType' => 'application/vnd.microsoft.card.adaptive',
+				'content'     => [
+					'$schema' => 'http://adaptivecards.io/schemas/adaptive-card.json',
+					'type'    => 'AdaptiveCard',
+					'version' => '1.4',
+					'body'    => [
+						[ 'type' => 'TextBlock', 'size' => 'Medium', 'weight' => 'Bolder', 'wrap' => true, 'text' => 'Nieuwe aanvraag: ' . $label ],
+						[ 'type' => 'FactSet', 'facts' => $facts ],
+					],
+					'actions' => [ [
+						'type'  => 'Action.OpenUrl',
+						'title' => 'Bekijk in WordPress',
+						'url'   => admin_url( 'post.php?post=' . $id . '&action=edit' ),
+					] ],
+				],
+			] ],
+		];
 	}
 
 	/** Statusoverzicht op de instellingenpagina. */
