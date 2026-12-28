@@ -48,7 +48,7 @@ Op de testomgeving staat e-mail in testmodus. Daar komt pas een melding als je o
 | **Microsoft 365** (e-mail) | Een SMTP-plugin met Microsoft 365-koppeling (bijv. WP Mail SMTP of FluentSMTP). Zet daarna bij Aanvragen › Instellingen de e-mail op "versturen". | Een beheerder van de Microsoft 365-omgeving die de koppeling autoriseert. |
 | **Microsoft 365** (Teams, Lists, Outlook) | Webhook naar Power Automate. | Een flow die het JSON-bericht ontvangt. |
 | **Mailchimp** | De officiële plugin "Mailchimp for WordPress", of de webhook bij `newsletter_confirmed`. | Mailchimp-account en lijst; de API-sleutel gaat alleen in de plugin-instellingen. |
-| **Cirqll** (CRM) | Via de webhook en een automatisering. | Navragen bij Cirqll welke importroute of API zij officieel ondersteunen. Er is bewust niets verzonnen. |
+| **Cirqll** (CRM) | Ingebouwd: Aanvragen › Cirqll. Gebruikt de officiële Cirqll API (OAuth2, https://docs.api.cirqll.nl/). Nieuwe aanvraag: relatie zoeken op e-mailadres, anders nieuwe relatie (plus contactpersoon bij een organisatie), daarna de aanvraag als notitie. Verzending op de achtergrond, met maximaal drie pogingen. | Een OAuth2-client in Cirqll (Instellingen › Marketplace) met de redirect-URL die de pagina toont. Client-ID en geheim vul je in op die pagina of als NEXR_CIRQLL_CLIENT_ID / NEXR_CIRQLL_CLIENT_SECRET in wp-config.php. Lokaal wordt niets verstuurd, tenzij NEXR_CIRQLL_ALLOW_LOCAL. |
 | **Leadinfo** | De officiële trackingcode via een cookie-/consenttool, pas laden na toestemming. | Leadinfo-account en een consenttool (bijv. Complianz of Cookiebot). Niet in de code opgenomen. |
 
 ## 3. Voor ontwikkelaars: WordPress-actions

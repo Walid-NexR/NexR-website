@@ -29,6 +29,7 @@ require_once NEXR_CORE_DIR . 'includes/class-newsletter.php';
 require_once NEXR_CORE_DIR . 'includes/class-submissions-admin.php';
 require_once NEXR_CORE_DIR . 'includes/class-privacy.php';
 require_once NEXR_CORE_DIR . 'includes/class-integrations.php';
+require_once NEXR_CORE_DIR . 'includes/class-cirqll.php';
 require_once NEXR_CORE_DIR . 'includes/class-shortcodes.php';
 require_once NEXR_CORE_DIR . 'includes/class-seo.php';
 require_once NEXR_CORE_DIR . 'includes/class-portal.php';
@@ -49,6 +50,7 @@ add_action( 'plugins_loaded', static function () {
 	Nexr_Submissions_Admin::init();
 	Nexr_Privacy::init();
 	Nexr_Integrations::init();
+	Nexr_Cirqll::init();
 	Nexr_Shortcodes::init();
 	Nexr_Seo::init();
 	Nexr_Portal::init();
