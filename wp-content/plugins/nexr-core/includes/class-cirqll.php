@@ -31,6 +31,7 @@ class Nexr_Cirqll {
 		add_action( 'admin_post_nexr_cirqll_callback', [ __CLASS__, 'handle_callback' ] );
 		add_action( 'admin_post_nexr_cirqll_disconnect', [ __CLASS__, 'handle_disconnect' ] );
 		add_action( 'admin_post_nexr_cirqll_test', [ __CLASS__, 'handle_test' ] );
+		add_action( 'admin_post_nexr_cirqll_retry', [ __CLASS__, 'handle_retry' ] );
 
 		add_action( 'nexr/submission_created', [ __CLASS__, 'queue' ], 20, 3 );
 		add_action( 'nexr_cirqll_push', [ __CLASS__, 'push' ], 10, 2 );
@@ -159,7 +160,11 @@ class Nexr_Cirqll {
 					<tr>
 						<td><?php echo esc_html( wp_date( 'j-n-Y H:i', (int) $row['time'] ) ); ?></td>
 						<td><a href="<?php echo esc_url( admin_url( 'post.php?post=' . (int) $row['id'] . '&action=edit' ) ); ?>">#<?php echo (int) $row['id']; ?></a> <?php echo esc_html( $row['type'] ); ?></td>
-						<td><?php echo esc_html( $row['result'] ); ?></td>
+						<td><?php echo esc_html( $row['result'] ); ?>
+							<?php if ( str_starts_with( (string) $row['result'], 'Mislukt' ) && get_post( (int) $row['id'] ) ) : ?>
+								<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=nexr_cirqll_retry&id=' . (int) $row['id'] ), 'nexr_cirqll_retry_' . (int) $row['id'] ) ); ?>">Opnieuw versturen</a>
+							<?php endif; ?>
+						</td>
 					</tr>
 				<?php endforeach; ?>
 				</tbody></table>
@@ -260,6 +265,18 @@ class Nexr_Cirqll {
 			self::back( 'De verbinding werkt niet: ' . $me->get_error_message(), 'error' );
 		}
 		self::back( 'De verbinding met Cirqll werkt.' );
+	}
+
+	public static function handle_retry(): void {
+		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+		if ( ! $id || ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'nexr_cirqll_retry_' . $id ) ) {
+			wp_die( 'Geen toegang.' );
+		}
+		if ( ! self::is_connected() ) {
+			self::back( 'Er is geen verbinding met Cirqll.', 'error' );
+		}
+		self::push( $id, 3 );
+		self::back( 'Aanvraag #' . $id . ' is opnieuw verstuurd. Zie het resultaat hieronder.' );
 	}
 
 	/* Tokens ---------------------------------------------------------------- */
@@ -443,6 +460,7 @@ class Nexr_Cirqll {
 		$note = self::request( 'POST', '/note', [
 			'customer_id' => $customer,
 			'description' => self::note_text( $id, $type, $f ),
+			'date'        => wp_date( 'Y-m-d H:i:s', (int) get_post_time( 'U', true, $id ) ?: time() ),
 		] );
 		if ( is_wp_error( $note ) ) {
 			return $note;
