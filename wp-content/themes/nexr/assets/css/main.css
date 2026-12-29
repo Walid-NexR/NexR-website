@@ -646,6 +646,7 @@ a.page-numbers:hover { border-color: var(--nx-black); }
 .nx-logos:hover .nx-logos__track, .nx-logos:focus-within .nx-logos__track { animation-play-state: paused; }
 .nx-logos__list { display: flex; align-items: center; justify-content: space-around; gap: 1.25rem; min-width: 36rem; margin: 0; padding: 0 .625rem; list-style: none; }
 .nx-logos__item { flex: none; display: grid; place-items: center; height: 56px; padding: 8px 16px; background: #fff; border-radius: 10px; }
+.nx-logos__item--donker { background: #262626; } /* Voor logo's die alleen in het wit bestaan */
 .nx-logos .nx-logos__item img { display: block; height: 40px; width: auto; max-width: 150px; object-fit: contain; }
 @keyframes nx-logos { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (max-width: 680px) { .nx-logos__list { min-width: 100vw; } .nx-logos__item { height: 48px; } .nx-logos .nx-logos__item img { height: 32px; max-width: 120px; } }

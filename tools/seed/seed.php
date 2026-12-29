@@ -570,50 +570,55 @@ $icons_html = '<div class="nx-hero-icons" aria-hidden="true">' . nexr_optimum_ic
 $client_logos = [
 	[ 'klant-installect.png', 'Installect' ],
 	[ 'klant-hubs.png', 'Hubs' ],
+	[ 'klant-vp-capital.png', 'VP Capital' ],
 	[ 'klant-acer.png', 'Acer' ],
 	[ 'klant-carthago-ict.png', 'Carthago ICT' ],
 	[ 'klant-alpina.png', 'Alpina Group' ],
+	[ 'klant-de-monnik-dranken.png', 'De Monnik Dranken' ],
 	[ 'klant-ambiq.png', 'Ambiq' ],
 	[ 'klant-ami-kappers.png', 'Ami Kappers' ],
 	[ 'klant-beweging-3-0.png', 'Beweging 3.0' ],
+	[ 'klant-here.png', 'HERE Technologies' ],
 	[ 'klant-big-bazar.jpg', 'Big Bazar' ],
 	[ 'klant-blokker.png', 'Blokker' ],
-	[ 'klant-bravo-beveiliging.png', 'Bravo Beveiliging' ],
 	[ 'klant-bryder.png', 'Bryder' ],
-	[ 'klant-cirqll.png', 'Cirqll' ],
+	[ 'klant-sigmax.png', 'Sigmax', 'donker' ],
 	[ 'klant-diezit.png', 'Diezit' ],
 	[ 'klant-differit.png', 'Differit' ],
 	[ 'klant-dole.png', 'Dole' ],
+	[ 'klant-hoshizaki.png', 'Hoshizaki' ],
 	[ 'klant-drukwerkdeal.png', 'Drukwerkdeal.nl' ],
 	[ 'klant-dumocom.png', 'Dumocom' ],
 	[ 'klant-engie.png', 'ENGIE' ],
+	[ 'klant-promi.png', 'Promi', 'donker' ],
 	[ 'klant-ggd-noord-en-oost-gelderland.png', 'GGD Noord- en Oost-Gelderland' ],
 	[ 'klant-heerze-nieland.jpg', 'Heerze + Nieland' ],
 	[ 'klant-hendriksen.png', 'Hendriksen Accountants en Adviseurs' ],
+	[ 'klant-moekotte.png', 'Moekotte' ],
 	[ 'klant-ikt.png', 'IKT' ],
 	[ 'klant-ignite-group.png', 'Ignite Group' ],
 	[ 'klant-infotopics.png', 'Infotopics' ],
+	[ 'klant-negen.png', 'Negen', 'donker' ],
 	[ 'klant-lanserstrio.png', 'Lansers Trio' ],
-	[ 'klant-quadrum.png', 'Quadrum' ],
 	[ 'klant-mad.png', 'MAD Media Art Design' ],
-	[ 'klant-mlys.png', 'MLYS' ],
 	[ 'klant-mirage-retail-group.png', 'Mirage Retail Group' ],
+	[ 'klant-code14.png', 'CODE14' ],
 	[ 'klant-nx-filtration.png', 'NX Filtration' ],
 	[ 'klant-nijhuis-bouw.png', 'Nijhuis Bouw' ],
-	[ 'klant-organon.png', 'Organon' ],
 	[ 'klant-roc-nijmegen.png', 'ROC Nijmegen' ],
+	[ 'klant-cosis.png', 'Cosis' ],
 	[ 'klant-soweco.png', 'SOWECO' ],
 	[ 'klant-stichting-carmelcollege.png', 'Stichting Carmelcollege' ],
 	[ 'klant-swung.png', 'Swung' ],
-	[ 'klant-trimm.png', 'TRIMM' ],
+	[ 'klant-zero-motorcycles.png', 'Zero Motorcycles', 'donker' ],
 	[ 'klant-toelevering-online.png', 'Toelevering Online' ],
-	[ 'klant-veolia.jpg', 'Veolia' ],
-	[ 'klant-addcomm-group.png', 'AddComm Group' ],
 	[ 'klant-nlc.png', 'NLC' ],
 	[ 'klant-djopzz.png', 'Djopzz' ],
+	[ 'klant-tuinte.png', 'Tuinte' ],
 	[ 'klant-engineero.png', 'Engineero' ],
 	[ 'klant-ds-it.png', 'DS-IT' ],
 	[ 'klant-felloo.png', 'Felloo' ],
+	[ 'klant-veneta.png', 'Veneta' ],
 	[ 'klant-forque.png', 'Forque' ],
 	[ 'klant-geurtsen.png', 'Geurtsen' ],
 	[ 'klant-leger-des-heils.png', 'Leger des Heils' ],
@@ -624,12 +629,13 @@ $client_logos = [
 	[ 'klant-viacomcbs.png', 'ViacomCBS' ],
 	[ 'klant-welstee.png', 'Welstee' ],
 	[ 'klant-eijsink.png', 'Eijsink' ],
-	[ 'klant-elektramat.png', 'Elektramat' ],
 	[ 'klant-synsel-techniek.jpg', 'Synsel Techniek' ],
 ];
 $logo_items = '';
 $logo_count = 0;
-foreach ( $client_logos as [ $lfile, $lname ] ) {
+foreach ( $client_logos as $l ) {
+	[ $lfile, $lname ] = $l;
+	$ldonker = isset( $l[2] ) ? ' nx-logos__item--donker' : ''; // Witte logo's op een donker vlak.
 	$lid = nxs_image( $lfile, 'Logo van ' . $lname );
 	if ( ! $lid ) {
 		continue;
@@ -641,7 +647,7 @@ foreach ( $client_logos as [ $lfile, $lname ] ) {
 	$logo_count++;
 	// Vaste breedte/hoogte voorkomt dat de band verspringt terwijl logo's laden; niet lazy, omdat logo's
 	// buiten beeld (rechts in de band) anders pas laden als ze al zichtbaar zijn en dan leeg binnenschuiven.
-	$logo_items .= sprintf( '<li class="nx-logos__item"><img src="%s" width="%d" height="%d" alt="%s" decoding="async" fetchpriority="low"></li>', esc_url( $src[0] ), (int) $src[1], (int) $src[2], esc_attr( 'Logo van ' . $lname ) );
+	$logo_items .= sprintf( '<li class="nx-logos__item%s"><img src="%s" width="%d" height="%d" alt="%s" decoding="async" fetchpriority="low"></li>', $ldonker, esc_url( $src[0] ), (int) $src[1], (int) $src[2], esc_attr( 'Logo van ' . $lname ) );
 }
 // De lijst staat er twee keer in voor een naadloze lus; de tweede kopie is voor schermlezers verborgen.
 $logos_html = $logo_count ? '<div class="nx-logos-wrap"><p class="nx-logos__label" id="nx-logos-label">Deze organisaties gingen je voor</p><div class="nx-logos" role="region" aria-labelledby="nx-logos-label" tabindex="0" style="--nx-logos-duration:' . max( 30, $logo_count * 3 ) . 's"><div class="nx-logos__track"><ul class="nx-logos__list" role="list">' . $logo_items . '</ul><ul class="nx-logos__list" aria-hidden="true">' . str_replace( 'alt="', 'alt="" data-alt="', $logo_items ) . '</ul></div></div></div>' : '';
