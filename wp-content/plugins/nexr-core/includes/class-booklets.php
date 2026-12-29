@@ -107,14 +107,14 @@ class Nexr_Booklets {
 
 		$url   = self::download_url( $token );
 		$title = get_the_title( $booklet_id );
-		$hi    = $first_name ? 'Hoi ' . $first_name . ',' : 'Hoi,';
-		$until = wp_date( 'j F Y', $expires );
 
-		$sent = Nexr_Mailer::send(
-			$email,
-			'Je boekje van NexR: ' . $title,
-			"{$hi}\n\nBedankt voor je aanvraag. Via deze persoonlijke link download je het boekje \"{$title}\":\n\n{$url}\n\nDe link werkt tot en met {$until} en maximaal {$max} keer. Deel hem liever niet; vraag het boekje gerust opnieuw aan als de link is verlopen.\n\nVeel leesplezier!\nTeam NexR"
-		);
+		$sent = Nexr_Email_Templates::send( 'booklet_link', $email, [
+			'voornaam'         => $first_name,
+			'boekje'           => html_entity_decode( $title, ENT_QUOTES, 'UTF-8' ),
+			'link'             => $url,
+			'geldig_tot'       => wp_date( 'j F Y', $expires ),
+			'aantal_downloads' => (string) $max,
+		] );
 
 		return [
 			'title' => $title,

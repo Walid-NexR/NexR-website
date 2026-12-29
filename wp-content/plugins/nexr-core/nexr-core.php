@@ -22,6 +22,7 @@ define( 'NEXR_CORE_URL', plugin_dir_url( __FILE__ ) );
 require_once NEXR_CORE_DIR . 'includes/helpers.php';
 require_once NEXR_CORE_DIR . 'includes/class-settings.php';
 require_once NEXR_CORE_DIR . 'includes/class-post-types.php';
+require_once NEXR_CORE_DIR . 'includes/class-mail-layout.php';
 require_once NEXR_CORE_DIR . 'includes/class-mailer.php';
 require_once NEXR_CORE_DIR . 'includes/class-forms.php';
 require_once NEXR_CORE_DIR . 'includes/class-booklets.php';

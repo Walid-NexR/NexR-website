@@ -184,7 +184,9 @@ class Nexr_Forms {
 					</ul>
 				<?php endif; ?>
 			</div>
+			<?php if ( 'booklet' !== $type ) : // Boekjesformulier: alleen een sterretje bij het veld, zonder uitlegzin. ?>
 			<p class="nx-form__required-note">Velden met <span aria-hidden="true">*</span><span class="screen-reader-text">een sterretje</span> zijn verplicht.</p>
+			<?php endif; ?>
 			<?php
 			foreach ( $def['fields'] as $name => $field ) {
 				if ( in_array( $name, $hide, true ) && empty( $field['required'] ) ) {
@@ -584,28 +586,26 @@ class Nexr_Forms {
 		// Bewust zonder persoonsgegevens in de mail: alles staat veilig in WordPress.
 		Nexr_Mailer::notify_admins(
 			'Nieuwe aanvraag via de website: ' . $label,
-			"Er is een nieuwe aanvraag binnengekomen: {$label}.\n\nBekijk en behandel de aanvraag in WordPress (inloggen vereist):\n{$link}"
+			"Er is een nieuwe aanvraag binnengekomen: {$label}.\n\nBekijk en behandel de aanvraag in WordPress. Je moet hiervoor ingelogd zijn.\n\n[knop: Bekijk de aanvraag | {$link}]"
 		);
 	}
 
 	private static function send_confirmation( string $type, string $email, string $name, array $data ): void {
-		$hi = $name ? 'Hoi ' . strtok( $name, ' ' ) . ',' : 'Hoi,';
+		$vars = [ 'voornaam' => (string) strtok( $name, ' ' ) ];
 		switch ( $type ) {
 			case 'contact':
-				$subject = 'We hebben je bericht ontvangen';
-				$body    = "{$hi}\n\nBedankt voor je bericht aan NexR. We hebben het goed ontvangen en nemen contact met je op" . ( 'Telefoon' === ( $data['voorkeur'] ?? '' ) ? ' via het telefoonnummer dat je hebt opgegeven.' : ' per e-mail.' ) . "\n\nHartelijke groet,\nTeam NexR";
+				$vars += [
+					'onderwerp'    => (string) ( self::definitions()['contact']['fields']['onderwerp']['options'][ $data['onderwerp'] ?? '' ] ?? '' ),
+					'contactwijze' => 'Telefoon' === ( $data['voorkeur'] ?? '' ) && ! empty( $data['telefoon'] ) ? 'telefonisch' : 'per e-mail',
+				];
+				Nexr_Email_Templates::send( 'contact_confirm', $email, $vars );
 				break;
 			case 'partner':
-				$subject = 'Je aanmelding als NexR-partner';
-				$body    = "{$hi}\n\nBedankt voor je interesse om partner van NexR te worden. We hebben je aanmelding ontvangen.\n\nWat gebeurt er nu?\n1. We lezen je aanmelding met aandacht.\n2. Lijkt er een match, dan nemen we contact met je op voor een kennismakingsgesprek.\n3. In dat gesprek verkennen we samen of en hoe we kunnen samenwerken.\n\nHartelijke groet,\nTeam NexR";
+				Nexr_Email_Templates::send( 'partner_confirm', $email, $vars );
 				break;
 			case 'assessment':
-				$subject = 'Je aanmelding voor de vragenlijst van The Predictive Index®';
-				$body    = "{$hi}\n\nBedankt voor je aanmelding. Je kunt de vragenlijst van The Predictive Index invullen via deze link:\n" . nexr_setting( 'pi_assessment_url' ) . "\n\nNa het invullen nemen we contact met je op om de uitkomst toe te lichten.\n\nHartelijke groet,\nTeam NexR";
+				Nexr_Email_Templates::send( 'assessment_link', $email, $vars + [ 'link' => (string) nexr_setting( 'pi_assessment_url' ) ] );
 				break;
-			default:
-				return;
 		}
-		Nexr_Mailer::send( $email, $subject, $body );
 	}
 }

@@ -680,7 +680,7 @@ class Nexr_Portal {
 		$label = Nexr_Forms::definitions()[ $what ]['label'] ?? $what;
 		Nexr_Mailer::notify_admins(
 			'Nieuw in het klantenportaal: ' . $label,
-			"Er is een nieuwe {$label} binnengekomen via het klantenportaal.\n\nBekijk hem in WordPress (inloggen vereist):\n" . admin_url( 'post.php?post=' . $sub_id . '&action=edit' )
+			"Er is een nieuwe {$label} binnengekomen via het klantenportaal.\n\nBekijk de aanvraag in WordPress. Je moet hiervoor ingelogd zijn.\n\n[knop: Bekijk de aanvraag | " . admin_url( 'post.php?post=' . $sub_id . '&action=edit' ) . ']'
 		);
 		Nexr_Email_Templates::send( $mail[0], (string) $user->user_email, $mail[1] + [ 'voornaam' => $user->first_name ?: $user->display_name ] );
 		do_action( 'nexr/submission_created', $sub_id, $what, $fields );
@@ -853,7 +853,7 @@ class Nexr_Portal {
 			. '<h2>Inloggen</h2><p>Log in met het account dat je van NexR hebt gekregen.</p>' . $form
 			. '<p class="nx-portal__small"><a href="' . esc_url( wp_lostpassword_url( self::url() ) ) . '">Wachtwoord vergeten?</a></p>'
 			. '<p class="nx-portal__small nx-portal__muted">Na het inloggen zetten we alleen een noodzakelijke cookie om je ingelogd te houden. Na 8 uur (of 14 dagen met "Ingelogd blijven") log je opnieuw in.</p></div>'
-			. '<div class="nx-portal__login-aside"><h2>Nog geen toegang?</h2><p>Het klantenportaal is er voor organisaties met wie NexR samenwerkt. Je vindt er je rapporten, boekjes, verslagen en planning, en je meldt je er aan voor trainingen.</p><p><a class="nx-btn nx-btn--ghost" href="' . esc_url( $contact ) . '">Neem contact op</a></p></div></div>';
+			. '<div class="nx-portal__login-aside"><h2>Nog geen toegang?</h2><p>Het klantenportaal is er voor organisaties met wie NexR samenwerkt. Je vindt er je rapporten, boekjes, verslagen en planning, en je meldt je er aan voor trainingen.</p><p><a class="nx-btn nx-btn--ghost" href="' . esc_url( $contact ) . '">Plan een kennismaking</a></p></div></div>';
 	}
 
 	private static function change_password( WP_User $user ): void {

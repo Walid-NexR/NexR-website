@@ -23,6 +23,7 @@ class Nexr_Mailer {
 
 	/**
 	 * @param string|string[] $to
+	 * @param string $text Platte tekst (voor de log). Zonder $args['html'] wordt hiervan ook de opgemaakte mail gemaakt.
 	 */
 	public static function send( $to, string $subject, string $text, array $args = [] ): bool {
 		$to      = array_values( array_filter( array_map( 'sanitize_email', (array) $to ) ) );
@@ -30,7 +31,7 @@ class Nexr_Mailer {
 		if ( empty( $to ) ) {
 			return false;
 		}
-		$html = self::wrap_html( $subject, $text );
+		$html = $args['html'] ?? Nexr_Mail_Layout::page( Nexr_Mail_Layout::to_html( $text ), [ 'subject' => $subject, 'signature' => false ] + $args );
 
 		$sent = false;
 		if ( 'send' === self::mode() ) {
@@ -45,33 +46,26 @@ class Nexr_Mailer {
 			$sent = (bool) wp_mail( $to, $subject, $html, $headers );
 		}
 
-		self::log( $to, $subject, $text, 'send' === self::mode() ? ( $sent ? 'verstuurd' : 'mislukt' ) : 'alleen gelogd' );
+		self::log( $to, $subject, isset( $args['html'] ) ? $text : Nexr_Mail_Layout::to_text( $text ), 'send' === self::mode() ? ( $sent ? 'verstuurd' : 'mislukt' ) : 'alleen gelogd' );
 		return 'log' === self::mode() ? true : $sent;
 	}
 
 	public static function notify_admins( string $subject, string $text, string $reply_to = '' ): void {
 		$list = array_filter( array_map( 'trim', explode( ',', (string) nexr_setting( 'notify_emails', get_option( 'admin_email' ) ) ) ) );
 		if ( $list ) {
-			self::send( $list, $subject, $text, [ 'reply_to' => $reply_to ] );
+			self::send( $list, $subject, $text, [
+				'reply_to' => $reply_to,
+				'eyebrow'  => 'Melding van de website',
+				'reason'   => 'Deze melding gaat naar het adres dat is ingesteld bij Aanvragen › Instellingen.',
+			] );
 		}
-	}
-
-	private static function wrap_html( string $subject, string $text ): string {
-		$body = wpautop( make_clickable( esc_html( $text ) ) );
-		return '<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>' . esc_html( $subject ) . '</title></head>'
-			. '<body style="margin:0;background:#F0F0F0;font-family:Arial,Helvetica,sans-serif;color:#000">'
-			. '<div style="max-width:600px;margin:0 auto;background:#fff;padding:32px">'
-			. '<p style="font-size:22px;font-weight:bold;margin:0 0 24px">NexR<span style="color:#E00D7C">®</span></p>'
-			. '<div style="font-size:16px;line-height:1.6">' . $body . '</div>'
-			. '<p style="font-size:13px;color:#404040;border-top:1px solid #D5D5D5;padding-top:16px;margin-top:32px">NexR · Hulsmaatstraat 60 · 7523 WG Enschede · nexr.nl</p>'
-			. '</div></body></html>';
 	}
 
 	private static function log( array $to, string $subject, string $text, string $result ): void {
 		$log   = get_option( self::LOG_OPTION, [] );
 		$log   = is_array( $log ) ? $log : [];
 		// Maak persoonlijke tokens onbruikbaar in de log.
-		$clean = preg_replace( '/([?&](?:token|t|nexr_nl_token|key)=)[A-Za-z0-9_\-%]{8,}/', '$1•••', $text );
+		$clean = preg_replace( '/((?:[?&](?:token|t|nexr_nl_token|key)=|\/download\/))[A-Za-z0-9_\-%]{8,}/', '$1•••', $text );
 		array_unshift( $log, [
 			'time'    => time(),
 			'to'      => implode( ', ', array_map( 'nexr_mask_email', $to ) ),

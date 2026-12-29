@@ -24,6 +24,7 @@ nexr-private/
 *.mov
 # Uitzondering: kleine, eigen thema-afbeeldingen mogen wel mee
 !wp-content/themes/nexr/assets/img/**
+!wp-content/plugins/nexr-core/assets/mail/**
 
 # --- Databases, dumps en LocalWP ---------------------------------------------
 *.sql

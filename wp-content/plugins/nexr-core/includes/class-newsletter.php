@@ -53,12 +53,7 @@ class Nexr_Newsletter {
 		update_post_meta( $id, 'nexr_nl_confirm_expires', time() + 7 * DAY_IN_SECONDS );
 
 		$link = add_query_arg( [ 'nexr_nl' => 'confirm', 't' => $token ], home_url( '/' ) );
-		$hi   = $first_name ? 'Hoi ' . $first_name . ',' : 'Hoi,';
-		Nexr_Mailer::send(
-			$email,
-			'Bevestig je inschrijving voor de nieuwsbrief van NexR',
-			"{$hi}\n\nJe hebt je aangemeld voor de nieuwsbrief van NexR. Klik op de link hieronder om je inschrijving te bevestigen:\n\n{$link}\n\nHeb je je niet aangemeld? Dan hoef je niets te doen; zonder bevestiging ontvang je niets en verwijderen we je gegevens automatisch.\n\nTeam NexR"
-		);
+		Nexr_Email_Templates::send( 'newsletter_confirm', $email, [ 'voornaam' => $first_name, 'link' => $link ] );
 		return 'pending';
 	}
 
@@ -107,11 +102,7 @@ class Nexr_Newsletter {
 			$email = (string) get_post_meta( $id, 'nexr_email', true );
 			$name  = (string) get_post_meta( $id, 'nexr_name', true );
 			$link  = add_query_arg( [ 'nexr_nl' => 'unsubscribe', 't' => $unsub ], home_url( '/' ) );
-			Nexr_Mailer::send(
-				$email,
-				'Je bent ingeschreven voor de nieuwsbrief van NexR',
-				( $name ? "Hoi {$name},\n\n" : "Hoi,\n\n" ) . "Bedankt voor je bevestiging. Je bent nu ingeschreven voor de nieuwsbrief van NexR.\n\nWil je je later uitschrijven? Dat kan altijd via de link onderaan elke nieuwsbrief, of via deze link:\n{$link}\n\nTeam NexR"
-			);
+			Nexr_Email_Templates::send( 'newsletter_welcome', $email, [ 'voornaam' => $name, 'uitschrijflink' => $link ] );
 			do_action( 'nexr/newsletter_confirmed', $id, $email, $name );
 			wp_safe_redirect( add_query_arg( 'nx_nl', 'confirmed', $target ) );
 			exit;
