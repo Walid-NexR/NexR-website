@@ -193,6 +193,7 @@ Wat de klant in het portaal ziet:
 - **Foutmelding:** die is algemeen ("de combinatie klopt niet"), zodat niet te achterhalen is welke accounts bestaan.
 - **Wachtwoordregels:** minimaal 12 tekens, zonder naam, gebruikersnaam of e-mailadres. Dit geldt bij resetten, bij wijzigen in het portaal en in het beheer.
 - **Sessies van klanten:** 8 uur, of 14 dagen met "Ingelogd blijven". Wie zijn wachtwoord wijzigt, wordt overal uitgelogd.
+- **Na een nieuw wachtwoord via de e-maillink:** klanten zijn meteen ingelogd en komen in het portaal. Beheerders loggen daarna zelf in. Een ingetrokken account wordt niet ingelogd.
 - **Headers:**
   - `X-Content-Type-Options`
   - `Referrer-Policy`

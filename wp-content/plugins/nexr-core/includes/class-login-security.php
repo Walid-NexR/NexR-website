@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
  * - Algemene foutmelding, zodat niet te achterhalen is welke accounts bestaan.
  * - Wachtwoordregels voor klanten en beheerders: minimaal 12 tekens, niet gelijk aan naam of e-mailadres.
  * - Ingetrokken klantaccounts kunnen niet inloggen.
+ * - Klanten zijn na het instellen van een nieuw wachtwoord via de e-maillink meteen ingelogd.
  * - Kortere sessies voor klanten (8 uur, of 14 dagen met "Ingelogd blijven").
  * - Beveiligingsheaders en een loginpagina in NexR-stijl.
  * - Registratie staat uit: klanten worden uitgenodigd door NexR.
@@ -28,6 +29,7 @@ class Nexr_Login_Security {
 		add_action( 'wp_login', [ __CLASS__, 'succeeded' ], 10, 2 );
 		add_filter( 'login_errors', [ __CLASS__, 'generic_error' ] );
 		add_action( 'validate_password_reset', [ __CLASS__, 'validate_reset' ], 10, 2 );
+		add_action( 'after_password_reset', [ __CLASS__, 'login_after_reset' ], 99 ); // Als laatste: stuurt door naar het portaal.
 		add_action( 'user_profile_update_errors', [ __CLASS__, 'validate_profile' ], 10, 3 );
 		add_filter( 'auth_cookie_expiration', [ __CLASS__, 'cookie_expiration' ], 10, 3 );
 		add_action( 'send_headers', [ __CLASS__, 'headers' ] );
@@ -122,6 +124,28 @@ class Nexr_Login_Security {
 				$errors->add( 'nexr_weak_password', $problem );
 			}
 		}
+	}
+
+	/**
+	 * Klant heeft via de link uit de e-mail een wachtwoord ingesteld: meteen inloggen en naar het portaal.
+	 * Alleen op het resetformulier zelf (WordPress heeft de link dan gecontroleerd). Beheerders loggen zelf in,
+	 * en een ingetrokken account blijft buiten.
+	 */
+	public static function login_after_reset( $user ): void {
+		if ( ! did_action( 'validate_password_reset' ) || headers_sent() || ! $user instanceof WP_User ) {
+			return;
+		}
+		if ( ! Nexr_Portal::is_client( $user ) || user_can( $user, 'edit_posts' ) || Nexr_Admin_Portal::is_blocked( $user->ID ) ) {
+			return;
+		}
+		WP_Session_Tokens::get_instance( $user->ID )->destroy_all(); // Oude sessies op andere apparaten beëindigen.
+		$user = get_userdata( $user->ID ); // Met de nieuwe wachtwoordhash.
+		wp_set_current_user( $user->ID );
+		wp_set_auth_cookie( $user->ID, false );
+		do_action( 'wp_login', $user->user_login, $user );
+		nocache_headers();
+		wp_safe_redirect( Nexr_Portal::url( [ 'nx_p' => 'login.pw_set' ] ) );
+		exit;
 	}
 
 	public static function validate_profile( WP_Error $errors, bool $update, $user ): void {

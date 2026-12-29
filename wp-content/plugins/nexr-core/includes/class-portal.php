@@ -706,7 +706,7 @@ class Nexr_Portal {
 			return '';
 		}
 		$code = substr( $code, strlen( $what ) + 1 );
-		$ok   = in_array( $code, [ 'ok', 'pw_ok', 'waitlist' ], true );
+		$ok   = in_array( $code, [ 'ok', 'pw_ok', 'pw_set', 'waitlist' ], true );
 		$msg  = match ( $code ) {
 			'ok'          => match ( $what ) {
 				'training' => 'Je aanmelding is ontvangen. Je krijgt een bevestiging per e-mail en wij bevestigen je plek.',
@@ -720,6 +720,7 @@ class Nexr_Portal {
 			'no_address'  => 'Vul een bezorgadres in.',
 			'no_message'  => 'Schrijf je vraag in het berichtveld.',
 			'pw_ok'       => 'Je wachtwoord is gewijzigd.',
+			'pw_set'      => 'Je nieuwe wachtwoord is ingesteld en je bent ingelogd.',
 			'pw_wrong'    => 'Je huidige wachtwoord klopt niet.',
 			'pw_match'    => 'De twee nieuwe wachtwoorden zijn niet gelijk.',
 			'pw_weak'     => 'Kies een wachtwoord van minimaal 12 tekens, zonder je naam of e-mailadres.',
@@ -767,6 +768,7 @@ class Nexr_Portal {
 				</div>
 				<a class="nx-btn nx-btn--ghost nx-portal__logout" href="<?php echo esc_url( wp_logout_url( self::url() ) ); ?>">Uitloggen</a>
 			</header>
+			<?php echo self::notice( 'login' ); // phpcs:ignore ?>
 
 			<nav class="nx-portal__nav" aria-label="Onderdelen van het portaal">
 				<a href="#materiaal">Materiaal</a>
