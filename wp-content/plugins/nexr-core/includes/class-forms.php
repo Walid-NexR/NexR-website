@@ -107,7 +107,7 @@ class Nexr_Forms {
 					'voornaam'   => [ 'type' => 'text', 'label' => 'Voornaam', 'required' => true, 'autocomplete' => 'given-name', 'max' => 80 ],
 					'achternaam' => [ 'type' => 'text', 'label' => 'Achternaam', 'autocomplete' => 'family-name', 'max' => 120 ],
 					'email'      => [ 'type' => 'email', 'label' => 'E-mailadres', 'required' => true, 'autocomplete' => 'email', 'max' => 190 ],
-					'telefoon'   => [ 'type' => 'tel', 'label' => 'Telefoonnummer', 'autocomplete' => 'tel', 'max' => 40 ],
+					'telefoon'   => [ 'type' => 'tel', 'label' => 'Telefoonnummer', 'required' => true, 'autocomplete' => 'tel', 'max' => 40 ],
 					'toestemming' => [ 'type' => 'checkbox', 'label' => 'NexR mag contact met mij opnemen om de uitkomst van de vragenlijst toe te lichten.', 'required' => true ],
 				],
 				'statuses' => self::default_statuses(),
@@ -432,7 +432,7 @@ class Nexr_Forms {
 					}
 					break;
 				case 'tel':
-					$val = preg_replace( '/[^0-9+()\-\s]/', '', $raw );
+					$val = trim( preg_replace( '/[^0-9+()\-\s]/', '', $raw ) );
 					if ( '' !== trim( $raw ) && strlen( preg_replace( '/\D/', '', $val ) ) < 8 ) {
 						$errors[ $name ] = 'Vul een geldig telefoonnummer in.';
 					}
