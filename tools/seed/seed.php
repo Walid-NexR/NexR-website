@@ -1180,7 +1180,7 @@ $privacy = <<<HTML
 <h2>Welke gegevens verzamelen we en waarom?</h2>
 <!-- /wp:heading -->
 <!-- wp:list -->
-<ul><li><strong>Contactformulier</strong>: je naam, e-mailadres en bericht, en als je dat invult ook je telefoonnummer en organisatie. We gebruiken dit om je vraag te beantwoorden.</li><li><strong>Boekje aanvragen</strong>: je e-mailadres en eventueel je voornaam. We gebruiken dit om je een persoonlijke downloadlink te sturen.</li><li><strong>Partner worden</strong>: je naam, contactgegevens en wat je over je vakgebied en motivatie vertelt. We gebruiken dit om je aanmelding te beoordelen en contact met je op te nemen.</li><li><strong>PI-vragenlijst</strong>: je naam, e-mailadres en eventueel telefoonnummer, met jouw toestemming om contact op te nemen over de uitkomst. De vragenlijst zelf vul je in op de website van The Predictive Index.</li><li><strong>Nieuwsbrief</strong>: je e-mailadres en eventueel je voornaam, alleen met jouw uitdrukkelijke toestemming en na bevestiging via e-mail. Uitschrijven kan altijd.</li></ul>
+<ul><li><strong>Contactformulier</strong>: je naam, e-mailadres en bericht, en als je dat invult ook je telefoonnummer en organisatie. We gebruiken dit om je vraag te beantwoorden.</li><li><strong>Kennismaking plannen</strong>: je naam en e-mailadres, en als je dat invult ook je organisatie, telefoonnummer en bericht. We gebruiken dit om de afspraak te maken. De afspraak komt in onze agenda in Microsoft 365, en via Microsoft ontvang je de uitnodiging.</li><li><strong>Boekje aanvragen</strong>: je e-mailadres en eventueel je voornaam. We gebruiken dit om je een persoonlijke downloadlink te sturen.</li><li><strong>Partner worden</strong>: je naam, contactgegevens en wat je over je vakgebied en motivatie vertelt. We gebruiken dit om je aanmelding te beoordelen en contact met je op te nemen.</li><li><strong>PI-vragenlijst</strong>: je naam, e-mailadres en eventueel telefoonnummer, met jouw toestemming om contact op te nemen over de uitkomst. De vragenlijst zelf vul je in op de website van The Predictive Index.</li><li><strong>Nieuwsbrief</strong>: je e-mailadres en eventueel je voornaam, alleen met jouw uitdrukkelijke toestemming en na bevestiging via e-mail. Uitschrijven kan altijd.</li></ul>
 <!-- /wp:list -->
 <!-- wp:paragraph -->
 <p>We vragen alleen gegevens die nodig zijn voor het doel. Aanmelden voor de nieuwsbrief is altijd een aparte, vrijwillige keuze.</p>
@@ -1189,7 +1189,7 @@ $privacy = <<<HTML
 <h2>Hoe lang bewaren we je gegevens?</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Aanvragen worden automatisch verwijderd na een vaste bewaartermijn: aanvragen voor een boekje na 90 dagen, contactberichten, partneraanmeldingen en aanmeldingen voor de PI-vragenlijst na 365 dagen. Nieuwsbriefgegevens bewaren we zolang je bent ingeschreven; onbevestigde of beëindigde inschrijvingen verwijderen we na 30 dagen.</p>
+<p>Aanvragen worden automatisch verwijderd na een vaste bewaartermijn: aanvragen voor een boekje na 90 dagen, contactberichten, geplande kennismakingen, partneraanmeldingen en aanmeldingen voor de PI-vragenlijst na 365 dagen. Nieuwsbriefgegevens bewaren we zolang je bent ingeschreven; onbevestigde of beëindigde inschrijvingen verwijderen we na 30 dagen. De afspraak zelf kan langer in onze agenda staan.</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2>Beveiliging</h2>
