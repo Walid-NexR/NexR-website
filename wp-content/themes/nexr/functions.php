@@ -15,3 +15,4 @@ require NEXR_THEME_DIR . '/inc/setup.php';
 require NEXR_THEME_DIR . '/inc/template-tags.php';
 require NEXR_THEME_DIR . '/inc/customizer.php';
 require NEXR_THEME_DIR . '/inc/elementor.php';
+require NEXR_THEME_DIR . '/inc/home-popup.php';
