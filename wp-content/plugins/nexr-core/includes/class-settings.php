@@ -36,7 +36,7 @@ class Nexr_Settings {
 			'booklet_link_days'        => 7,
 			'booklet_max_downloads'    => 5,
 			'booklet_show_link_on_thanks' => 0,
-			'pi_assessment_url'        => 'https://assessment.predictiveindex.com/bo/03r/Terkennismaking',
+			'pi_assessment_url'        => 'https://assessment.predictiveindex.com/bo/03r/WebsitePI#page0',
 			'booking_url'              => '',     // Online agenda (bijv. Microsoft Bookings); beheren bij NexR › Website-gegevens.
 			'page_privacy'             => 0,
 			'page_thanks_contact'      => 0,
