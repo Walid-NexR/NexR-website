@@ -598,7 +598,7 @@ $client_logos = [
 	[ 'carrousel-moekotte.png', 'Moekotte' ],
 	[ 'carrousel-ikt.png', 'IKT' ],
 	[ 'carrousel-ignite-group.png', 'Ignite Group' ],
-	[ 'carrousel-infotopics.png', 'Infotopics' ],
+	[ 'carrousel-infotopics-schoon.png', 'Infotopics' ],
 	[ 'carrousel-negen.png', 'Negen', 'donker' ],
 	[ 'carrousel-lanserstrio.png', 'Lansers Trio' ],
 	[ 'carrousel-mad.png', 'MAD Media Art Design' ],
@@ -742,7 +742,7 @@ nxs_elementor( $p['home'], [
 		], 'nx-col' ),
 		nxs_con( [
 			nxs_html( '<ul class="nx-pains" role="list">'
-				. '<li><a class="nx-textlink" href="' . esc_url( home_url( '/leiderschapsontwikkeling-bewust-leiderschap/' ) ) . '">“Hoe nemen nemen mijn mederwerkers meer eigenaarschap?”</a></li>'
+				. '<li><a class="nx-textlink" href="' . esc_url( home_url( '/leiderschapsontwikkeling-bewust-leiderschap/' ) ) . '">“Hoe nemen mijn medewerkers meer eigenaarschap?”</a></li>'
 				. '<li><a class="nx-textlink" href="' . esc_url( home_url( '/werkdruk-in-je-team/' ) ) . '">“Mijn team ervaart structureel een hoge werkdruk. Hoe pakken we dat aan?”</a></li>'
 				. '<li><a class="nx-textlink" href="' . esc_url( home_url( '/organisatieontwikkeling-waar-begin-je/' ) ) . '">“We willen groeien, maar waar beginnen we?”</a></li>'
 				. '<li><a class="nx-textlink" href="' . esc_url( home_url( '/talentontwikkeling-drijfveren/' ) ) . '">“Hoe behouden we ons beste talent?”</a></li>'
