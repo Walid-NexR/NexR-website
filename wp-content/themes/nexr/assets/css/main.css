@@ -722,6 +722,7 @@ a.page-numbers:hover { border-color: var(--nx-black); }
 .nx-pi-intro__results { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--nx-grey-line); }
 .nx-pi-intro__results h3 { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
 .nx-pi-hero .elementor-widget-heading h1.elementor-heading-title { font-size: clamp(2.4rem, 4.8vw, 4.3rem); line-height: 1.04; }
+@media (max-width: 400px) { .nx-pi-hero .elementor-widget-heading h1.elementor-heading-title { font-size: 9.6vw; } } /* "Talentontwikkeling" past zo op smalle telefoons */
 .elementor-widget-html .nx-features .nx-feature h3 { margin: 0 0 .4rem; font-size: 1.15rem; line-height: 1.25; letter-spacing: 0; }
 .elementor-widget-html .nx-pi-intro__results h3 { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
 

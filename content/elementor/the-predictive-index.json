@@ -2,7 +2,7 @@
     "title": "The Predictive Index",
     "slug": "the-predictive-index",
     "status": "publish",
-    "modified": "2026-12-29 10:20:39",
+    "modified": "2026-12-29 11:54:39",
     "template": "elementor_header_footer",
     "page_settings": {
         "hide_title": "yes"
@@ -39,7 +39,7 @@
                             "id": "ecd5125",
                             "elType": "widget",
                             "settings": {
-                                "title": "Wat als jouw inzicht in talent en vermogen <em>tot 8 keer beter</em> is?",
+                                "title": "Talentontwikkeling op basis van <em>data</em>",
                                 "header_size": "h1"
                             },
                             "elements": [],
@@ -49,7 +49,8 @@
                             "id": "e30fe7b",
                             "elType": "widget",
                             "settings": {
-                                "editor": "<p class=\"nx-pi-q\">Hoe wordt jouw organisatie succesvoller? En hoe voorkom je verzuim en verloop?</p>"
+                                "editor": "<p>The Predictive Index® geeft inzicht in het gedrag, de drijfveren en het cognitief vermogen van je mensen. Die inzichten gebruik je bij werving en selectie, coaching en het ontwikkelen van teams. Wij trainen je mensen in het gebruik en helpen je de uitkomsten te vertalen naar betere gesprekken en scherpere keuzes.</p>",
+                                "_css_classes": "nx-lead-w"
                             },
                             "elements": [],
                             "widgetType": "text-editor"

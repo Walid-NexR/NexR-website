@@ -928,8 +928,8 @@ nxs_elementor( $p['pi'], [
 	nxs_section( 'nx-section--dark nx-page-head nx-split nx-pi-hero', [
 		nxs_con( [
 			nxs_eyebrow( $tpi ),
-			nxs_h( 'Wat als jouw inzicht in talent en vermogen <em>tot 8 keer beter</em> is?', 'h1' ),
-			nxs_text( '<p class="nx-pi-q">Hoe wordt jouw organisatie succesvoller? En hoe voorkom je verzuim en verloop?</p>' ),
+			nxs_h( 'Talentontwikkeling op basis van <em>data</em>', 'h1' ),
+			nxs_text( '<p>The Predictive Index® geeft inzicht in het gedrag, de drijfveren en het cognitief vermogen van je mensen. Die inzichten gebruik je bij werving en selectie, coaching en het ontwikkelen van teams. Wij trainen je mensen in het gebruik en helpen je de uitkomsten te vertalen naar betere gesprekken en scherpere keuzes.</p>', 'nx-lead-w' ),
 			nxs_btns( [ nxs_btn( 'Probeer de vragenlijst', $u['pivragen'] ), nxs_btn( 'Bekijk een voorbeeld', '#voorbeeld', 'light' ) ] ),
 		], 'nx-col' ),
 		nxs_con( [ nxs_img( $img['zaal'], 'nx-img-rounded nx-img-wide', 'large' ) ], 'nx-col' ),
