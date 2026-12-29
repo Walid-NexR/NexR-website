@@ -10,7 +10,7 @@
 <a class="nx-skip-link" href="#nx-main">Ga naar de inhoud</a>
 <?php
 if ( ! nexr_elementor_location( 'header' ) ) :
-	$cta_url = get_theme_mod( 'nexr_header_cta_url' ) ?: nexr_url( 'contact' );
+	$cta_url = get_theme_mod( 'nexr_header_cta_url' ) ?: nexr_meet_url();
 	?>
 	<header class="nx-header" id="nx-header">
 		<div class="nx-header__inner nx-container nx-container--wide">

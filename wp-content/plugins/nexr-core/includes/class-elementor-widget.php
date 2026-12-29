@@ -46,6 +46,7 @@ class Nexr_Elementor_Block_Widget extends Widget_Base {
 				'posts'        => 'Blogberichten',
 				'optimum'      => 'NexR-model',
 				'thanks'       => 'Bedankmelding',
+				'booking'      => 'Agenda voor een kennismaking',
 				'pi_link'      => 'Knop naar de vragenlijst van The Predictive Index®',
 			],
 		] );

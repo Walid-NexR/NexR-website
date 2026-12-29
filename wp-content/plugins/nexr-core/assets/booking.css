@@ -1,0 +1,36 @@
+/* NexR Core – pagina Plan een kennismaking */
+.nx-booking { background: #fff; color: var(--nx-ink, #111); border: 1px solid var(--nx-grey-line, #D5D5D5); border-radius: var(--nx-radius, 18px); padding: clamp(1.25rem, 3.5vw, 3rem); margin-bottom: clamp(2rem, 4vw, 3rem); }
+.nx-booking h2 { margin-top: 0; }
+.nx-booking--form { max-width: 760px; margin-inline: auto; }
+.nx-booking .nx-form { max-width: none; }
+.nx-booking__frame iframe { display: block; width: 100%; height: min(1100px, 130vh); min-height: 760px; border: 0; }
+.nx-agenda [hidden] { display: none; }
+.nx-agenda[aria-busy="true"] .nx-agenda__pick { opacity: .5; }
+.nx-agenda__who { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 2rem; }
+.nx-agenda__who h2 { margin: 0 0 .25rem; }
+.nx-agenda__who p { margin: 0; }
+.nx-agenda__who img.nx-agenda__photo { flex: none; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: 35% 12%; }
+.nx-agenda__pick { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); }
+.nx-agenda h3 { font-size: 1.15rem; margin: 0; }
+.nx-agenda h3:focus { outline: none; }
+.nx-agenda__nav h3 { text-transform: capitalize; }
+.nx-agenda__times h3 { line-height: 44px; margin-bottom: .75rem; }
+.nx-agenda__times h3::first-letter { text-transform: uppercase; }
+.nx-agenda__nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
+.nx-agenda__week, .nx-agenda__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+.nx-agenda__week { font-size: .875rem; color: var(--nx-grey-dark, #404040); margin-bottom: .5rem; }
+.nx-agenda button:not(.nx-btn) { font: inherit; font-weight: 700; min-height: 44px; padding: 0; border: 2px solid transparent; border-radius: 10px; background: var(--nx-pink-soft, #FCE7F2); color: var(--nx-black, #000); cursor: pointer; }
+.nx-agenda .nx-agenda__nav button { width: 44px; background: transparent; border-color: var(--nx-black, #000); border-radius: 50%; }
+.nx-agenda button:not(.nx-btn):hover:not(:disabled) { background: var(--nx-black, #000); color: #fff; }
+.nx-agenda button:not(.nx-btn):focus-visible { outline: 3px solid var(--nx-black, #000); outline-offset: 2px; }
+.nx-agenda .nx-agenda__days button[aria-pressed="true"] { background: var(--nx-pink, #E00D7C); color: #fff; }
+.nx-agenda button:not(.nx-btn):disabled { background: transparent; color: #767676; font-weight: 400; cursor: default; }
+.nx-agenda .nx-agenda__nav button:disabled { border-color: var(--nx-grey-line, #D5D5D5); }
+.nx-agenda__slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; margin-bottom: 1rem; }
+.nx-agenda .nx-agenda__slots button { background: #fff; border-color: var(--nx-pink, #E00D7C); }
+.nx-agenda button.nx-agenda__back:not(.nx-btn) { min-height: 44px; background: none; text-decoration: underline; }
+.nx-agenda button.nx-agenda__back:not(.nx-btn):hover:not(:disabled) { background: none; color: var(--nx-pink-dark, #B80A66); }
+.nx-agenda__form { max-width: 640px; }
+.nx-agenda__error { padding: .75rem 1rem; border-left: 4px solid var(--nx-pink, #E00D7C); background: var(--nx-pink-soft, #FCE7F2); }
+.nx-agenda__demo { padding: .75rem 1rem; background: var(--nx-grey-soft, #F0F0F0); border-radius: 10px; }
+@media (max-width: 767px) { .nx-agenda__pick { grid-template-columns: minmax(0, 1fr); } .nx-agenda__who img.nx-agenda__photo { width: 64px; height: 64px; } }

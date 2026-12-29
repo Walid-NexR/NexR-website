@@ -103,6 +103,11 @@ function nexr_url( string $slug ): string {
 	return $page ? get_permalink( $page ) : home_url( '/' . $slug . '/' );
 }
 
+/** Adres achter 'Plan een kennismaking': de boekingspagina, of de contactpagina als die er niet is. */
+function nexr_meet_url(): string {
+	return class_exists( 'Nexr_Booking' ) ? Nexr_Booking::page_url() : nexr_url( 'contact' );
+}
+
 /** CTA-blok onder blogberichten: boekje + gesprek. */
 function nexr_post_cta(): void {
 	// Verbeterronde dec. 2026: de vervolgstap sluit aan op het onderwerp van het artikel.
@@ -128,13 +133,13 @@ function nexr_post_cta(): void {
 		<?php elseif ( $contact_only ) : ?>
 			<h2 id="nx-post-cta-title" class="nx-post-cta__title">Benieuwd wat dit voor jouw team of organisatie betekent?</h2>
 			<p>Plan een vrijblijvend kennismakingsgesprek. We denken graag met je mee.</p>
-			<p class="nx-btn-row"><a class="nx-btn nx-btn--primary" href="<?php echo esc_url( nexr_url( 'contact' ) ); ?>">Plan een kennismaking</a></p>
+			<p class="nx-btn-row"><a class="nx-btn nx-btn--primary" href="<?php echo esc_url( nexr_meet_url() ); ?>">Plan een kennismaking</a></p>
 		<?php else : ?>
 			<h2 id="nx-post-cta-title" class="nx-post-cta__title">Benieuwd wat dit voor jouw team of organisatie betekent?</h2>
 			<p>Vraag gratis het NexR-boekje aan, of plan een vrijblijvend kennismakingsgesprek.</p>
 			<p class="nx-btn-row">
 				<a class="nx-btn nx-btn--primary" href="<?php echo esc_url( nexr_url( 'downloads' ) ); ?>">Vraag het boekje aan</a>
-				<a class="nx-btn nx-btn--ghost" href="<?php echo esc_url( nexr_url( 'contact' ) ); ?>">Plan een kennismaking</a>
+				<a class="nx-btn nx-btn--ghost" href="<?php echo esc_url( nexr_meet_url() ); ?>">Plan een kennismaking</a>
 			</p>
 		<?php endif; ?>
 		<p class="nx-post-cta__more">Liever nieuwe artikelen in je mailbox? <a href="#nexr-form-newsletter-footer">Schrijf je in voor de nieuwsbrief</a>.</p>

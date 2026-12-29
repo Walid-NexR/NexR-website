@@ -2,7 +2,7 @@
     "title": "Wie zijn we",
     "slug": "wie-zijn-we",
     "status": "publish",
-    "modified": "2026-12-21 15:11:28",
+    "modified": "2026-12-29 10:20:40",
     "template": "elementor_header_footer",
     "page_settings": {
         "hide_title": "yes"
@@ -412,7 +412,7 @@
                                     "settings": {
                                         "text": "Plan een kennismaking",
                                         "link": {
-                                            "url": "http://nexr.local/contact/",
+                                            "url": "http://nexr.local/plan-een-kennismaking/",
                                             "is_external": "",
                                             "nofollow": ""
                                         },

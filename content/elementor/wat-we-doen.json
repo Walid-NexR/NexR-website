@@ -2,7 +2,7 @@
     "title": "Wat we doen",
     "slug": "wat-we-doen",
     "status": "publish",
-    "modified": "2026-12-28 22:28:17",
+    "modified": "2026-12-29 10:20:41",
     "template": "elementor_header_footer",
     "page_settings": {
         "hide_title": "yes"
@@ -71,7 +71,7 @@
                                     "settings": {
                                         "text": "Plan een kennismaking",
                                         "link": {
-                                            "url": "http://nexr.local/contact/",
+                                            "url": "http://nexr.local/plan-een-kennismaking/",
                                             "is_external": "",
                                             "nofollow": ""
                                         },
@@ -756,7 +756,7 @@
                                     "settings": {
                                         "text": "Plan een kennismaking",
                                         "link": {
-                                            "url": "http://nexr.local/contact/",
+                                            "url": "http://nexr.local/plan-een-kennismaking/",
                                             "is_external": "",
                                             "nofollow": ""
                                         },
@@ -975,7 +975,7 @@
                                     "settings": {
                                         "text": "Plan een kennismaking",
                                         "link": {
-                                            "url": "http://nexr.local/contact/",
+                                            "url": "http://nexr.local/plan-een-kennismaking/",
                                             "is_external": "",
                                             "nofollow": ""
                                         },

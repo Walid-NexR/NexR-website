@@ -1,0 +1,120 @@
+{
+    "title": "Plan een kennismaking",
+    "slug": "plan-een-kennismaking",
+    "status": "publish",
+    "modified": "2026-12-29 10:20:39",
+    "template": "elementor_header_footer",
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "elements": [
+        {
+            "id": "8378284",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--soft nx-page-head",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "2e25583",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "96278bf",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Kennismaken",
+                                "header_size": "p",
+                                "_css_classes": "nx-eyebrow-w"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "e8fff5c",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Plan een kennismaking",
+                                "header_size": "h1",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "ac202a1",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>In een vrijblijvend gesprek verkennen we samen waar je team of organisatie staat.</p>",
+                                "_css_classes": "nx-lead-w"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": true
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "ce3983b",
+            "elType": "container",
+            "settings": {
+                "content_width": "boxed",
+                "css_classes": "nx-section nx-section--tight",
+                "html_tag": "section"
+            },
+            "elements": [
+                {
+                    "id": "b9e1660",
+                    "elType": "widget",
+                    "settings": {
+                        "shortcode": "[nexr_booking]"
+                    },
+                    "elements": [],
+                    "widgetType": "shortcode"
+                },
+                {
+                    "id": "a071ecf",
+                    "elType": "container",
+                    "settings": {
+                        "content_width": "full",
+                        "css_classes": "nx-narrow"
+                    },
+                    "elements": [
+                        {
+                            "id": "829faad",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "Liever direct contact?",
+                                "header_size": "h2",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "17c83a9",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Bel <a href=\"tel:0851307956\">085 130 79 56</a> of mail naar <a href=\"mailto:info@nexr.nl\">info@nexr.nl</a>.</p>",
+                                "_css_classes": ""
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": true
+                }
+            ],
+            "isInner": false
+        }
+    ]
+}

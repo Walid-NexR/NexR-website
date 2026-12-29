@@ -2,7 +2,7 @@
     "title": "The Predictive Index",
     "slug": "the-predictive-index",
     "status": "publish",
-    "modified": "2026-12-22 13:18:03",
+    "modified": "2026-12-29 10:20:39",
     "template": "elementor_header_footer",
     "page_settings": {
         "hide_title": "yes"
@@ -148,7 +148,6 @@
         {
             "id": "f25cc87",
             "elType": "container",
-            "isInner": false,
             "settings": {
                 "content_width": "boxed",
                 "css_classes": "nx-section nx-section--dark nx-pi-hire",
@@ -163,7 +162,6 @@
                         "content_width": "full",
                         "css_classes": "nx-narrow"
                     },
-                    "isInner": false,
                     "elements": [
                         {
                             "id": "1ab7f67",
@@ -197,18 +195,20 @@
                             "elements": [],
                             "widgetType": "text-editor"
                         }
-                    ]
+                    ],
+                    "isInner": false
                 },
                 {
                     "id": "af40938",
                     "elType": "widget",
                     "settings": {
-                        "shortcode": "[nexr_pi_hire cta=\"http://nexr.local/contact/\"]"
+                        "shortcode": "[nexr_pi_hire cta=\"http://nexr.local/plan-een-kennismaking/\"]"
                     },
                     "elements": [],
                     "widgetType": "shortcode"
                 }
-            ]
+            ],
+            "isInner": false
         },
         {
             "id": "9a9bc7f",
@@ -356,7 +356,6 @@
         {
             "id": "ef2213e",
             "elType": "container",
-            "isInner": false,
             "settings": {
                 "content_width": "boxed",
                 "css_classes": "nx-section",
@@ -370,7 +369,6 @@
                         "content_width": "full",
                         "css_classes": "nx-narrow"
                     },
-                    "isInner": false,
                     "elements": [
                         {
                             "id": "0e595f2",
@@ -404,7 +402,8 @@
                             "elements": [],
                             "widgetType": "text-editor"
                         }
-                    ]
+                    ],
+                    "isInner": false
                 },
                 {
                     "id": "1f9a07c",
@@ -415,7 +414,8 @@
                     "elements": [],
                     "widgetType": "shortcode"
                 }
-            ]
+            ],
+            "isInner": false
         },
         {
             "id": "2ddf64c",
@@ -876,7 +876,7 @@
                                     "settings": {
                                         "text": "Plan een kennismaking",
                                         "link": {
-                                            "url": "http://nexr.local/contact/",
+                                            "url": "http://nexr.local/plan-een-kennismaking/",
                                             "is_external": "",
                                             "nofollow": ""
                                         },

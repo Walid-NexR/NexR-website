@@ -37,6 +37,7 @@ class Nexr_Settings {
 			'booklet_max_downloads'    => 5,
 			'booklet_show_link_on_thanks' => 0,
 			'pi_assessment_url'        => 'https://assessment.predictiveindex.com/bo/03r/Terkennismaking',
+			'booking_url'              => '',     // Online agenda (bijv. Microsoft Bookings); beheren bij NexR › Website-gegevens.
 			'page_privacy'             => 0,
 			'page_thanks_contact'      => 0,
 			'page_thanks_booklet'      => 0,
@@ -98,6 +99,9 @@ class Nexr_Settings {
 		$out['booklet_show_link_on_thanks'] = empty( $input['booklet_show_link_on_thanks'] ) ? 0 : 1;
 		$url                                = esc_url_raw( $input['pi_assessment_url'] ?? '' );
 		$out['pi_assessment_url']           = $url ?: $d['pi_assessment_url'];
+		if ( isset( $input['booking_url'] ) ) { // Staat niet in dit formulier; behoud anders de opgeslagen waarde.
+			$out['booking_url'] = Nexr_Booking::clean_url( (string) $input['booking_url'] );
+		}
 		foreach ( array_keys( $d ) as $k ) {
 			if ( str_starts_with( $k, 'page_' ) ) {
 				$out[ $k ] = absint( $input[ $k ] ?? 0 );

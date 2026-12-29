@@ -581,7 +581,7 @@ class Nexr_Admin_Portal {
 	private static function site_fields(): array {
 		return [
 			'nexr_header_cta_label' => [ 'Tekst van de knop rechtsboven', 'text' ],
-			'nexr_header_cta_url'   => [ 'Link van de knop rechtsboven (leeg = contactpagina)', 'url' ],
+			'nexr_header_cta_url'   => [ 'Link van de knop rechtsboven (leeg = pagina Plan een kennismaking)', 'url' ],
 			'nexr_email'            => [ 'E-mailadres', 'email' ],
 			'nexr_phone'            => [ 'Telefoonnummer', 'text' ],
 			'nexr_street'           => [ 'Straat en huisnummer', 'text' ],
@@ -612,6 +612,7 @@ class Nexr_Admin_Portal {
 			}
 			printf( '<p><label for="%1$s">%2$s</label><input type="%3$s" id="%1$s" name="%1$s" value="%4$s"></p>', esc_attr( $key ), esc_html( $label ), esc_attr( $type ), esc_attr( $value ) );
 		}
+		printf( '<p><label for="nexr_booking_url">Boekingslink voor een kennismaking (bijvoorbeeld van Microsoft Bookings)</label><input type="text" id="nexr_booking_url" name="nexr_booking_url" value="%s" placeholder="https://"><small>Leeg = bezoekers zien een aanvraagformulier in plaats van de agenda.</small></p>', esc_attr( (string) nexr_setting( 'booking_url', '' ) ) );
 		echo '</div><p><button type="submit" class="button button-primary">Opslaan</button></p></form>';
 		Nexr_Admin_Extra::announcement_form();
 		if ( current_user_can( 'manage_options' ) ) {
@@ -647,6 +648,9 @@ class Nexr_Admin_Portal {
 					$raw = wp_unslash( $_POST[ $key ] ?? '' );
 					$val = 'url' === $type ? esc_url_raw( trim( (string) $raw ) ) : ( 'email' === $type ? sanitize_email( (string) $raw ) : sanitize_text_field( (string) $raw ) );
 					set_theme_mod( $key, $val );
+				}
+				if ( isset( $_POST['nexr_booking_url'] ) ) {
+					Nexr_Settings::update( [ 'booking_url' => Nexr_Booking::clean_url( (string) wp_unslash( $_POST['nexr_booking_url'] ) ) ] );
 				}
 				do_action( 'nexr/audit', 'Website-gegevens aangepast', '' );
 				self::back( 'nexr-website', 'saved' );

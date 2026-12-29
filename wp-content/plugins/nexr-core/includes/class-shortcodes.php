@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
  *  [nexr_kennisbank_tabs]  (Artikelen / Downloads)
  *  [nexr_posts count="3" category="slug"]
  *  [nexr_optimum]
+ *  [nexr_booking]  (online agenda, of het contactformulier zolang er geen boekingslink is)
  *  [nexr_pi_link label="Probeer de vragenlijst"]
  */
 class Nexr_Shortcodes {
@@ -373,7 +374,7 @@ class Nexr_Shortcodes {
 	 */
 	public static function pi_sim( $atts ): string {
 		$a   = shortcode_atts( [ 'cta' => '' ], $atts, 'nexr_pi_sim' );
-		$cta = $a['cta'] ? $a['cta'] : home_url( '/contact/' );
+		$cta = $a['cta'] ? $a['cta'] : Nexr_Booking::page_url();
 		$uid = 'nx-sim-' . wp_unique_id();
 
 		// Fictieve gegevens in standaarddeviaties (-3 tot +3); zone = gedragsdoel van de fictieve functie.
@@ -469,7 +470,7 @@ class Nexr_Shortcodes {
 	 * ------------------------------------------------------------------ */
 	public static function pi_hire( $atts ): string {
 		$a   = shortcode_atts( [ 'cta' => '' ], $atts, 'nexr_pi_hire' );
-		$cta = $a['cta'] ? $a['cta'] : home_url( '/contact/' );
+		$cta = $a['cta'] ? $a['cta'] : Nexr_Booking::page_url();
 		$uid = 'nx-pih-' . wp_unique_id();
 		$job = 'Teamleider Operations';
 

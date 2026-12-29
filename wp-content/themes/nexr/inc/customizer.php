@@ -13,7 +13,7 @@ add_action( 'customize_register', static function ( WP_Customize_Manager $wp ) {
 
 	$fields = [
 		'nexr_header_cta_label' => [ 'Knoptekst in de header', 'Plan een kennismaking', 'text' ],
-		'nexr_header_cta_url'   => [ 'Link van de headerknop (leeg = contactpagina)', '', 'url' ],
+		'nexr_header_cta_url'   => [ 'Link van de headerknop (leeg = pagina Plan een kennismaking)', '', 'url' ],
 		'nexr_email'            => [ 'E-mailadres', 'info@nexr.nl', 'email' ],
 		'nexr_phone'            => [ 'Telefoonnummer', '085 130 79 56', 'text' ],
 		'nexr_street'           => [ 'Straat en huisnummer', 'Hulsmaatstraat 60', 'text' ],

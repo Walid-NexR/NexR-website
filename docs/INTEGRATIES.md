@@ -61,3 +61,14 @@ do_action( 'nexr/submission_status_changed', $id, $old_status, $new_status );
 ```
 
 Formulieren uitbreiden kan met het filter `nexr/form_definitions`.
+
+## 4. Boekingsagenda (Outlook)
+
+De pagina `/plan-een-kennismaking/` toont een eigen agenda in NexR-stijl (`class-agenda.php`) zodra bij **Aanvragen › Boekingsagenda** een Outlook-agenda is verbonden. Zonder verbinding toont de pagina de Microsoft-link of het formulier.
+
+1. Maak in Microsoft Entra een app-registratie voor alleen de eigen organisatie. Redirect-URI (type Web): het adres dat de pagina Boekingsagenda toont. Microsoft accepteert alleen https, dus verbinden kan niet op `nexr.local`.
+2. Voeg de gedelegeerde Microsoft Graph-machtigingen `Calendars.ReadWrite`, `User.Read` en `offline_access` toe en maak een clientgeheim.
+3. Vul tenant-ID, client-ID en geheim in bij Boekingsagenda, of zet `NEXR_AGENDA_TENANT_ID`, `NEXR_AGENDA_CLIENT_ID` en `NEXR_AGENDA_CLIENT_SECRET` in `wp-config.php`.
+4. Klik op **Verbinden met Outlook** en log in als de persoon van wie de agenda is. De site krijgt alleen toegang tot die agenda.
+
+Het clientgeheim verloopt (Microsoft toont de datum). Maak op tijd een nieuw geheim en sla het op. Valt de verbinding weg, dan krijgt het meldingsadres een e-mail. Voorbeeld met verzonnen tijden, alleen lokaal: `/plan-een-kennismaking/?voorbeeld=1`.

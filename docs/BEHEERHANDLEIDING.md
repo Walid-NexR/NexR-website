@@ -133,6 +133,7 @@ Ga naar **Aanvragen bekijken**.
 Ga naar **NexR › Website-gegevens**. Daar pas je aan:
 
 - de tekst en de link van de knop rechtsboven;
+- de boekingslink voor een kennismaking (bijvoorbeeld van Microsoft Bookings). De pagina `/plan-een-kennismaking/` toont dan de online agenda. Is het veld leeg, dan staat daar een aanvraagformulier;
 - e-mailadres, telefoonnummer en adres;
 - de links naar social media;
 - de korte tekst in de footer.

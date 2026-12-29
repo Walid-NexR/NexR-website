@@ -312,6 +312,7 @@ $p['wie']        = nxs_page( 'wie-zijn-we', 'Wie zijn we', [ 'order' => 3, 'seo_
 $p['blog']       = nxs_page( 'kennisbank', 'Kennisbank', [ 'order' => 4, 'excerpt' => 'Artikelen en gratis boekjes over leiderschap, teams, organisatieontwikkeling en The Predictive Index.', 'seo_desc' => 'Artikelen en gratis boekjes van NexR over leiderschap, samenwerking, organisatiecultuur en The Predictive Index.' ] );
 $p['downloads']  = nxs_page( 'downloads', 'Downloads', [ 'order' => 5, 'seo_title' => 'Gratis downloads: boekjes van NexR', 'seo_desc' => 'Vraag gratis het NexR-boekje of de korte uitleg over The Predictive Index aan. Je ontvangt een persoonlijke downloadlink per e-mail.' ] );
 $p['contact']    = nxs_page( 'contact', 'Contact', [ 'order' => 6, 'seo_title' => 'Contact | NexR in Enschede', 'seo_desc' => 'Neem contact op met NexR voor een vrijblijvende kennismaking. Hulsmaatstraat 60, Enschede.' ] );
+$p['meet']       = nxs_page( 'plan-een-kennismaking', 'Plan een kennismaking', [ 'order' => 6, 'seo_title' => 'Plan een kennismaking | NexR', 'seo_desc' => 'Plan een vrijblijvende kennismaking met NexR. In een gesprek verkennen we samen waar je team of organisatie staat.' ] );
 $p['pivragen']   = nxs_page( 'pi-vragenlijst', 'Probeer de PI-vragenlijst', [ 'order' => 7, 'seo_title' => 'Probeer de PI-vragenlijst | NexR', 'seo_desc' => 'Vul je gegevens in en ga door naar de gedragsvragenlijst van The Predictive Index. NexR licht de uitkomst daarna toe.' ] );
 $p['privacy']    = nxs_page( 'privacyverklaring', 'Privacyverklaring', [ 'order' => 20, 'seo_desc' => 'Hoe NexR omgaat met persoonsgegevens die via deze website worden verzameld: welke gegevens, waarom, hoe lang en wat je rechten zijn.' ] );
 $p['portaal']    = nxs_page( 'klantenportaal', 'Klantenportaal', [ 'order' => 21, 'seo_title' => 'Klantenportaal | NexR', 'seo_desc' => 'Inloggen in het klantenportaal van NexR.' ] );
@@ -715,7 +716,7 @@ nxs_elementor( $p['home'], [
 			nxs_eyebrow( 'Van inzicht naar impact' ),
 			nxs_h( 'Wij ontwikkelen <em>leiders en teams</em>', 'h1' ),
 			nxs_lead( 'NexR is jouw ontwikkelpartner om vandaag te presteren en morgen relevant te blijven. We brengen scherp in kaart waar je organisatie staat en helpen leidinggevenden en teams verder met training, coaching, advies en The Predictive Index®, dat inzicht geeft in gedrag en drijfveren.' ),
-			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ), nxs_btn( 'Download het gratis boekje', $u['downloads'], 'dark' ) ] ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['meet'] ), nxs_btn( 'Download het gratis boekje', $u['downloads'], 'dark' ) ] ),
 			nxs_html( $icons_html ),
 		], 'nx-col' ),
 		nxs_con( [ nxs_img( $img['spreker'], 'nx-img-rounded nx-img-tall nx-img-accent nx-focus-top', 'large' ) ], 'nx-col' ),
@@ -730,7 +731,7 @@ nxs_elementor( $p['home'], [
 			nxs_eyebrow( 'Herken je dit?' ),
 			nxs_h( 'Waarom zou je met NexR werken?' ),
 			nxs_text( '<p>Wij zijn er voor ambitieuze organisaties die om hulp durven vragen. Herken je een van deze vragen? Dan helpen we je verder.</p>' ),
-			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ) ] ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['meet'] ) ] ),
 		], 'nx-col' ),
 		nxs_con( [
 			nxs_html( '<ul class="nx-pains" role="list">'
@@ -796,7 +797,7 @@ nxs_elementor( $p['home'], [
 			nxs_eyebrow( 'Durf te connecten' ),
 			nxs_h( 'Zullen we kennismaken?' ),
 			nxs_lead( 'Vertel ons waar je team of organisatie nu staat. We denken graag vrijblijvend met je mee.' ),
-			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ), nxs_btn( 'Bel 085 130 79 56', 'tel:0851307956', 'light' ) ] ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['meet'] ), nxs_btn( 'Bel 085 130 79 56', 'tel:0851307956', 'light' ) ] ),
 		], 'nx-narrow nx-center' ),
 	] ),
 ] );
@@ -811,7 +812,7 @@ nxs_elementor( $p['wat'], [
 			nxs_eyebrow( 'Wat we doen' ),
 			nxs_h( 'Adviseren, coachen en trainen', 'h1' ),
 			nxs_lead( 'Samen, bedrijfskundig en net even anders. NexR ondersteunt je met raad en daad om vandaag te presteren en morgen relevant te blijven.' ),
-			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ), nxs_btn( 'Download het boekje', $u['downloads'], 'ghost' ) ] ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['meet'] ), nxs_btn( 'Download het boekje', $u['downloads'], 'ghost' ) ] ),
 		], 'nx-col' ),
 		nxs_con( [ nxs_img( $img['sessie'], 'nx-img-rounded nx-img-wide', 'large' ) ], 'nx-col' ),
 	] ),
@@ -884,7 +885,7 @@ nxs_elementor( $p['wat'], [
 			nxs_eyebrow( 'Diagnose en intake' ),
 			nxs_h( 'Begin met een goed gesprek' ),
 			nxs_lead( 'Weet je nog niet precies waar je moet beginnen? In een vrijblijvend kennismakingsgesprek verkennen we samen waar je organisatie staat en of een Perspectief de logische eerste stap is.' ),
-			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ), nxs_btn( 'Lees eerst het boekje', $u['downloads'], 'light' ) ] ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['meet'] ), nxs_btn( 'Lees eerst het boekje', $u['downloads'], 'light' ) ] ),
 		], 'nx-col' ),
 		nxs_con( [ nxs_img( $img['kennis'] ?: $img['spreker'], 'nx-img-rounded nx-img-wide nx-focus-top nx-reveal', 'large' ) ], 'nx-col' ),
 	] ),
@@ -903,7 +904,7 @@ nxs_elementor( $p['wat'], [
 		nxs_con( [
 			nxs_h( 'Zullen we kennismaken?' ),
 			nxs_lead( 'Vertel ons waar je team of organisatie staat. We denken graag vrijblijvend met je mee.' ),
-			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ) ] ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['meet'] ) ] ),
 		], 'nx-narrow nx-center' ),
 	] ),
 ] );
@@ -961,7 +962,7 @@ nxs_elementor( $p['pi'], [
 			nxs_h( 'Klik zelf door een voorbeeld' ),
 			nxs_text( '<p>Zo ziet een resultaat van The Predictive Index® eruit. Kies een onderdeel. Drie onderdelen zijn open. De andere laten we je graag zien in een kennismaking.</p>' ),
 		], 'nx-narrow' ),
-		nxs_sc( '[nexr_pi_sim cta="' . esc_url( $u['contact'] ) . '"]' ),
+		nxs_sc( '[nexr_pi_sim cta="' . esc_url( $u['meet'] ) . '"]' ),
 	], [ '_element_id' => 'voorbeeld' ] ),
 
 	// Drie assessments
@@ -1023,7 +1024,7 @@ nxs_elementor( $p['pi'], [
 		nxs_con( [
 			nxs_h( 'Benieuwd wat The Predictive Index® voor jou kan doen?' ),
 			nxs_lead( 'Plan een kennismaking. We laten je het volledige resultaat zien en denken vrijblijvend met je mee.' ),
-			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ) ] ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['meet'] ) ] ),
 		], 'nx-narrow nx-center' ),
 	] ),
 ] );
@@ -1071,7 +1072,7 @@ nxs_elementor( $p['wie'], [
 			nxs_eyebrow( 'Zo werken wij' ),
 			nxs_h( 'Samen, bedrijfskundig en <em>net even anders</em>' ),
 			nxs_lead( 'Werken met NexR® doe je voor positieve impact op team- en organisatieontwikkeling.' ),
-			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'], 'dark' ) ] ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['meet'], 'dark' ) ] ),
 		], 'nx-col' ),
 		nxs_con( [
 			nxs_text( nxs_ul( [
@@ -1136,6 +1137,26 @@ nxs_elementor( $p['contact'], [
 		], 'nx-col' ),
 	] ),
 ] );
+
+// PLAN EEN KENNISMAKING ----------------------------------------------------------
+// <kennismaking>
+nxs_elementor( $p['meet'], [
+	nxs_section( 'nx-section--soft nx-page-head', [
+		nxs_con( [
+			nxs_eyebrow( 'Kennismaken' ),
+			nxs_h( 'Plan een kennismaking', 'h1' ),
+			nxs_lead( 'In een vrijblijvend gesprek verkennen we samen waar je team of organisatie staat.' ),
+		], 'nx-narrow' ),
+	] ),
+	nxs_section( 'nx-section--tight', [
+		nxs_sc( '[nexr_booking]' ),
+		nxs_con( [
+			nxs_h( 'Liever direct contact?', 'h2' ),
+			nxs_text( '<p>Bel <a href="tel:0851307956">085 130 79 56</a> of mail naar <a href="mailto:info@nexr.nl">info@nexr.nl</a>.</p>' ),
+		], 'nx-narrow' ),
+	] ),
+] );
+// </kennismaking>
 
 // PI-VRAGENLIJST ----------------------------------------------------------------
 nxs_elementor( $p['pivragen'], [

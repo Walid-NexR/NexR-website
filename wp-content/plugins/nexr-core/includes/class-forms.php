@@ -193,6 +193,9 @@ class Nexr_Forms {
 					continue;
 				}
 				$default = $field['default'] ?? '';
+				if ( 'onderwerp' === $name && ! empty( $args['subject'] ) ) {
+					$default = $args['subject'];
+				}
 				if ( 'booklet' === $name && isset( $_GET['boekje'] ) ) {
 					$default = absint( $_GET['boekje'] );
 				}
