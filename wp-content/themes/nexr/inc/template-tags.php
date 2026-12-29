@@ -171,7 +171,6 @@ function nexr_fallback_menu(): void {
 		'the-predictive-index' => 'The Predictive Index',
 		'wie-zijn-we'          => 'Wie zijn we',
 		'kennisbank'           => 'Kennisbank',
-		'downloads'            => 'Downloads',
 	];
 	echo '<ul id="nx-primary-menu" class="nx-menu">';
 	foreach ( $items as $slug => $label ) {

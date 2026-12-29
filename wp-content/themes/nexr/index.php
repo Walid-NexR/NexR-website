@@ -27,10 +27,13 @@ if ( ! nexr_elementor_location( 'archive' ) ) :
 			<?php if ( $intro ) : ?>
 				<p class="nx-lead"><?php echo esc_html( $intro ); ?></p>
 			<?php endif; ?>
+			<?php if ( ! is_search() ) : ?>
+				<?php echo do_shortcode( '[nexr_kennisbank_tabs]' ); ?>
+			<?php endif; ?>
 			<?php if ( $cats && ! is_search() ) : ?>
-				<nav class="nx-chips" aria-label="Onderwerpen">
+				<nav class="nx-chips" aria-label="Onderwerpen van artikelen">
 					<ul role="list">
-						<li><a class="nx-chip" href="<?php echo esc_url( $posts_page ? get_permalink( $posts_page ) : home_url( '/' ) ); ?>" <?php echo is_home() ? 'aria-current="page"' : ''; ?>>Alles</a></li>
+						<li><a class="nx-chip" href="<?php echo esc_url( $posts_page ? get_permalink( $posts_page ) : home_url( '/' ) ); ?>" <?php echo is_home() ? 'aria-current="page"' : ''; ?>>Alle artikelen</a></li>
 						<?php foreach ( $cats as $cat ) : ?>
 							<li><a class="nx-chip" href="<?php echo esc_url( get_category_link( $cat ) ); ?>" <?php echo $current_cat === $cat->term_id ? 'aria-current="page"' : ''; ?>><?php echo esc_html( $cat->name ); ?></a></li>
 						<?php endforeach; ?>
@@ -68,6 +71,17 @@ if ( ! nexr_elementor_location( 'archive' ) ) :
 			<?php endif; ?>
 		</div>
 	</section>
+
+	<?php if ( is_home() && ! is_paged() && class_exists( 'Nexr_Booklets' ) && Nexr_Booklets::available() ) : ?>
+		<section class="nx-section nx-section--soft" aria-labelledby="nx-kb-downloads">
+			<div class="nx-container">
+				<p class="nx-eyebrow">Downloads</p>
+				<h2 id="nx-kb-downloads">Gratis boekjes</h2>
+				<p class="nx-lead">Kies een boekje en je ontvangt per e-mail een persoonlijke downloadlink.</p>
+				<?php echo do_shortcode( '[nexr_booklets]' ); ?>
+			</div>
+		</section>
+	<?php endif; ?>
 
 	<?php get_template_part( 'template-parts/cta', 'band' ); ?>
 	<?php

@@ -49,7 +49,7 @@ function nxs_id(): string {
 	return substr( bin2hex( random_bytes( 4 ) ), 0, 7 );
 }
 function nxs_con( array $children, string $classes = '', array $extra = [] ): array {
-	return [ 'id' => nxs_id(), 'elType' => 'container', 'isInner' => false, 'settings' => array_merge( [ 'content_width' => 'full', 'css_classes' => $classes ], $extra ), 'elements' => $children ];
+	return [ 'id' => nxs_id(), 'elType' => 'container', 'isInner' => true, 'settings' => array_merge( [ 'content_width' => 'full', 'css_classes' => $classes ], $extra ), 'elements' => $children ];
 }
 function nxs_section( string $classes, array $children, array $extra = [] ): array {
 	return [ 'id' => nxs_id(), 'elType' => 'container', 'isInner' => false, 'settings' => array_merge( [ 'content_width' => 'boxed', 'css_classes' => trim( 'nx-section ' . $classes ), 'html_tag' => 'section' ], $extra ), 'elements' => $children ];
@@ -293,6 +293,9 @@ $img         = [
 	'gesprek'  => nxs_image( 'nexr-pi-event-gesprek.jpg', 'Twee deelnemers lachen samen aan tafel tijdens een NexR-bijeenkomst' ),
 	'kennis'   => nxs_image( 'nexr-kennismaking-gesprek.jpg', 'Twee mensen in gesprek aan tafel, met een laptop en aantekeningen' ),
 	'cover_nexr' => nxs_image( 'boekje-durf-te-connecten-cover.png', 'Voorkant van het boekje Durf te connecten' ),
+	'boekje_p1'  => nxs_image( 'boekje-durf-te-connecten-pagina-1.png', 'Voorkant van het boekje Durf te connecten' ),
+	'boekje_p4'  => nxs_image( 'boekje-durf-te-connecten-pagina-4.png', 'Binnenpagina van het boekje over structuur, strategie, mens en leiderschap en bedoeling' ),
+	'boekje_p5'  => nxs_image( 'boekje-durf-te-connecten-pagina-5.png', 'Binnenpagina van het boekje met het verhaal van klant CODE14' ),
 	'cover_pi'   => nxs_image( 'boekje-pi-in-het-kort-cover.png', 'Voorkant van het boekje The Predictive Index in het kort' ),
 ];
 update_option( 'nexr_seed_images', $img );
@@ -306,7 +309,7 @@ $p['home']       = nxs_page( 'home', 'Home', [ 'seo_title' => 'NexR | Sterke con
 $p['wat']        = nxs_page( 'wat-we-doen', 'Wat we doen', [ 'order' => 1, 'seo_title' => 'Wat we doen: organisatie- en teamontwikkeling | NexR', 'seo_desc' => 'Adviseren, coachen en trainen: NexR brengt bedoeling, strategie, structuur en mens & leiderschap met elkaar in balans.' ] );
 $p['pi']         = nxs_page( 'the-predictive-index', 'The Predictive Index', [ 'order' => 2, 'seo_title' => 'The Predictive Index: HR assessment voor werving en selectie | NexR', 'seo_desc' => 'Wat is The Predictive Index? Uitleg over de assessments voor werving en selectie, talentontwikkeling en teamontwikkeling. Klik door een voorbeeld of probeer de vragenlijst.' ] );
 $p['wie']        = nxs_page( 'wie-zijn-we', 'Wie zijn we', [ 'order' => 3, 'seo_title' => 'Wie zijn we: team en partners | NexR', 'seo_desc' => 'Maak kennis met het team en de partners van NexR. Word je zelf partner? Lees hoe dat werkt.' ] );
-$p['blog']       = nxs_page( 'kennisbank', 'Kennisbank', [ 'order' => 4, 'excerpt' => 'Artikelen over leiderschap, teams, organisatieontwikkeling en The Predictive Index.', 'seo_desc' => 'Artikelen van NexR over leiderschap, samenwerking, organisatiecultuur en The Predictive Index.' ] );
+$p['blog']       = nxs_page( 'kennisbank', 'Kennisbank', [ 'order' => 4, 'excerpt' => 'Artikelen en gratis boekjes over leiderschap, teams, organisatieontwikkeling en The Predictive Index.', 'seo_desc' => 'Artikelen en gratis boekjes van NexR over leiderschap, samenwerking, organisatiecultuur en The Predictive Index.' ] );
 $p['downloads']  = nxs_page( 'downloads', 'Downloads', [ 'order' => 5, 'seo_title' => 'Gratis downloads: boekjes van NexR', 'seo_desc' => 'Vraag gratis het NexR-boekje of de korte uitleg over The Predictive Index aan. Je ontvangt een persoonlijke downloadlink per e-mail.' ] );
 $p['contact']    = nxs_page( 'contact', 'Contact', [ 'order' => 6, 'seo_title' => 'Contact | NexR in Enschede', 'seo_desc' => 'Neem contact op met NexR voor een vrijblijvende kennismaking. Hulsmaatstraat 60, Enschede.' ] );
 $p['pivragen']   = nxs_page( 'pi-vragenlijst', 'Probeer de PI-vragenlijst', [ 'order' => 7, 'seo_title' => 'Probeer de PI-vragenlijst | NexR', 'seo_desc' => 'Vul je gegevens in en ga door naar de gedragsvragenlijst van The Predictive Index. NexR licht de uitkomst daarna toe.' ] );
@@ -502,6 +505,7 @@ $nxs_html_posts = [
 	[ 'wat-is-the-predictive-index', 'wat-is-the-predictive-index.html', [ $cat['pi'] ], $img['zaal'], 'Wat meet The Predictive Index? Uitleg over het Gedrags-, Cognitief en Job Assessment en waarvoor organisaties PI inzetten.' ],
 	[ 'teamontwikkeling-fasen', 'teamontwikkeling-fasen.html', [ $cat['team'] ], $img['gesprek'] ?: $img['sessie'], 'De fasen van Tuckman helpen je zien waar je team staat en wat het nu nodig heeft. Met per fase concrete aandachtspunten.' ],
 	[ 'talentontwikkeling-drijfveren', 'talentontwikkeling-drijfveren.html', [ $cat['team'], $cat['lead'] ], $img['event'], 'Talentontwikkeling begint bij wat iemand drijft. Vier vragen voor een ontwikkelgesprek en hoe inzicht in gedrag het gesprek concreet maakt.' ],
+	[ 'werkdruk-in-je-team', 'werkdruk-in-je-team.html', [ $cat['team'], $cat['lead'] ], $img['kennis'] ?: $img['sessie'], 'Structurele werkdruk los je niet op met harder werken. Lees waar de druk vandaan komt en hoe je die met je team in vijf stappen aanpakt.' ],
 ];
 $nxs_html_ids = [];
 foreach ( $nxs_html_posts as $hp ) {
@@ -641,17 +645,84 @@ foreach ( $client_logos as [ $lfile, $lname ] ) {
 // De lijst staat er twee keer in voor een naadloze lus; de tweede kopie is voor schermlezers verborgen.
 $logos_html = $logo_count ? '<div class="nx-logos-wrap"><p class="nx-logos__label" id="nx-logos-label">Deze organisaties gingen je voor</p><div class="nx-logos" role="region" aria-labelledby="nx-logos-label" tabindex="0" style="--nx-logos-duration:' . max( 30, $logo_count * 3 ) . 's"><div class="nx-logos__track"><ul class="nx-logos__list" role="list">' . $logo_items . '</ul><ul class="nx-logos__list" aria-hidden="true">' . str_replace( 'alt="', 'alt="" data-alt="', $logo_items ) . '</ul></div></div></div>' : '';
 
+// Nieuwe secties uit de tweede feedbackronde (dec. 2026).
+// <ronde2>
+$sec_stappen = nxs_section( 'nx-stappen-sectie', [
+	nxs_con( [ nxs_eyebrow( 'Stap voor stap' ), nxs_h( 'Zo helpen we je vooruit' ) ], 'nx-narrow' ),
+	// Stappen komen uit bestaande teksten op 'Wat we doen': kennismakingsgesprek, Perspectief, Programma en Partnership.
+	nxs_html( '<ol class="nx-stappen">'
+		. '<li><h3>Kennismaken</h3><p>In een vrijblijvend gesprek verkennen we samen waar je organisatie staat.</p></li>'
+		. '<li><h3>In kaart brengen</h3><p>We zeggen eerlijk wat we zien en geven je een concrete route vooruit.</p></li>'
+		. '<li><h3>Aan de slag</h3><p>Je werkt aan wat nodig is met training, coaching en advies op maat.</p></li>'
+		. '<li><h3>Aangehaakt blijven</h3><p>We blijven je volgen en geven gevraagd én ongevraagd feedback.</p></li>'
+		. '</ol>' ),
+] );
+
+// Echte Google-reviews van NexR, letterlijk overgenomen op 29-12-2026 (inkorting is zichtbaar met […]).
+// Bijwerken: controleer score, aantal en teksten op Google. Per review: id in de link, tekst, naam. Verzin hier niets.
+$g_icon    = '<svg class="nx-g" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.9-12.3-9.1H4.4v5.7C8 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.4C2.9 17.1 2 20.4 2 24s.9 6.9 2.4 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.4 2 8 6.9 4.4 14.1l7.3 5.7c1.8-5.2 6.6-9.1 12.3-9.1z"/></svg>';
+$g_stars   = '<span class="nx-stars" role="img" aria-label="5 van de 5 sterren">★★★★★</span>';
+$g_new     = '<span class="screen-reader-text"> (opent in een nieuw venster)</span>';
+$g_reviews = [
+	[ 'ChdDSUhNMG9nS0VJQ0FnSURoanRqTnVRRRAB', 'Al geruim een jaar werkt Toelevering Online samen met NexR. Zowel op individuele basis (coaching) als een bedrijfsbreed programma in het kader van ontwikkeling van persoonlijk leiderschap. De samenwerking bevalt uitstekend. Het is snel schakelen met elkaar, NexR staat open én vraagt actief naar feedback om het elke keer weer een stapje beter te doen.', 'Daan Bol' ],
+	[ 'ChZDSUhNMG9nS0VJQ0FnSURCbjltaGJBEAE', 'Nexr verzorgt voor DIFFERIT enerzijds de softskills trainingen voor onze Consultants en anderzijds is ons HR team getraind om als Practitioner aan de slag te gaan. Niets anders dan lovende woorden voor hoe Nexr deze trainingen verzorgd. Iedere medewerker van DIFFERIT ervaart de trainingen als zeer waardevol.', 'Rick Waanders' ],
+	[ 'ChdDSUhNMG9nS0VJQ0FnSUNKMl9TMXFBRRAB', 'Samen met collega\'s heb ik deelgenomen aan het Persoonlijk Leiderschap Traject verzorgd door NexR. Ik wil het omschrijven als ontzettend leerzaam, confronterend en bovenal erg waardevol. Je leert omgaan met jezelf en omgaan met anderen. […]', 'Yvette Prinsen' ],
+];
+$g_cards = '';
+foreach ( $g_reviews as [ $rid, $rtext, $rname ] ) {
+	$rurl     = 'https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1s' . $rid . '!2m1!1s0x0:0xc9e18dfc2ae1e85d?hl=nl';
+	$g_cards .= '<figure class="nx-quote nx-quote--google"><p class="nx-quote__source">' . $g_icon . '<span>Google-review</span>' . $g_stars . '</p>'
+		. '<blockquote class="nx-quote__text"><p>“' . esc_html( $rtext ) . '”</p></blockquote>'
+		. '<figcaption class="nx-quote__cite"><strong>' . esc_html( $rname ) . '</strong><a href="' . esc_url( $rurl ) . '" target="_blank" rel="noopener">Bekijk deze review op Google<span class="screen-reader-text"> van ' . esc_html( $rname ) . '</span>' . $g_new . '</a></figcaption></figure>';
+}
+$sec_reviews = nxs_section( 'nx-section--soft', [
+	nxs_con( [ nxs_eyebrow( 'Klantervaringen' ), nxs_h( 'Wat klanten over ons zeggen' ) ], 'nx-narrow' ),
+	nxs_html( '<div class="nx-greviews"><a class="nx-gscore" href="https://search.google.com/local/reviews?placeid=ChIJhxw4MMAVuEcRXejhKvyN4ck&amp;hl=nl" target="_blank" rel="noopener">' . $g_icon . '<strong>5,0</strong>' . $g_stars . '<span>25 reviews op Google' . $g_new . '</span></a><div class="nx-quotes">' . $g_cards . '</div></div>' ),
+] );
+
+$sec_team = nxs_section( '', [
+	nxs_con( [ nxs_eyebrow( 'Het team' ), nxs_h( 'De mensen achter NexR' ) ], 'nx-narrow' ),
+	nxs_sc( '[nexr_people group="team" roles="Henk:Groeistrateeg|Linda:Steun en toeverlaat|Walid:Succes & schaalbaarheid"]' ),
+	nxs_textlink( 'Lees meer over wie we zijn', $u['wie'] ),
+] );
+
+$b_img = static function ( int $id, string $alt ): string {
+	$src = $id ? wp_get_attachment_image_src( $id, 'medium_large' ) : false;
+	return $src ? sprintf( '<img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">', esc_url( $src[0] ), (int) $src[1], (int) $src[2], esc_attr( $alt ) ) : '';
+};
+// Inhoud gecontroleerd aan de hand van het boekje zelf (16 pagina's).
+$sec_boekje = nxs_section( 'nx-section--pink nx-split', [
+	nxs_con( [
+		nxs_eyebrow( 'Gratis boekje' ),
+		nxs_h( 'Durf te connecten: het NexR-boekje' ),
+		nxs_text( '<p>Wil je weten hoe we werken voordat je een gesprek plant? In 16 korte pagina’s zie je waar we naar kijken, wat we doen en hoe dat er bij klanten uitzag.</p>' ),
+		nxs_html( '<div class="nx-boekje"><div class="nx-boekje__beeld">'
+			. $b_img( $img['boekje_p5'], '' ) . $b_img( $img['boekje_p4'], '' ) . $b_img( $img['boekje_p1'], 'Voorkant van het boekje Durf te connecten, met twee binnenpagina’s erachter' )
+			. '</div><div><p class="nx-boekje__kop">Dit lees je erin</p><ul>'
+			. '<li>De vier elementen waarmee we naar je organisatie kijken</li>'
+			. '<li>Coaching, teamcoaching en organisatieadvies op een rij</li>'
+			. '<li>De verhalen van CODE14 en Toelevering Online</li>'
+			. '<li>Een korte introductie van The Predictive Index®</li>'
+			. '</ul></div></div>' ),
+	], 'nx-col' ),
+	nxs_con( [ nxs_sc( '[nexr_form type="booklet" booklet="' . $b_nexr . '" compact="1" id="home"]' ) ], 'nx-form-panel' ),
+] );
+// </ronde2>
+
 nxs_elementor( $p['home'], [
 	nxs_section( 'nx-section--dark nx-hero nx-split', [
 		nxs_con( [
-			nxs_h( 'Van inzicht, <em>naar impact</em>', 'h1' ),
-			nxs_text( '<p class="nx-hero-sub">Wij zijn de ontwikkelpartner voor ambitieuze organisaties.</p>' ),
-			nxs_html( $logos_html ),
-			nxs_btns( [ nxs_btn( 'Ontdek de NexR aanpak', $u['wat'] ), nxs_btn( 'Download het gratis boekje', $u['downloads'], 'dark' ) ] ),
+			nxs_eyebrow( 'Van inzicht naar impact' ),
+			nxs_h( 'Wij ontwikkelen <em>leiders en teams</em>', 'h1' ),
+			nxs_lead( 'NexR is jouw ontwikkelpartner om vandaag te presteren en morgen relevant te blijven. We brengen scherp in kaart waar je organisatie staat en helpen leidinggevenden en teams verder met training, coaching, advies en The Predictive Index®, dat inzicht geeft in gedrag en drijfveren.' ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ), nxs_btn( 'Download het gratis boekje', $u['downloads'], 'dark' ) ] ),
 			nxs_html( $icons_html ),
 		], 'nx-col' ),
 		nxs_con( [ nxs_img( $img['spreker'], 'nx-img-rounded nx-img-tall nx-img-accent nx-focus-top', 'large' ) ], 'nx-col' ),
 	] ),
+
+	// Logocarrousel in een eigen band, direct onder de kop.
+	nxs_section( 'nx-section--dark nx-logoband', [ nxs_html( $logos_html ) ] ),
 
 	// Waarom NexR: de hulpvragen van nexr.nl, iets zakelijker verwoord.
 	nxs_section( 'nx-section--soft nx-split nx-why', [
@@ -659,15 +730,15 @@ nxs_elementor( $p['home'], [
 			nxs_eyebrow( 'Herken je dit?' ),
 			nxs_h( 'Waarom zou je met NexR werken?' ),
 			nxs_text( '<p>Wij zijn er voor ambitieuze organisaties die om hulp durven vragen. Herken je een van deze vragen? Dan helpen we je verder.</p>' ),
-			nxs_btns( [ nxs_btn( 'Durf te connecten', $u['contact'] ) ] ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ) ] ),
 		], 'nx-col' ),
 		nxs_con( [
 			nxs_html( '<ul class="nx-pains" role="list">'
-				. '<li>“We zijn vooral bezig met het oplossen van acute problemen.”</li>'
-				. '<li>“Mijn team ervaart structureel een hoge werkdruk. Hoe pakken we dat aan?”</li>'
-				. '<li>“We willen groeien, maar waar beginnen we?”</li>'
-				. '<li>“Hoe behouden we ons beste talent?”</li>'
-				. '<li>“Hoe zorgen we dat medewerkers open uitspreken wat er speelt?”</li>'
+				. '<li><a class="nx-textlink" href="' . esc_url( home_url( '/leiderschapsontwikkeling-bewust-leiderschap/' ) ) . '">“Hoe nemen nemen mijn mederwerkers meer eigenaarschap?”</a></li>'
+				. '<li><a class="nx-textlink" href="' . esc_url( home_url( '/werkdruk-in-je-team/' ) ) . '">“Mijn team ervaart structureel een hoge werkdruk. Hoe pakken we dat aan?”</a></li>'
+				. '<li><a class="nx-textlink" href="' . esc_url( home_url( '/organisatieontwikkeling-waar-begin-je/' ) ) . '">“We willen groeien, maar waar beginnen we?”</a></li>'
+				. '<li><a class="nx-textlink" href="' . esc_url( home_url( '/talentontwikkeling-drijfveren/' ) ) . '">“Hoe behouden we ons beste talent?”</a></li>'
+				. '<li><a class="nx-textlink" href="' . esc_url( home_url( '/waarom-connecties-de-sleutel-zijn-tot-succesvolle-organisaties/' ) ) . '">“Hoe zorgen we dat medewerkers open uitspreken wat er speelt?”</a></li>'
 				. '</ul>' ),
 		], 'nx-col' ),
 	] ),
@@ -679,23 +750,22 @@ nxs_elementor( $p['home'], [
 			nxs_h( 'Waar we je mee helpen' ),
 		], 'nx-narrow' ),
 		nxs_con( [
-			nxs_card( [ nxs_h( 'Perspectief', 'h3' ), nxs_text( '<p>Advies op maat. We brengen je organisatie scherp in kaart, zeggen eerlijk wat we zien en geven je een concrete route vooruit.</p>' ), nxs_textlink( 'Lees meer over het Perspectief', $u['wat'] . '#aanbod' ) ] ),
-			nxs_card( [ nxs_h( 'Programma', 'h3' ), nxs_text( '<p>Een maatwerkcombinatie van training, coaching en consultancy die één of meer elementen naar een hoger niveau brengt. Zo ontstaat een krachtiger, samenhangend geheel.</p>' ), nxs_textlink( 'Lees meer over het Programma', $u['wat'] . '#aanbod' ) ] ),
-			nxs_card( [ nxs_h( 'Partnership', 'h3' ), nxs_text( '<p>Je benut ons als kritische en kundige partner. We blijven je op de voet volgen en geven gevraagd én ongevraagd feedback.</p>' ), nxs_textlink( 'Lees meer over het Partnership', $u['wat'] . '#aanbod' ) ] ),
-			nxs_card( [ nxs_h( 'The Predictive Index®', 'h3' ), nxs_text( '<p>Inzicht &amp; training van gedrag. Niet gokken, maar echt weten wat jouw mensen drijft, zodat je de hele HR-cyclus data-gedreven inricht.</p>' ), nxs_textlink( 'Ontdek The Predictive Index', $u['pi'] ) ] ),
-		], 'nx-grid-4' ),
+			nxs_card( [ nxs_h( 'Training en coaching', 'h3' ), nxs_text( '<p>Maatwerk voor leidinggevenden, teams en organisaties, in drie vormen:</p>' . nxs_ul( [
+				'<strong>Perspectief</strong>: advies op maat. We brengen je organisatie scherp in kaart, zeggen eerlijk wat we zien en geven je een concrete route vooruit.',
+				'<strong>Programma</strong>: een maatwerkcombinatie van training, coaching en consultancy die één of meer elementen naar een hoger niveau brengt. Zo ontstaat een krachtiger, samenhangend geheel.',
+				'<strong>Partnership</strong>: je benut ons als kritische en kundige partner. We blijven je op de voet volgen en geven gevraagd én ongevraagd feedback.',
+			] ) ), nxs_textlink( 'Lees meer over training en coaching', $u['wat'] . '#aanbod' ) ] ),
+			nxs_card( [ nxs_h( 'The Predictive Index®', 'h3' ), nxs_text( '<p>Inzicht &amp; training van gedrag. Niet gokken, maar echt weten wat jouw mensen drijft, zodat je de hele HR-cyclus data-gedreven inricht.</p>' . nxs_ul( [ 'Training in het gebruik van The Predictive Index', 'Hulp bij werving en selectie, talent- en teamontwikkeling', 'Begeleiding tot je er zelfstandig mee werkt' ] ) ), nxs_textlink( 'Ontdek The Predictive Index', $u['pi'] ) ] ),
+		], 'nx-grid-2' ),
 	] ),
 
-	nxs_section( 'nx-section--soft', [
-		nxs_con( [ nxs_eyebrow( 'Klantervaringen' ), nxs_h( 'Wat klanten over ons zeggen' ) ], 'nx-narrow' ),
-		nxs_sc( '[nexr_testimonials ids="' . $tq( [ 'bigworks', 'tol', 'intellect' ] ) . '"]' ),
-	] ),
+	$sec_stappen,
 
 	nxs_section( 'nx-section--soft', [
 		nxs_con( [
 			nxs_eyebrow( 'Hoe we werken' ),
 			nxs_h( 'Vier elementen in samenhang' ),
-			nxs_lead( 'We gaan samen op zoek naar de juiste combinatie van vier cruciale elementen voor een duurzaam succesvolle organisatie: bedoeling, strategie, structuur en de mens. Het gaat altijd om het geheel.' ),
+			nxs_lead( 'Bij elke stap zoeken we samen naar de juiste combinatie van vier cruciale elementen voor een duurzaam succesvolle organisatie: bedoeling, strategie, structuur en de mens. Het gaat altijd om het geheel.' ),
 		], 'nx-narrow' ),
 		nxs_sc( '[nexr_optimum links="0"]' ),
 		nxs_btns( [ nxs_btn( 'Bekijk wat we doen', $u['wat'], 'dark' ) ] ),
@@ -711,14 +781,9 @@ nxs_elementor( $p['home'], [
 		nxs_con( [ nxs_img( $img['zaal'], 'nx-img-rounded nx-img-wide nx-reveal', 'large' ) ], 'nx-col' ),
 	] ),
 
-	nxs_section( 'nx-section--pink nx-split', [
-		nxs_con( [
-			nxs_eyebrow( 'Gratis boekje' ),
-			nxs_h( 'Durf te connecten: het NexR-boekje' ),
-			nxs_text( '<p>Lees in je eigen tempo over het NexR-model, onze aanpak en ervaringen van klanten. Laat je e-mailadres achter en je ontvangt direct een persoonlijke downloadlink.</p>' ),
-		], 'nx-col' ),
-		nxs_con( [ nxs_sc( '[nexr_form type="booklet" booklet="' . $b_nexr . '" compact="1" id="home"]' ) ], 'nx-form-panel' ),
-	] ),
+	$sec_reviews,
+	$sec_team,
+	$sec_boekje,
 
 	nxs_section( 'nx-section--soft', [
 		nxs_con( [ nxs_eyebrow( 'Kennisbank' ), nxs_h( 'Lees verder over teams en organisaties' ) ], 'nx-narrow' ),
@@ -731,7 +796,7 @@ nxs_elementor( $p['home'], [
 			nxs_eyebrow( 'Durf te connecten' ),
 			nxs_h( 'Zullen we kennismaken?' ),
 			nxs_lead( 'Vertel ons waar je team of organisatie nu staat. We denken graag vrijblijvend met je mee.' ),
-			nxs_btns( [ nxs_btn( 'Neem contact op', $u['contact'] ), nxs_btn( 'Bel 085 130 79 56', 'tel:0851307956', 'light' ) ] ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ), nxs_btn( 'Bel 085 130 79 56', 'tel:0851307956', 'light' ) ] ),
 		], 'nx-narrow nx-center' ),
 	] ),
 ] );
@@ -838,7 +903,7 @@ nxs_elementor( $p['wat'], [
 		nxs_con( [
 			nxs_h( 'Zullen we kennismaken?' ),
 			nxs_lead( 'Vertel ons waar je team of organisatie staat. We denken graag vrijblijvend met je mee.' ),
-			nxs_btns( [ nxs_btn( 'Neem contact op', $u['contact'] ) ] ),
+			nxs_btns( [ nxs_btn( 'Plan een kennismaking', $u['contact'] ) ] ),
 		], 'nx-narrow nx-center' ),
 	] ),
 ] );
@@ -1035,10 +1100,11 @@ nxs_elementor( $p['wie'], [
 nxs_elementor( $p['downloads'], [
 	nxs_section( 'nx-section--soft nx-page-head', [
 		nxs_con( [
-			nxs_eyebrow( 'Gratis downloads' ),
-			nxs_h( 'Lees verder in je eigen tempo', 'h1' ),
-			nxs_lead( 'Vraag een boekje aan en je ontvangt per e-mail een persoonlijke downloadlink. We vragen alleen je e-mailadres; je voornaam is optioneel.' ),
+			nxs_eyebrow( 'Kennisbank' ),
+			nxs_h( 'Gratis downloads', 'h1' ),
+			nxs_lead( 'Lees verder in je eigen tempo. Vraag een boekje aan en je ontvangt per e-mail een persoonlijke downloadlink. We vragen alleen je e-mailadres; je voornaam is optioneel.' ),
 		], 'nx-narrow' ),
+		nxs_sc( '[nexr_kennisbank_tabs]' ),
 	] ),
 	nxs_section( 'nx-section--tight', [ nxs_block( 'booklets' ) ] ),
 	nxs_section( 'nx-section--soft nx-split', [
@@ -1196,8 +1262,8 @@ function nxs_menu( string $name, string $location, array $items ): void {
 	$locations[ $location ] = $id;
 	set_theme_mod( 'nav_menu_locations', $locations );
 }
-nxs_menu( 'Hoofdmenu', 'primary', [ [ 'Wat we doen', $p['wat'] ], [ 'The Predictive Index', $p['pi'] ], [ 'Wie zijn we', $p['wie'] ], [ 'Kennisbank', $p['blog'] ], [ 'Downloads', $p['downloads'] ] ] );
-nxs_menu( 'Footermenu', 'footer', [ [ 'Home', $p['home'] ], [ 'Wat we doen', $p['wat'] ], [ 'The Predictive Index', $p['pi'] ], [ 'Probeer de vragenlijst', $p['pivragen'] ], [ 'Wie zijn we', $p['wie'] ], [ 'Partner worden', $u['wie'] . '#partner-worden' ], [ 'Kennisbank', $p['blog'] ], [ 'Downloads', $p['downloads'] ], [ 'Contact', $p['contact'] ], [ 'Klantenportaal', $p['portaal'] ] ] );
+nxs_menu( 'Hoofdmenu', 'primary', [ [ 'Wat we doen', $p['wat'] ], [ 'The Predictive Index', $p['pi'] ], [ 'Wie zijn we', $p['wie'] ], [ 'Kennisbank', $p['blog'] ] ] ); // Downloads is een onderdeel van de Kennisbank.
+nxs_menu( 'Footermenu', 'footer', [ [ 'Home', $p['home'] ], [ 'Wat we doen', $p['wat'] ], [ 'The Predictive Index', $p['pi'] ], [ 'Probeer de vragenlijst', $p['pivragen'] ], [ 'Wie zijn we', $p['wie'] ], [ 'Partner worden', $u['wie'] . '#partner-worden' ], [ 'Kennisbank', $p['blog'] ], [ 'Contact', $p['contact'] ], [ 'Klantenportaal', $p['portaal'] ] ] );
 nxs_menu( 'Juridisch', 'legal', [ [ 'Privacyverklaring', $p['privacy'] ] ] );
 
 /* -------------------------------------------------------------------------

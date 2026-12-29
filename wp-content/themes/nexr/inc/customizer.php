@@ -12,7 +12,7 @@ add_action( 'customize_register', static function ( WP_Customize_Manager $wp ) {
 	] );
 
 	$fields = [
-		'nexr_header_cta_label' => [ 'Knoptekst in de header', 'Neem contact op', 'text' ],
+		'nexr_header_cta_label' => [ 'Knoptekst in de header', 'Plan een kennismaking', 'text' ],
 		'nexr_header_cta_url'   => [ 'Link van de headerknop (leeg = contactpagina)', '', 'url' ],
 		'nexr_email'            => [ 'E-mailadres', 'info@nexr.nl', 'email' ],
 		'nexr_phone'            => [ 'Telefoonnummer', '085 130 79 56', 'text' ],
@@ -44,7 +44,7 @@ add_action( 'customize_register', static function ( WP_Customize_Manager $wp ) {
 
 function nexr_mod( string $key ): string {
 	$defaults = [
-		'nexr_header_cta_label' => 'Neem contact op',
+		'nexr_header_cta_label' => 'Plan een kennismaking',
 		'nexr_email'            => 'info@nexr.nl',
 		'nexr_phone'            => '085 130 79 56',
 		'nexr_street'           => 'Hulsmaatstraat 60',

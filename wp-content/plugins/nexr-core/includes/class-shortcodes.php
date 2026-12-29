@@ -6,8 +6,10 @@ defined( 'ABSPATH' ) || exit;
  *  [nexr_form type="contact|booklet|partner|assessment|newsletter" booklet="ID" submit="Knoptekst" compact="1"]
  *  [nexr_thanks type="contact|booklet|partner|assessment|newsletter|newsletter_confirmed"]
  *  [nexr_people group="team|partners"]
+ *  [nexr_people group="team" roles="Henk:Groeistrateeg|Linda:Steun en toeverlaat"]  (korte versie: voornaam, rol en foto)
  *  [nexr_testimonials limit="3" ids="1,2"]
  *  [nexr_booklets]
+ *  [nexr_kennisbank_tabs]  (Artikelen / Downloads)
  *  [nexr_posts count="3" category="slug"]
  *  [nexr_optimum]
  *  [nexr_pi_link label="Probeer de vragenlijst"]
@@ -20,6 +22,7 @@ class Nexr_Shortcodes {
 		add_shortcode( 'nexr_people', [ __CLASS__, 'people' ] );
 		add_shortcode( 'nexr_testimonials', [ __CLASS__, 'testimonials' ] );
 		add_shortcode( 'nexr_booklets', [ __CLASS__, 'booklets' ] );
+		add_shortcode( 'nexr_kennisbank_tabs', [ __CLASS__, 'kennisbank_tabs' ] );
 		add_shortcode( 'nexr_posts', [ __CLASS__, 'posts' ] );
 		add_shortcode( 'nexr_optimum', [ __CLASS__, 'optimum' ] );
 		add_shortcode( 'nexr_pi_link', [ __CLASS__, 'pi_link' ] );
@@ -99,7 +102,7 @@ class Nexr_Shortcodes {
 	}
 
 	public static function people( $atts ): string {
-		$a     = shortcode_atts( [ 'group' => 'team', 'heading' => 'h3' ], $atts, 'nexr_people' );
+		$a     = shortcode_atts( [ 'group' => 'team', 'heading' => 'h3', 'roles' => '' ], $atts, 'nexr_people' );
 		$tag   = in_array( $a['heading'], [ 'h2', 'h3', 'h4' ], true ) ? $a['heading'] : 'h3';
 		$posts = get_posts( [
 			'post_type'      => 'nexr_person',
@@ -110,6 +113,9 @@ class Nexr_Shortcodes {
 		] );
 		if ( ! $posts ) {
 			return '';
+		}
+		if ( $a['roles'] ) {
+			return self::people_short( $posts, (string) $a['roles'], $tag );
 		}
 		$out = '<ul class="nx-people nx-people--' . esc_attr( sanitize_title( $a['group'] ) ) . '" role="list">';
 		foreach ( $posts as $p ) {
@@ -138,6 +144,27 @@ class Nexr_Shortcodes {
 			$out .= '</div></li>';
 		}
 		return $out . '</ul>';
+	}
+
+	/** Korte teamlijst: voornaam en eigen omschrijving per persoon. De foto komt van de persoon zelf (uitgelichte afbeelding). */
+	private static function people_short( array $posts, string $roles, string $tag ): string {
+		$by_name = [];
+		foreach ( $posts as $p ) {
+			$by_name[ mb_strtolower( strtok( get_the_title( $p ), ' ' ) ) ] = $p;
+		}
+		$out = '';
+		foreach ( explode( '|', html_entity_decode( $roles, ENT_QUOTES ) ) as $item ) {
+			[ $name, $role ] = array_pad( array_map( 'trim', explode( ':', $item, 2 ) ), 2, '' );
+			$p = $by_name[ mb_strtolower( $name ) ] ?? null;
+			if ( ! $p ) {
+				continue;
+			}
+			$photo = has_post_thumbnail( $p ) ? get_the_post_thumbnail( $p, 'medium', [ 'class' => 'nx-person__img', 'alt' => 'Portret van ' . $name, 'loading' => 'lazy' ] ) : '<span class="nx-person__mono" aria-hidden="true">' . esc_html( self::initials( $name ) ) . '</span>';
+			$out  .= '<li class="nx-teamkort__item"><div class="nx-teamkort__media">' . $photo . '</div><div>'
+				. sprintf( '<%1$s class="nx-person__name">%2$s</%1$s>', $tag, esc_html( $name ) )
+				. '<p class="nx-person__role">' . esc_html( $role ) . '</p></div></li>';
+		}
+		return $out ? '<ul class="nx-teamkort" role="list">' . $out . '</ul>' : '';
 	}
 
 	public static function testimonials( $atts ): string {
@@ -177,6 +204,29 @@ class Nexr_Shortcodes {
 		return $out . '</div>';
 	}
 
+	/** Pagina waar je de boekjes aanvraagt. */
+	private static function downloads_url(): string {
+		$page = (int) get_option( 'nexr_booklets_page_id' );
+		return $page ? (string) get_permalink( $page ) : home_url( '/downloads/' );
+	}
+
+	/** Schakelaar bovenaan de Kennisbank: artikelen om te lezen, downloads om aan te vragen. */
+	public static function kennisbank_tabs(): string {
+		$blog = (int) get_option( 'page_for_posts' );
+		$tabs = [
+			[ 'Artikelen', $blog ? get_permalink( $blog ) : home_url( '/' ), (int) wp_count_posts()->publish, is_home() || is_archive() ],
+			[ 'Downloads', self::downloads_url(), count( Nexr_Booklets::available() ), is_page( (int) get_option( 'nexr_booklets_page_id' ) ) ],
+		];
+		$out = '';
+		foreach ( $tabs as [ $label, $url, $count, $current ] ) {
+			if ( ! $count ) {
+				continue; // Nooit een leeg onderdeel tonen.
+			}
+			$out .= sprintf( '<li><a class="nx-kbtabs__tab" href="%s"%s>%s <span class="nx-kbtabs__count">%d</span></a></li>', esc_url( $url ), $current ? ' aria-current="page"' : '', esc_html( $label ), $count );
+		}
+		return '<nav class="nx-kbtabs" aria-label="Onderdelen van de kennisbank"><ul role="list">' . $out . '</ul></nav>';
+	}
+
 	public static function booklets( $atts ): string {
 		$items = Nexr_Booklets::available();
 		if ( ! $items ) {
@@ -200,7 +250,7 @@ class Nexr_Shortcodes {
 			}
 			$out .= sprintf(
 				'<p class="nx-booklet__cta"><a class="nx-btn nx-btn--primary" href="%s">Stuur mij dit boekje<span class="screen-reader-text">: %s</span></a></p>',
-				esc_url( add_query_arg( 'boekje', $id, get_permalink() ) . '#nexr-form-booklet' ),
+				esc_url( add_query_arg( 'boekje', $id, self::downloads_url() ) . '#nexr-form-booklet' ),
 				esc_html( $title )
 			);
 			$out .= '</div></li>';

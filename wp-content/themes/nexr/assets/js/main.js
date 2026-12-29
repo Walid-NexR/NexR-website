@@ -5,7 +5,7 @@
 	var header = document.getElementById('nx-header');
 	var toggle = document.querySelector('.nx-nav-toggle');
 	var nav = document.getElementById('nx-primary-nav');
-	var mq = window.matchMedia('(max-width: 1080px)');
+	var mq = window.matchMedia('(max-width: 1240px)');
 
 	function setOpen(open, returnFocus) {
 		if (!toggle || !nav) return;

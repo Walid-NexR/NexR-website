@@ -155,6 +155,15 @@ add_action( 'wp_before_admin_bar_render', static function () {
 
 /* Kleine aanpassingen ------------------------------------------------------- */
 
+// Downloads hoort bij de Kennisbank: markeer dat menu-item ook op de pagina Downloads.
+add_filter( 'nav_menu_css_class', static function ( $classes, $item ) {
+	$downloads = (int) get_option( 'nexr_booklets_page_id' );
+	if ( $downloads && is_page( $downloads ) && 'page' === $item->object && (int) $item->object_id === (int) get_option( 'page_for_posts' ) ) {
+		$classes[] = 'current-page-ancestor';
+	}
+	return $classes;
+}, 10, 2 );
+
 add_filter( 'excerpt_length', static fn() => 26 );
 add_filter( 'excerpt_more', static fn() => '…' );
 

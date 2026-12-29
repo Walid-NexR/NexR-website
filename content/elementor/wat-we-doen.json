@@ -2,7 +2,7 @@
     "title": "Wat we doen",
     "slug": "wat-we-doen",
     "status": "publish",
-    "modified": "2026-12-21 15:11:27",
+    "modified": "2026-12-28 22:28:17",
     "template": "elementor_header_footer",
     "page_settings": {
         "hide_title": "yes"
@@ -973,7 +973,7 @@
                                     "id": "ee3c2b9",
                                     "elType": "widget",
                                     "settings": {
-                                        "text": "Neem contact op",
+                                        "text": "Plan een kennismaking",
                                         "link": {
                                             "url": "http://nexr.local/contact/",
                                             "is_external": "",

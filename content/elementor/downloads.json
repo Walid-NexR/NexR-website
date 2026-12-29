@@ -2,7 +2,7 @@
     "title": "Downloads",
     "slug": "downloads",
     "status": "publish",
-    "modified": "2026-12-21 15:11:28",
+    "modified": "2026-12-29 00:21:49",
     "template": "elementor_header_footer",
     "page_settings": {
         "hide_title": "yes"
@@ -29,7 +29,7 @@
                             "id": "ecdde38",
                             "elType": "widget",
                             "settings": {
-                                "title": "Gratis downloads",
+                                "title": "Kennisbank",
                                 "header_size": "p",
                                 "_css_classes": "nx-eyebrow-w"
                             },
@@ -40,7 +40,7 @@
                             "id": "f1f8ee2",
                             "elType": "widget",
                             "settings": {
-                                "title": "Lees verder in je eigen tempo",
+                                "title": "Gratis downloads",
                                 "header_size": "h1",
                                 "_css_classes": ""
                             },
@@ -51,7 +51,7 @@
                             "id": "7db31b0",
                             "elType": "widget",
                             "settings": {
-                                "editor": "<p>Vraag een boekje aan en je ontvangt per e-mail een persoonlijke downloadlink. We vragen alleen je e-mailadres; je voornaam is optioneel.</p>",
+                                "editor": "<p>Lees verder in je eigen tempo. Vraag een boekje aan en je ontvangt per e-mail een persoonlijke downloadlink. We vragen alleen je e-mailadres; je voornaam is optioneel.</p>",
                                 "_css_classes": "nx-lead-w"
                             },
                             "elements": [],
@@ -59,6 +59,15 @@
                         }
                     ],
                     "isInner": false
+                },
+                {
+                    "id": "e06065b",
+                    "elType": "widget",
+                    "settings": {
+                        "shortcode": "[nexr_kennisbank_tabs]"
+                    },
+                    "elements": [],
+                    "widgetType": "shortcode"
                 }
             ],
             "isInner": false
