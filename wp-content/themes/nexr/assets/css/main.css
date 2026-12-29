@@ -645,11 +645,12 @@ a.page-numbers:hover { border-color: var(--nx-black); }
 .nx-logos__track { display: flex; width: max-content; animation: nx-logos var(--nx-logos-duration, 60s) linear infinite; }
 .nx-logos:hover .nx-logos__track, .nx-logos:focus-within .nx-logos__track { animation-play-state: paused; }
 .nx-logos__list { display: flex; align-items: center; justify-content: space-around; gap: 1.25rem; min-width: 36rem; margin: 0; padding: 0 .625rem; list-style: none; }
-.nx-logos__item { flex: none; display: grid; place-items: center; height: 56px; padding: 8px 16px; background: #fff; border-radius: 10px; }
+.nx-logos__item { flex: none; display: grid; place-items: center; width: 136px; height: 56px; padding: 0; background: #fff; border-radius: 10px; }
 .nx-logos__item--donker { background: #262626; } /* Voor logo's die alleen in het wit bestaan */
-.nx-logos .nx-logos__item img { display: block; height: 40px; width: auto; max-width: 150px; object-fit: contain; }
+/* Bestanden carrousel-*.png: elk logo vult een even groot vlak binnen 300 x 110 px. */
+.nx-logos .nx-logos__item img { display: block; width: 104px; height: auto; max-width: none; }
 @keyframes nx-logos { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (max-width: 680px) { .nx-logos__list { min-width: 100vw; } .nx-logos__item { height: 48px; } .nx-logos .nx-logos__item img { height: 32px; max-width: 120px; } }
+@media (max-width: 680px) { .nx-logos__list { min-width: 100vw; } .nx-logos__item { width: 116px; height: 48px; } .nx-logos .nx-logos__item img { width: 90px; } }
 @media (prefers-reduced-motion: reduce) {
 	/* Geen beweging: de logo's staan stil en zijn zelf horizontaal te scrollen. */
 	.nx-logos { -webkit-mask-image: none; mask-image: none; overflow-x: auto; scrollbar-width: thin; }
